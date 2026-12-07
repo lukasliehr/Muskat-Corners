@@ -20,12 +20,12 @@ Time is real. For one fluid, all evolution conditions concern times `t ≥ 0`. T
 ## Statements
 
 * Definition 1.1 is `OneFluid`.
-* Theorem 1.1 is `pressure_criterion`.
-* Corollary 1.2 is `obtuse_corner_smooths`.
-* Theorem 1.3 is `exact_initial_data_release_time`.
-* Lemma 1.4 is `pressure_coordinate_exists`.
-* Theorem 1.5 is `pressure_amplification_up_to_release`.
-* Theorem 1.6 is `tangent_rigidity_and_last_contact_angle`.
+* Theorem 1.2 is `pressure_criterion`.
+* Corollary 1.3 is `obtuse_corner_smooths`.
+* Theorem 1.4 is `exact_initial_data_release_time`.
+* Lemma 1.5 is `pressure_coordinate_exists`.
+* Theorem 1.6 is `pressure_amplification_up_to_release`.
+* Theorem 1.7 is `tangent_rigidity_and_last_contact_angle`.
 * Definition 2.1 is `TwoFluid`.
 * Theorem 2.2 is `exclusion_of_persistent_two_fluid_corners`.
 

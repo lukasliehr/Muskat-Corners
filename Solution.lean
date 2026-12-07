@@ -24,7 +24,7 @@ theorem exists_chart_and_estimate (S : OneFluid) {x₀ mL mR : ℝ}
   obtain ⟨static⟩ := Proof.static_estimate_of_exterior C hC hs (C.exterior_cost_estimate hC hs)
   exact ⟨C,hC,static.contactEstimate C hs⟩
 
-/-- Theorem 1.1. The pressure criterion. Let f₀ = f(0,·) be smooth on both sides of x₀ with
+/-- Theorem 1.2. The pressure criterion. Let f₀ = f(0,·) be smooth on both sides of x₀ with
 side slopes m_L and m_R, and let c = (x₀, f₀(x₀)). Further, let T be the release time at
 x₀ and let 𝓟(R) = ∫₀ᴿ p₀(c − r e_y) r⁻³ dr with R > 0.
 
@@ -45,7 +45,7 @@ theorem pressure_criterion (S : OneFluid) {x₀ mL mR R : ℝ}
   obtain ⟨C,hC,⟨E⟩⟩ := exists_chart_and_estimate S hsides
   exact Proof.criterion_of_contact_estimate S hsides hR C hC E
 
-/-- Corollary 1.2. If ω > π/2, then the second alternative of Theorem 1.1 holds.
+/-- Corollary 1.3. If ω > π/2, then the second alternative of Theorem 1.2 holds.
 In particular, T > 0 implies ω ≤ π/2. -/
 theorem obtuse_corner_smooths (S : OneFluid) {x₀ mL mR : ℝ}
     (hsides : InitialSides (S.f 0) x₀ mL mR) (hω : Real.pi / 2 < opening mL mR) :
@@ -59,7 +59,7 @@ theorem obtuse_corner_smooths (S : OneFluid) {x₀ mL mR : ℝ}
     exact hT (finite (lt_top_iff_ne_top.mpr h)).1
   exact divergent hP
 
-/-- Theorem 1.3. Exact initial-data release time. For every x₀ ∈ ℝ, the release time T at
+/-- Theorem 1.4. Exact initial-data release time. For every x₀ ∈ ℝ, the release time T at
 c = (x₀, f₀(x₀)) satisfies T = inf Q(Σ)/P(Σ), where the infimum is taken over all test
 regions Σ with P(Σ) > 0. -/
 theorem exact_initial_data_release_time (S : OneFluid) (x₀ : ℝ) :
@@ -76,12 +76,12 @@ theorem exact_initial_data_release_time (S : OneFluid) (x₀ : ℝ) :
     obtain ⟨Ω, ha, hlt⟩ := Proof.strictTest S x₀ hs
     exact ⟨_, ⟨Ω, ha, rfl⟩, hlt⟩
 
-/-- Lemma 1.4. Every point of the initial graph has a pressure coordinate. -/
+/-- Lemma 1.5. Every point of the initial graph has a pressure coordinate. -/
 theorem pressure_coordinate_exists (S : OneFluid) (x₀ : ℝ) :
     ∃ F : ℂ → ℂ, IsPressureCoordinate S x₀ F := by
   exact Proof.exists_pressureCoordinate S x₀
 
-/-- Theorem 1.5. Pressure amplification up to release. Let c = (x₀, f₀(x₀)) be a corner,
+/-- Theorem 1.6. Pressure amplification up to release. Let c = (x₀, f₀(x₀)) be a corner,
 which means m_L ≠ m_R, with release time T > 0. Further, let F be a pressure coordinate at
 c and let A_r = c − r e_y. Then there exist C > 0 and r₁ > 0 with the following properties.
 
@@ -120,7 +120,7 @@ theorem pressure_amplification_up_to_release (S : OneFluid) {x₀ mL mR : ℝ}
   obtain ⟨C,hC,⟨E⟩⟩ := exists_chart_and_estimate S hsides
   exact Proof.pressure_amplification_of_contact_estimate S hsides hcorner hwait hF C hC E
 
-/-- Theorem 1.6. Tangent rigidity and the last contact angle. Let c = (x₀, f₀(x₀)) be a
+/-- Theorem 1.7. Tangent rigidity and the last contact angle. Let c = (x₀, f₀(x₀)) be a
 corner, which means m_L ≠ m_R, with release time T > 0.
 
 1. For every 0 ≤ t < T, we have ∂ₓf(s,x) → m_L as x ↑ x₀ and ∂ₓf(s,x) → m_R as x ↓ x₀,
@@ -129,7 +129,7 @@ corner, which means m_L ≠ m_R, with release time T > 0.
    the opening π − ω and the bisector of the initial corner.
 3. For every t > T, the function f(t,·) is real analytic at x₀.
 
-Since T > 0, Corollary 1.2 gives ω ≤ π/2 and therefore m_L > 0 > m_R. -/
+Since T > 0, Corollary 1.3 gives ω ≤ π/2 and therefore m_L > 0 > m_R. -/
 theorem tangent_rigidity_and_last_contact_angle (S : OneFluid) {x₀ mL mR : ℝ}
     (hsides : InitialSides (S.f 0) x₀ mL mR) (hcorner : mL ≠ mR)
     (hwait : 0 < S.releaseTime x₀) :

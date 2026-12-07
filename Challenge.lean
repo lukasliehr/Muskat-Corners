@@ -20,12 +20,12 @@ Time is real. For one fluid, all evolution conditions concern times `t ≥ 0`. T
 ## Statements
 
 * Definition 1.1 is `OneFluid`.
-* Theorem 1.1 is `pressure_criterion`.
-* Corollary 1.2 is `obtuse_corner_smooths`.
-* Theorem 1.3 is `exact_initial_data_release_time`.
-* Lemma 1.4 is `pressure_coordinate_exists`.
-* Theorem 1.5 is `pressure_amplification_up_to_release`.
-* Theorem 1.6 is `tangent_rigidity_and_last_contact_angle`.
+* Theorem 1.2 is `pressure_criterion`.
+* Corollary 1.3 is `obtuse_corner_smooths`.
+* Theorem 1.4 is `exact_initial_data_release_time`.
+* Lemma 1.5 is `pressure_coordinate_exists`.
+* Theorem 1.6 is `pressure_amplification_up_to_release`.
+* Theorem 1.7 is `tangent_rigidity_and_last_contact_angle`.
 * Definition 2.1 is `TwoFluid`.
 * Theorem 2.2 is `exclusion_of_persistent_two_fluid_corners`.
 
@@ -127,7 +127,7 @@ def sample (c : ℂ) (r : ℝ) : ℂ := c - (r : ℂ) * Complex.I
 def accumulation (p : ℂ → ℝ) (c : ℂ) (R : ℝ) : ℝ≥0∞ :=
   ∫⁻ r in Ioo 0 R, ENNReal.ofReal (p (sample c r) / r ^ 3)
 
-/-- Theorem 1.1. The pressure criterion. Let f₀ = f(0,·) be smooth on both sides of x₀ with
+/-- Theorem 1.2. The pressure criterion. Let f₀ = f(0,·) be smooth on both sides of x₀ with
 side slopes m_L and m_R, and let c = (x₀, f₀(x₀)). Further, let T be the release time at
 x₀ and let 𝓟(R) = ∫₀ᴿ p₀(c − r e_y) r⁻³ dr with R > 0.
 
@@ -150,7 +150,7 @@ theorem pressure_criterion (S : OneFluid) {x₀ mL mR R : ℝ}
 /-- The opening angle ω = π + arctan m_R − arctan m_L, measured inside the lower fluid. -/
 def opening (mL mR : ℝ) : ℝ := Real.pi + Real.arctan mR - Real.arctan mL
 
-/-- Corollary 1.2. If ω > π/2, then the second alternative of Theorem 1.1 holds.
+/-- Corollary 1.3. If ω > π/2, then the second alternative of Theorem 1.2 holds.
 In particular, T > 0 implies ω ≤ π/2. -/
 theorem obtuse_corner_smooths (S : OneFluid) {x₀ mL mR : ℝ}
     (hsides : InitialSides (S.f 0) x₀ mL mR) (hω : Real.pi / 2 < opening mL mR) :
@@ -186,7 +186,7 @@ structure ReleaseTest (D : Set ℂ) (p₀ : ℂ → ℝ) (c : ℂ) where
   a_harmonic : HarmonicOnNhd a domain
   a_boundary : ∀ z ∈ frontier domain, a z = p₀ z
 
-/-- Theorem 1.3. Exact initial-data release time. For every x₀ ∈ ℝ, the release time T at
+/-- Theorem 1.4. Exact initial-data release time. For every x₀ ∈ ℝ, the release time T at
 c = (x₀, f₀(x₀)) satisfies T = inf Q(Σ)/P(Σ), where the infimum is taken over all test
 regions Σ with P(Σ) > 0. -/
 theorem exact_initial_data_release_time (S : OneFluid) (x₀ : ℝ) :
@@ -203,7 +203,7 @@ def IsPressureCoordinate (S : OneFluid) (x₀ : ℝ) (F : ℂ → ℂ) : Prop :=
   F 0 = apex (S.f 0) x₀ ∧ ContinuousWithinAt F halfPlane 0 ∧
   ∀ z ∈ halfPlane, S.p 0 (F z) = -z.im
 
-/-- Lemma 1.4. Every point of the initial graph has a pressure coordinate. -/
+/-- Lemma 1.5. Every point of the initial graph has a pressure coordinate. -/
 theorem pressure_coordinate_exists (S : OneFluid) (x₀ : ℝ) :
     ∃ F : ℂ → ℂ, IsPressureCoordinate S x₀ F := by
   sorry
@@ -215,7 +215,7 @@ def pressureRay (F : ℂ → ℂ) (y : ℝ) : ℂ := F (-(y : ℂ) * Complex.I)
 def loadFactor (S : OneFluid) (F : ℂ → ℂ) (t : ℝ) : ℝ≥0∞ :=
   ⨆ (y : ℝ) (_ : 0 < y), ENNReal.ofReal (potential S.p t (pressureRay F y) / y)
 
-/-- Theorem 1.5. Pressure amplification up to release. Let c = (x₀, f₀(x₀)) be a corner,
+/-- Theorem 1.6. Pressure amplification up to release. Let c = (x₀, f₀(x₀)) be a corner,
 which means m_L ≠ m_R, with release time T > 0. Further, let F be a pressure coordinate at
 c and let A_r = c − r e_y. Then there exist C > 0 and r₁ > 0 with the following properties.
 
@@ -262,7 +262,7 @@ def SlopesApproach (f : ℝ → ℝ → ℝ) (J : Set ℝ) (side : Filter ℝ) (
 /-- Direction of the interior bisector, measured from the positive horizontal axis. -/
 def bisector (mL mR : ℝ) : ℝ := Real.arctan mR - opening mL mR / 2
 
-/-- Theorem 1.6. Tangent rigidity and the last contact angle. Let c = (x₀, f₀(x₀)) be a
+/-- Theorem 1.7. Tangent rigidity and the last contact angle. Let c = (x₀, f₀(x₀)) be a
 corner, which means m_L ≠ m_R, with release time T > 0.
 
 1. For every 0 ≤ t < T, we have ∂ₓf(s,x) → m_L as x ↑ x₀ and ∂ₓf(s,x) → m_R as x ↓ x₀,
@@ -271,7 +271,7 @@ corner, which means m_L ≠ m_R, with release time T > 0.
    the opening π − ω and the bisector of the initial corner.
 3. For every t > T, the function f(t,·) is real analytic at x₀.
 
-Since T > 0, Corollary 1.2 gives ω ≤ π/2 and therefore m_L > 0 > m_R. -/
+Since T > 0, Corollary 1.3 gives ω ≤ π/2 and therefore m_L > 0 > m_R. -/
 theorem tangent_rigidity_and_last_contact_angle (S : OneFluid) {x₀ mL mR : ℝ}
     (hsides : InitialSides (S.f 0) x₀ mL mR) (hcorner : mL ≠ mR)
     (hwait : 0 < S.releaseTime x₀) :

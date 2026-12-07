@@ -8,12 +8,12 @@ The numbers refer to [Results/results.pdf](Results/results.pdf).
 
 | Statement | Result | Lean proof |
 | --- | --- | --- |
-| Theorem 1.1 | Finite pressure accumulation gives a positive waiting time and nondifferentiability before release. Infinite pressure accumulation gives immediate release and analyticity on one fixed neighborhood at every positive time. | [`pressure_criterion`](Solution.lean#L37) |
-| Corollary 1.2 | An opening larger than $\pi/2$ gives immediate release and analyticity on one fixed neighborhood at every positive time. | [`obtuse_corner_smooths`](Solution.lean#L50) |
-| Theorem 1.3 | At every point of the initial graph, the release time is the infimum of $Q(\Sigma)/P(\Sigma)$ over all test regions $\Sigma$. | [`exact_initial_data_release_time`](Solution.lean#L65) |
-| Lemma 1.4 | Every point of the initial graph has a pressure coordinate, which is the conformal map used in Theorem 1.5. | [`pressure_coordinate_exists`](Solution.lean#L80) |
-| Theorem 1.5 | At a waiting corner, the load factor is finite before the release time and diverges at the release time. It controls the integrated and the instantaneous pressure below the corner. The pressure accumulation also diverges at the release time. | [`pressure_amplification_up_to_release`](Solution.lean#L96) |
-| Theorem 1.6 | The initial side slopes persist uniformly up to each time before the release time. At the release time, the opening is supplementary to the initial opening and the bisector is preserved. After release, the graph is analytic at the former corner. | [`tangent_rigidity_and_last_contact_angle`](Solution.lean#L133) |
+| Theorem 1.2 | Finite pressure accumulation gives a positive waiting time and nondifferentiability before release. Infinite pressure accumulation gives immediate release and analyticity on one fixed neighborhood at every positive time. | [`pressure_criterion`](Solution.lean#L37) |
+| Corollary 1.3 | An opening larger than $\pi/2$ gives immediate release and analyticity on one fixed neighborhood at every positive time. | [`obtuse_corner_smooths`](Solution.lean#L50) |
+| Theorem 1.4 | At every point of the initial graph, the release time is the infimum of $Q(\Sigma)/P(\Sigma)$ over all test regions $\Sigma$. | [`exact_initial_data_release_time`](Solution.lean#L65) |
+| Lemma 1.5 | Every point of the initial graph has a pressure coordinate, which is the conformal map used in Theorem 1.6. | [`pressure_coordinate_exists`](Solution.lean#L80) |
+| Theorem 1.6 | At a waiting corner, the load factor is finite before the release time and diverges at the release time. It controls the integrated and the instantaneous pressure below the corner. The pressure accumulation also diverges at the release time. | [`pressure_amplification_up_to_release`](Solution.lean#L96) |
+| Theorem 1.7 | The initial side slopes persist uniformly up to each time before the release time. At the release time, the opening is supplementary to the initial opening and the bisector is preserved. After release, the graph is analytic at the former corner. | [`tangent_rigidity_and_last_contact_angle`](Solution.lean#L133) |
 | Theorem 2.2 | The set of corner times is meagre and the corner-free times are dense. With equal viscosities, the corners form a countable subset of spacetime. | [`exclusion_of_persistent_two_fluid_corners`](Solution.lean#L152) |
 
 The one-fluid statements hold for every flow in the sense of Definition 1.1, which is the Lean structure [`OneFluid`](Challenge.lean#L105). The two-fluid statement holds for every flow in the sense of Definition 2.1, which is the Lean structure [`TwoFluid`](Challenge.lean#L319). The existence of such flows is not part of the formalization.
@@ -23,9 +23,9 @@ The one-fluid statements hold for every flow in the sense of Definition 1.1, whi
 The statements follow the paper with the following differences.
 
 - **Flows.** The paper works with the one-fluid solution constructed by Alazard and Koch. The formalization takes the characterization of this solution by an obstacle problem as the definition of a one-fluid flow, which is Definition 1.1, and does not prove that such a flow exists. In the same way, the two-fluid statement concerns the flows of Definition 2.1.
-- **Theorem 1.1.** The paper states the analyticity for the physical height $h(t,\cdot)$. The Lean statement uses the height $f(t,\cdot)=h(t,\cdot)+t$ in the falling frame, which differs from $h(t,\cdot)$ by a constant.
-- **Theorem 1.3.** In Lean, a test region carries its two Dirichlet solutions, and the infimum is taken over the test regions with $P(\Sigma)>0$.
-- **Theorem 1.6.** The Lean statement asserts in addition that the derivative exists at every point near the corner on both sides.
+- **Theorem 1.2.** The paper states the analyticity for the physical height $h(t,\cdot)$. The Lean statement uses the height $f(t,\cdot)=h(t,\cdot)+t$ in the falling frame, which differs from $h(t,\cdot)$ by a constant.
+- **Theorem 1.4.** In Lean, a test region carries its two Dirichlet solutions, and the infimum is taken over the test regions with $P(\Sigma)>0$.
+- **Theorem 1.7.** The Lean statement asserts in addition that the derivative exists at every point near the corner on both sides.
 - **Theorem 2.2.** The Lean statement asserts in addition that the corner-free times are dense.
 
 ## How the formalization was produced
