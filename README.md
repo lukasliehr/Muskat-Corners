@@ -2,18 +2,6 @@
 
 This repository contains a Lean 4 formalization of the main results of the paper *Waiting and smoothing of Muskat corners* by Kevin Buck, Javier Gómez-Serrano, Lukas Liehr, Ben Pineau and Mitchell Taylor. The results concern corners of the fluid interface in the two-dimensional Muskat problem. For one fluid below vacuum, the initial pressure determines whether a corner waits or smooths immediately. For two fluids, no corner persists over a time interval.
 
-## Where to start
-
-| File | Purpose |
-| --- | --- |
-| [Results/results.pdf](Results/results.pdf) | The formalized definitions and theorems in ordinary mathematical notation. No knowledge of Lean is needed. |
-| [Showcase.lean](Showcase.lean) | The same statements in Lean. The file imports only Mathlib, contains every definition needed to read the statements, and opens with a short guide to the Lean notation. Its seven `sorry` placeholders are intentional. |
-| [Showcase_WithProofs.lean](Showcase_WithProofs.lean) | The same seven statements with their proofs. |
-
-## The folder Results
-
-The folder [Results](Results) contains the single file [results.pdf](Results/results.pdf). Its purpose is to state exactly what has been formalized, for readers who are not familiar with Lean. Every definition and theorem in this file carries the name of the corresponding Lean declaration in [Showcase.lean](Showcase.lean), so each statement can be compared with its formal counterpart.
-
 ## Formalized statements
 
 The numbers refer to [Results/results.pdf](Results/results.pdf).
