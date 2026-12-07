@@ -1,6 +1,10 @@
-import Muskat.Two.FundamentalSolution
-import Muskat.Two.StreamScaling
-import Muskat.Analysis.WeakAlgebra
+module
+
+public import Muskat.Two.FundamentalSolution
+public import Muskat.Two.StreamScaling
+public import Muskat.Analysis.WeakAlgebra
+
+@[expose] public section
 
 /-! The selected logarithmic potential solves its whole-plane Poisson
 equation. The integrability proof retains the subtractions at infinity
@@ -53,7 +57,7 @@ theorem centered_logKernel_weakLaplacian {φ : ℂ → ℝ} (hφ : IsTestOn univ
 
 /-- The subtracted kernel integrated against a bounded strip source has an
 L¹ majorant depending continuously on the observation point. -/
-private theorem integral_norm_kernelDifference_le {g : ℝ → ℝ} {H : ℝ}
+theorem integral_norm_kernelDifference_le {g : ℝ → ℝ} {H : ℝ}
     (hg : Continuous g) (hH : ∀ x, |g x| ≤ H) (z : ℂ) :
     (∫ ζ, ‖stripSource g ζ * (logKernel (z-ζ) - logKernel (-ζ))‖) ≤
       ‖(integrable_kernelBracket z).toL1 (kernelBracket z)‖ + ‖z‖*(∫ ζ, ‖driftDensity g ζ‖) := by

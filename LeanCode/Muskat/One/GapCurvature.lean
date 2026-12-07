@@ -1,4 +1,8 @@
-import Muskat.One.HodographInverse
+module
+
+public import Muskat.One.HodographInverse
+
+@[expose] public section
 
 /-! # The uniform gap-scale curvature estimate -/
 

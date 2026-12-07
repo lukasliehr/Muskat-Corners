@@ -1,4 +1,8 @@
-import Muskat.Two.AngularSpectrum
+module
+
+public import Muskat.Two.AngularSpectrum
+
+@[expose] public section
 
 /-! # Finite radial expansion of an entire cone coordinate of polynomial growth -/
 

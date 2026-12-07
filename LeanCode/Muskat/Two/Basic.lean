@@ -1,4 +1,9 @@
-import Muskat.Definitions
+module
+
+public import Mathlib
+public import Muskat.Definitions
+
+@[expose] public section
 
 /-! Approximate finite-secant corners and the relative topology of the time interval. -/
 

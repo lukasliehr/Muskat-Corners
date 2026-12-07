@@ -1,6 +1,10 @@
-import Muskat.One.PreterminalLoads
-import Muskat.One.ScalePrimitive
-import Muskat.One.BlowupLimits
+module
+
+public import Muskat.One.PreterminalLoads
+public import Muskat.One.ScalePrimitive
+public import Muskat.One.BlowupLimits
+
+@[expose] public section
 
 /-! # The acute terminal profile is nonzero -/
 
@@ -12,7 +16,7 @@ open scoped ENNReal NNReal Topology
 
 namespace Muskat.Proof
 
-private theorem radius_pos {g : ℝ → ℝ} {x : ℝ} (C : CornerChart g x) {y : ℝ} (hy : 0 < y) :
+theorem radius_pos {g : ℝ → ℝ} {x : ℝ} (C : CornerChart g x) {y : ℝ} (hy : 0 < y) :
     0 < C.rayRadius y := norm_pos_iff.mpr (sub_ne_zero.mpr (fun h => by
       have H := congrArg Complex.im (C.F.injective h); simp at H; linarith))
 

@@ -1,4 +1,8 @@
-import Muskat.One.FlankScale
+module
+
+public import Muskat.One.FlankScale
+
+@[expose] public section
 
 /-! # Uniform convergence of the two flank derivatives from small secants -/
 

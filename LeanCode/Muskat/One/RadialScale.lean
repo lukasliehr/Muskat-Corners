@@ -1,4 +1,8 @@
-import Muskat.One.ChartRadial
+module
+
+public import Muskat.One.ChartRadial
+
+@[expose] public section
 
 /-! Scale comparisons for the physical position of the pressure ray. -/
 
@@ -9,7 +13,7 @@ open scoped Topology ContDiff NNReal
 
 namespace Muskat.Proof
 
-private theorem integrated_power_lower {h k : ℝ → ℝ} {a s y : ℝ} (hy : 0 < y)
+theorem integrated_power_lower {h k : ℝ → ℝ} {a s y : ℝ} (hy : 0 < y)
     (hs : 0 < s+1) (hc : Continuous h) (hd : ∀ t ∈ Ioo 0 y, HasDerivAt h (k t) t)
     (hb : ∀ t ∈ Ioo 0 y, a*(t/y)^s ≤ k t) :
     a*y/(s+1) ≤ h y-h 0 := by

@@ -1,5 +1,9 @@
-import Muskat.Two.ScaleTransmission
-import Muskat.Two.Wedge
+module
+
+public import Muskat.Two.ScaleTransmission
+public import Muskat.Two.Wedge
+
+@[expose] public section
 
 /-! Reflection across the horizontal axis transports both components of
 the weak gradient. The two phase coefficients exchange across a graph,

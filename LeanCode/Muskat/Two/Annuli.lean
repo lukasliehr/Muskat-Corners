@@ -1,4 +1,8 @@
-import Muskat.Two.ScaleDrift
+module
+
+public import Muskat.Two.ScaleDrift
+
+@[expose] public section
 
 /-! Annular truncations of the unrenormalized, centered drift. -/
 

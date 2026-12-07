@@ -1,4 +1,8 @@
-import Muskat.Two.StreamLimit
+module
+
+public import Muskat.Two.StreamLimit
+
+@[expose] public section
 
 /-! Local square-integrable testing and area-mean bounds for weak gradients. -/
 

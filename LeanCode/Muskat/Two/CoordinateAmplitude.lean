@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Oscillation of a plane coordinate on a closed disk, with all parameters variable. -/
 

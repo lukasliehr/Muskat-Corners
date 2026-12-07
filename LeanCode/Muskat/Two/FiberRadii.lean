@@ -1,6 +1,10 @@
-import Muskat.Two.FiberEnergy
-import Muskat.Two.CircleCapacity
-import Muskat.Two.HydraulicWinding
+module
+
+public import Muskat.Two.FiberEnergy
+public import Muskat.Two.CircleCapacity
+public import Muskat.Two.HydraulicWinding
+
+@[expose] public section
 
 /-! Vanishing capacity of finite-distortion fibers, separation by source
 circles, and the degree-one homeomorphism assembly. -/

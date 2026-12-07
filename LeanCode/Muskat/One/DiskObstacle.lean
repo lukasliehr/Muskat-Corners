@@ -1,5 +1,9 @@
-import Muskat.One.PinComparison
-import Muskat.Analysis.EnergySupport
+module
+
+public import Muskat.One.PinComparison
+public import Muskat.Analysis.EnergySupport
+
+@[expose] public section
 
 /-! # The continuous obstacle on a disk with an optional circular pin -/
 
@@ -37,7 +41,8 @@ theorem exists_diskObstacle {e s : ℝ} (he : e < 0 ∨ 0 < e) (he₁ : e ≤ 1/
   have H (z : ℂ) (hz : z ∉ U) : w z = l z := if_neg hz
   have hi (z : ℂ) (hz : z ∈ U) : w z = u z := if_pos hz
   have hf : Continuous w := by
-    apply continuous_if' _ _ cu.continuousOn l.continuous.continuousOn
+    classical
+    refine continuous_if' (p := fun z => z ∈ U) ?_ ?_ cu.continuousOn l.continuous.continuousOn
     · intro z hz
       have hn := (U.isOpen.frontier_eq ▸ hz : z ∈ closure (↑U : Set ℂ) \ ↑U).2
       change Tendsto u (𝓝[(↑U : Set ℂ)] z) (𝓝 (w z))

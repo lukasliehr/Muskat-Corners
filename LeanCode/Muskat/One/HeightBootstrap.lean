@@ -1,6 +1,10 @@
-import Muskat.One.HeightRecovery
-import Muskat.One.StaticToFlow
-import Muskat.One.PinnedFlux
+module
+
+public import Muskat.One.HeightRecovery
+public import Muskat.One.StaticToFlow
+public import Muskat.One.PinnedFlux
+
+@[expose] public section
 
 /-! # The pin-independent height implication in the static bootstrap variables -/
 

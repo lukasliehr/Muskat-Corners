@@ -1,4 +1,8 @@
-import Muskat.One.ReleasedAnalytic
+module
+
+public import Muskat.One.ReleasedAnalytic
+
+@[expose] public section
 
 /-! # Interior control of the free-boundary hodograph -/
 

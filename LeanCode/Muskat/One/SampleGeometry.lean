@@ -1,4 +1,8 @@
-import Muskat.One.RadialScale
+module
+
+public import Muskat.One.RadialScale
+
+@[expose] public section
 
 /-! Quantitative interior clearance of pressure-ray samples. -/
 
@@ -68,7 +72,7 @@ theorem ray_derivative_angle {mL mR : ℝ} (hg : Continuous g) (hs : InitialSide
     rw [lowerAngle,he,Complex.arg_ofReal_of_nonneg (show 0 ≤ y from le_of_lt hy),zero_sub,neg_div]
   rw [harg,sub_add_cancel]
 
-private theorem inward_margin (θ m : ℝ) (h : |θ-arctan m| < π/2) :
+theorem inward_margin (θ m : ℝ) (h : |θ-arctan m| < π/2) :
     0 < Real.cos θ + m*Real.sin θ := by
   have hp := Real.cos_pos_of_mem_Ioo (abs_lt.mp h)
   rw [Real.cos_sub,Real.sin_arctan,Real.cos_arctan] at hp

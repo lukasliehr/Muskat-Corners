@@ -1,5 +1,9 @@
-import Muskat.Two.AngularMeasure
-import Muskat.Two.AngularRadial
+module
+
+public import Muskat.Two.AngularMeasure
+public import Muskat.Two.AngularRadial
+
+@[expose] public section
 
 /-! # Exact transfer solutions on each constant-conductivity arc -/
 
@@ -11,7 +15,7 @@ open scoped ENNReal NNReal Topology BoundedContinuousFunction Interval
 
 namespace Muskat.Two
 
-private theorem unitPhase_derivative (k t : ℝ) :
+theorem unitPhase_derivative (k t : ℝ) :
     HasDerivAt (fun x : ℝ => unitPhase (k*x)) ((k:ℂ)*Complex.I*unitPhase (k*t)) t := by
   have H := (((hasDerivAt_id t).const_mul k).ofReal_comp.mul_const Complex.I).cexp
   apply H.congr_deriv

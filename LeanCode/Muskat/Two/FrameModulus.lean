@@ -1,4 +1,8 @@
-import Muskat.Two.FrameFamily
+module
+
+public import Muskat.Two.FrameFamily
+
+@[expose] public section
 
 /-! Uniform continuity of the graph in the rescaled time variable. -/
 
@@ -11,7 +15,7 @@ open scoped Topology ContDiff NNReal
 
 namespace Muskat.Two
 
-private theorem average_close_to_center {L : ℝ≥0} {g : ℝ → ℝ} (hg : LipschitzWith L g)
+theorem average_close_to_center {L : ℝ≥0} {g : ℝ → ℝ} (hg : LipschitzWith L g)
     {δ ξ : ℝ} {β : ℝ → ℝ} (hβ : IsTestOn univ β) (hn : ∀ x, 0 ≤ β x)
     (hi : ∫ x, β x = 1) (hs : tsupport β ⊆ Icc (ξ-δ) (ξ+δ)) :
     |(∫ x, β x*g x)-g ξ| ≤ L*δ := by
@@ -35,7 +39,7 @@ private theorem average_close_to_center {L : ℝ≥0} {g : ℝ → ℝ} (hg : Li
         exact mul_le_mul_of_nonneg_left (h.trans (mul_le_mul_of_nonneg_left hδ L.2)) (hn x)
     _ = _ := by rw [integral_mul_const,hi,one_mul]
 
-private theorem first_crossing {f : ℝ → ℝ} (hc : ContinuousOn f (Icc 0 1))
+theorem first_crossing {f : ℝ → ℝ} (hc : ContinuousOn f (Icc 0 1))
     (h0 : f 0 < 1) (h1 : 1 ≤ f 1) :
     ∃ v ∈ Icc (0:ℝ) 1, f v = 1 ∧ ∀ s ∈ Icc 0 v, f s ≤ 1 := by
   let K := {v ∈ Icc (0:ℝ) 1 | f v = 1}
@@ -57,7 +61,7 @@ namespace FrameFamily
 
 variable {a b : ℝ} {S : TwoFluid (Icc a b)} {t₀ : Icc a b} {x₀ : ℝ}
 
-private theorem graph_increment_of_center_bound (F : FrameFamily S t₀ x₀) (hab : a < b)
+theorem graph_increment_of_center_bound (F : FrameFamily S t₀ x₀) (hab : a < b)
     (hμ : S.μLower = S.μUpper) {B ε : ℝ} (_hB : 0 ≤ B) (hε : 0 < ε) :
     ∃ σ > 0, ∀ {r t : ℝ}, 0 < r → t ∈ Icc a b → |t-t₀| ≤ σ*r →
       (∀ u ∈ uIcc (t₀:ℝ) t, |F.graph r u 0| ≤ 1) →

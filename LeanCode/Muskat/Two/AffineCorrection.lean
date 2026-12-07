@@ -1,5 +1,9 @@
-import Muskat.Two.KernelContinuity
-import Muskat.Two.Darcy
+module
+
+public import Muskat.Two.KernelContinuity
+public import Muskat.Two.Darcy
+
+@[expose] public section
 
 /-! Affine correction to the logarithmic stream for bounded graphs. -/
 
@@ -22,10 +26,10 @@ def affineDrift (c : ℝ) (g : ℝ → ℝ) : ℂ := (c : ℂ) * ∫ ζ, driftDe
 def correctedStream (c : ℝ) (g : ℝ → ℝ) (z : ℂ) : ℝ :=
   renormalizedStream c g z + (z * affineDrift c g).re
 
-private def stripMajorant (H : ℝ) (ζ : ℂ) : ℝ :=
+def stripMajorant (H : ℝ) (ζ : ℂ) : ℝ :=
   (2*(1 + ζ.re^2)⁻¹) * (Icc (-H) H).indicator (fun _ => 1) ζ.im
 
-private theorem integrable_stripMajorant (H : ℝ) : Integrable (stripMajorant H) := by
+theorem integrable_stripMajorant (H : ℝ) : Integrable (stripMajorant H) := by
   have h := (integrable_inv_one_add_sq.const_mul 2).mul_prod
     ((integrableOn_const (μ := (volume : Measure ℝ)) (s := Icc (-H) H) (C := (1 : ℝ)) isCompact_Icc.measure_lt_top.ne).integrable_indicator
       (measurableSet_Icc (a := -H) (b := H)))
@@ -33,7 +37,7 @@ private theorem integrable_stripMajorant (H : ℝ) : Integrable (stripMajorant H
   exact (Complex.volume_preserving_equiv_real_prod.integrable_comp_emb
     Complex.measurableEquivRealProd.measurableEmbedding).mpr h
 
-private theorem stripSource_zero_outside {H : ℝ} {g : ℝ → ℝ} (hH : ∀ x, |g x| ≤ H)
+theorem stripSource_zero_outside {H : ℝ} {g : ℝ → ℝ} (hH : ∀ x, |g x| ≤ H)
     (ζ : ℂ) (hζ : ζ.im ∉ Icc (-H) H) : stripSource g ζ = 0 := by
   have hnon := (abs_nonneg (g ζ.re)).trans (hH ζ.re)
   obtain ⟨hl,hu⟩ := abs_le.mp (hH ζ.re)
@@ -44,14 +48,14 @@ private theorem stripSource_zero_outside {H : ℝ} {g : ℝ → ℝ} (hH : ∀ x
   · have h1 : H < ζ.im := lt_of_not_ge (fun h => hζ ⟨le_of_not_gt hh,h⟩)
     simp [stripSource,below,(hu.trans h1.le).not_gt,(hnon.trans h1.le).not_gt]
 
-private theorem measurable_driftDensity {g : ℝ → ℝ} (hg : Continuous g) :
+theorem measurable_driftDensity {g : ℝ → ℝ} (hg : Continuous g) :
     Measurable (driftDensity g) := by
   unfold driftDensity
   exact Measurable.ite ((isOpen_lt continuous_const continuous_norm).measurableSet)
     ((Complex.measurable_ofReal.comp (measurable_stripSource hg)).div (measurable_id.pow_const _))
     measurable_const
 
-private theorem driftDensity_bound {H : ℝ} {g : ℝ → ℝ} (hH : ∀ x, |g x| ≤ H) (ζ : ℂ) :
+theorem driftDensity_bound {H : ℝ} {g : ℝ → ℝ} (hH : ∀ x, |g x| ≤ H) (ζ : ℂ) :
     ‖driftDensity g ζ‖ ≤ stripMajorant H ζ := by
   by_cases hζ : ζ.im ∈ Icc (-H) H
   · rw [stripMajorant,indicator_of_mem hζ,mul_one,driftDensity]

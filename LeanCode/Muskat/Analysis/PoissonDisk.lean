@@ -1,4 +1,10 @@
-import Mathlib
+module
+
+public import Mathlib
+
+import all Mathlib.Analysis.Complex.Poisson
+
+@[expose] public section
 
 /-! # Harmonic Dirichlet extension from a circle -/
 
@@ -13,10 +19,10 @@ namespace Muskat.Proof
 def poissonIntegral (c : ℂ) (R : ℝ) (k : ℂ → ℝ) (w : ℂ) : ℝ :=
   circleAverage (fun z => poissonKernel c w z * k z) c R
 
-private def cauchyData (c : ℂ) (R : ℝ) (k : ℂ → ℝ) (w : ℂ) : ℂ :=
+def cauchyData (c : ℂ) (R : ℝ) (k : ℂ → ℝ) (w : ℂ) : ℂ :=
   (2 * π * I : ℂ)⁻¹ • ∮ z in C(c,R), (z - w)⁻¹ • (k z : ℂ)
 
-private theorem cauchyData_analytic {c w : ℂ} {R : ℝ} (hR : 0 < R)
+theorem cauchyData_analytic {c w : ℂ} {R : ℝ} (hR : 0 < R)
     {k : ℂ → ℝ} (hk : ContinuousOn k (sphere c R)) (hw : w ∈ ball c R) :
     AnalyticAt ℂ (cauchyData c R k) w := by
   let r : ℝ≥0 := ⟨R, hR.le⟩
@@ -27,7 +33,7 @@ private theorem cauchyData_analytic {c w : ℂ} {R : ℝ} (hR : 0 < R)
   change edist w c < (r : ℝ≥0∞)
   exact_mod_cast (show nndist w c < r from (show dist w c < R from hw))
 
-private theorem poissonIntegral_eq_re {c w : ℂ} {R : ℝ} (hR : 0 < R)
+theorem poissonIntegral_eq_re {c w : ℂ} {R : ℝ} (hR : 0 < R)
     {k : ℂ → ℝ} (hk : ContinuousOn k (sphere c R)) (hw : w ∈ ball c R) :
     poissonIntegral c R k w =
       (2 * cauchyData c R k w - circleAverage (fun z => (k z : ℂ)) c R).re := by
@@ -98,7 +104,7 @@ theorem continuousOn_poissonKernel {c w : ℂ} {R : ℝ} (hw : w ∈ ball c R) :
   have he : z - c - (w - c) = z - w := by abel
   simp [he, sub_ne_zero.mpr hzw]
 
-private theorem poisson_on_sphere_nonneg {c w z : ℂ} {R : ℝ} (hw : w ∈ ball c R)
+theorem poisson_on_sphere_nonneg {c w z : ℂ} {R : ℝ} (hw : w ∈ ball c R)
     (hz : z ∈ sphere c R) : 0 ≤ poissonKernel c w z := by
   unfold poissonKernel
   have h₁ : ‖z-c‖ = R := by simpa only [dist_eq_norm] using mem_sphere.mp hz
@@ -138,7 +144,7 @@ theorem poissonExtension_harmonic {c : ℂ} {R : ℝ} (hR : 0 < R)
   filter_upwards [isOpen_ball.mem_nhds hw] with z hz
   simp [poissonExtension, hz]
 
-private theorem poissonExtension_bound {c w : ℂ} {R : ℝ} (hw : w ∈ closedBall c R)
+theorem poissonExtension_bound {c w : ℂ} {R : ℝ} (hw : w ∈ closedBall c R)
     {k l u : ℂ → ℝ} (hk : ContinuousOn k (sphere c R))
     (hl : HarmonicOnNhd l (closedBall c R)) (hu : HarmonicOnNhd u (closedBall c R))
     (hb : ∀ z ∈ sphere c R, l z ≤ k z ∧ k z ≤ u z) :
@@ -156,9 +162,9 @@ private theorem poissonExtension_bound {c w : ℂ} {R : ℝ} (hw : w ∈ closedB
 
 /-- On the boundary circle this affine harmonic function is the squared
 distance from the marked point. -/
-private def circleBarrier (c ξ z : ℂ) : ℝ := 2 * ((ξ-z) * conj (ξ-c)).re
+def circleBarrier (c ξ z : ℂ) : ℝ := 2 * ((ξ-z) * conj (ξ-c)).re
 
-private theorem circleBarrier_eq {c ξ z : ℂ} {R : ℝ}
+theorem circleBarrier_eq {c ξ z : ℂ} {R : ℝ}
     (hξ : ξ ∈ sphere c R) (hz : z ∈ sphere c R) :
     circleBarrier c ξ z = dist z ξ ^ 2 := by
   have he : Complex.normSq (z-c) = Complex.normSq (ξ-c) := by
@@ -167,7 +173,7 @@ private theorem circleBarrier_eq {c ξ z : ℂ} {R : ℝ}
   simp [circleBarrier, Complex.normSq_apply, Complex.mul_re] at he ⊢
   nlinarith only [he]
 
-private theorem harmonic_circleBarrier (c ξ : ℂ) :
+theorem harmonic_circleBarrier (c ξ : ℂ) :
     HarmonicOnNhd (circleBarrier c ξ) univ := by
   intro z _
   have H : AnalyticAt ℂ (fun w : ℂ => 2 * ((ξ-w) * conj (ξ-c))) z := by fun_prop

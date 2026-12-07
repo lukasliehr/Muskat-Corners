@@ -1,5 +1,9 @@
-import Muskat.Analysis.GreenIdentity
-import Muskat.Analysis.EnergyMinimum
+module
+
+public import Muskat.Analysis.GreenIdentity
+public import Muskat.Analysis.EnergyMinimum
+
+@[expose] public section
 
 /-! # The energy space with zero trace
 
@@ -27,7 +31,7 @@ def testJet (U : Opens ℂ) (φ : 𝓓(U, ℝ)) : EnergyPair :=
   ⟨(φ.continuous.memLp_of_hasCompactSupport φ.hasCompactSupport).toLp φ,
    (gradient_memLp φ).toLp (∇ (φ : ℂ → ℝ))⟩
 
-private theorem gradient_test_add {U : Opens ℂ} (φ ψ : 𝓓(U, ℝ)) :
+theorem gradient_test_add {U : Opens ℂ} (φ ψ : 𝓓(U, ℝ)) :
     ∇ (↑(φ+ψ) : ℂ → ℝ) = ∇ (φ : ℂ → ℝ) + ∇ (ψ : ℂ → ℝ) := by
   funext z
   change (toDual ℝ ℂ).symm (fderiv ℝ (fun x => φ x + ψ x) z) = _
@@ -35,7 +39,7 @@ private theorem gradient_test_add {U : Opens ℂ} (φ ψ : 𝓓(U, ℝ)) :
     (ψ.contDiff.differentiable (by simp) z), map_add]
   rfl
 
-private theorem gradient_test_smul {U : Opens ℂ} (φ : 𝓓(U, ℝ)) (r : ℝ) :
+theorem gradient_test_smul {U : Opens ℂ} (φ : 𝓓(U, ℝ)) (r : ℝ) :
     ∇ (↑(r • φ) : ℂ → ℝ) = r • ∇ (φ : ℂ → ℝ) := by
   funext z
   change (toDual ℝ ℂ).symm (fderiv ℝ (fun x => r • φ x) z) = _
@@ -96,13 +100,16 @@ theorem poincare_dirichletSpace {U : Opens ℂ} {B : Set ℂ} (hB : IsCompact B)
   have h₂ := eLpNorm_le_eLpNorm_mul_rpow_measure_univ (μ := μ) (p := 1) (q := 2)
     (by norm_num) hder.aestronglyMeasurable
   change eLpNorm _ 1 (volume.restrict B) ≤ eLpNorm _ 2 (volume.restrict B)*D at h₂
-  rw [eLpNorm_restrict_eq_of_support_subset (f := fderiv ℝ (φ : ℂ → ℝ)) (s := B) (μ := volume) (p := 1) hsup,
-      eLpNorm_restrict_eq_of_support_subset (f := fderiv ℝ (φ : ℂ → ℝ)) (s := B) (μ := volume) (p := 2) hsup] at h₂
+  rw [eLpNorm_restrict_eq_of_support_subset (f := fderiv ℝ (φ : ℂ → ℝ)) (s := B) (μ := volume) (p := 1)
+        hder.aestronglyMeasurable hsup,
+      eLpNorm_restrict_eq_of_support_subset (f := fderiv ℝ (φ : ℂ → ℝ)) (s := B) (μ := volume) (p := 2)
+        hder.aestronglyMeasurable hsup] at h₂
   have h₃ : eLpNorm (φ : ℂ → ℝ) 2 volume ≤ A * (eLpNorm (fderiv ℝ (φ : ℂ → ℝ)) 2 volume * D) := by
     apply h₁.trans
     exact mul_le_mul_right h₂ (A : ℝ≥0∞)
   have hnorm : eLpNorm (∇ (φ : ℂ → ℝ)) 2 volume = eLpNorm (fderiv ℝ (φ : ℂ → ℝ)) 2 volume :=
-    eLpNorm_congr_norm_ae (ae_of_all _ fun z => (toDual ℝ ℂ).symm.norm_map _)
+    eLpNorm_congr_norm_ae (((toDual ℝ ℂ).symm.continuous.comp hder).aestronglyMeasurable)
+      hder.aestronglyMeasurable (ae_of_all _ fun z => (toDual ℝ ℂ).symm.norm_map _)
   have hfini : (A:ℝ≥0∞) * (eLpNorm (fderiv ℝ (φ : ℂ → ℝ)) 2 volume * D) ≠ ⊤ :=
     ENNReal.mul_ne_top ENNReal.coe_ne_top (ENNReal.mul_ne_top hmem.eLpNorm_ne_top hd)
   have H := ENNReal.toReal_mono hfini h₃

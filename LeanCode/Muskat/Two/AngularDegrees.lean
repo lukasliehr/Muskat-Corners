@@ -1,4 +1,8 @@
-import Muskat.Two.AngularPhase
+module
+
+public import Muskat.Two.AngularPhase
+
+@[expose] public section
 
 /-! # The degrees and parity of periodic two-phase angular modes -/
 

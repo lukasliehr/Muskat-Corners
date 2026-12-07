@@ -1,5 +1,9 @@
-import Muskat.Two.WholeRadial
-import Muskat.Two.NormalizedCornerMap
+module
+
+public import Muskat.Two.WholeRadial
+public import Muskat.Two.NormalizedCornerMap
+
+@[expose] public section
 
 /-! Local orientation of a hydraulic coordinate and its rescaled maps,
 derived from the whole-plane and disk radial area identities. -/

@@ -1,6 +1,10 @@
-import Muskat.Two.ConformalPhase
-import Muskat.Two.AngularSpectrum
-import Muskat.Two.AngularCoordinate
+module
+
+public import Muskat.Two.ConformalPhase
+public import Muskat.Two.AngularSpectrum
+public import Muskat.Two.AngularCoordinate
+
+@[expose] public section
 
 /-! # Local radial projection on disks meeting the cone vertex
 
@@ -14,11 +18,11 @@ noncomputable section
 open Set Filter Real Metric Complex MeasureTheory unitInterval
 open scoped Topology Interval
 
-private local instance (a b : ℝ) : CompactSpace (Set.uIcc a b) := isCompact_iff_compactSpace.mp isCompact_uIcc
+local instance (a b : ℝ) : CompactSpace (Set.uIcc a b) := isCompact_iff_compactSpace.mp isCompact_uIcc
 
 namespace Muskat.Two.AngularRadial
 
-private theorem disk_conserved {f : ℂ → ℂ} (hf : Continuous f) {m n k a b c T : ℝ}
+theorem disk_conserved {f : ℂ → ℂ} (hf : Continuous f) {m n k a b c T : ℝ}
     (hm : m ≠ 0) (hn : n ≠ 0) (hab : a ≤ b) (hbc : b ≤ c)
     (hD : DifferentiableOn ℂ (fun z => stretch m⁻¹ (f z)) {z | z.re<T ∧ z.im ∈ Ioo a b})
     (hE : DifferentiableOn ℂ (fun z => stretch n⁻¹ (f z)) {z | z.re<T ∧ z.im ∈ Ioo b c})
@@ -32,7 +36,7 @@ private theorem disk_conserved {f : ℂ → ℂ} (hf : Continuous f) {m n k a b 
     apply intervalIntegral.integral_congr;intro t _;dsimp only;rw [hc,per]
   rw [hb,hper] at H;linarith
 
-private theorem arc_bounded {f : ℂ → ℂ} {B t : ℝ} (hB : ∀ θ, ‖f (logPoint t θ)‖ ≤ B)
+theorem arc_bounded {f : ℂ → ℂ} {B t : ℝ} (hB : ∀ θ, ‖f (logPoint t θ)‖ ≤ B)
     (m k : ℝ) (A : ℂ) (a b : ℝ) :
     |projection f m k A a b t| ≤ (|m|+|m⁻¹|)*B*‖(⟨arc m k A,arc_continuous m k A⟩ : C(ℝ,ℂ)).comp
       (⟨Subtype.val,continuous_subtype_val⟩ : C(Set.uIcc a b,ℝ))‖*|b-a| := by

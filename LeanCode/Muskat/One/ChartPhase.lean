@@ -1,5 +1,9 @@
-import Muskat.One.ChartHomeomorph
-import Muskat.Analysis.HalfAnnulus
+module
+
+public import Muskat.One.ChartHomeomorph
+public import Muskat.Analysis.HalfAnnulus
+
+@[expose] public section
 
 /-! Boundary angles of a graph chart, obtained from its horizontal chord quotients. -/
 
@@ -73,7 +77,7 @@ namespace CornerChart
 
 variable {g : ℝ → ℝ} {x₀ : ℝ} (C : CornerChart g x₀)
 
-private theorem horizontal_line (a : ℂ) (t : ℝ) (ha : a.im < 0) :
+theorem horizontal_line (a : ℂ) (t : ℝ) (ha : a.im < 0) :
     HasDerivAt (fun s : ℝ => C.F (a + s)) (deriv C.F (a+t)) t := by
   have hD := ((C.analytic (a+t) (by simpa using ha)).differentiableAt.hasDerivAt.hasFDerivAt.restrictScalars ℝ)
   have hl : HasDerivAt (fun s : ℝ => a + (s : ℂ)) 1 t :=
@@ -147,7 +151,7 @@ theorem chord_arg_real (x : ℝ) {h : ℝ} (hh : 0 < h) :
     Complex.sub_re, Complex.sub_im, C.real_boundary]
   field_simp
 
-private theorem secant_angles {mL mR : ℝ} (hg : Continuous g) (hs : InitialSides g x₀ mL mR)
+theorem secant_angles {mL mR : ℝ} (hg : Continuous g) (hs : InitialSides g x₀ mL mR)
     {ε : ℝ} (hε : 0 < ε) : ∃ d > 0, ∀ u v : ℝ, u < v → x₀-d < u → v < x₀+d →
     (x₀ < u → |arctan ((g v-g u)/(v-u)) - arctan mR| ≤ ε) ∧
     (v < x₀ → |arctan ((g v-g u)/(v-u)) - arctan mL| ≤ ε) := by

@@ -1,4 +1,8 @@
-import Muskat.Analysis.Winding
+module
+
+public import Muskat.Analysis.Winding
+
+@[expose] public section
 
 /-! # The angular integral of a smooth closed curve -/
 

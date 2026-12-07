@@ -1,4 +1,8 @@
-import Muskat.Two.SpatialDifferences
+module
+
+public import Muskat.Two.SpatialDifferences
+
+@[expose] public section
 
 /-! The origin-normalized, continuous hydraulic coordinate and its
 physical stream, constructed from every supplied unequal-viscosity slice. -/

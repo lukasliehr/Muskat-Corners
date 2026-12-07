@@ -1,4 +1,8 @@
-import Muskat.Two.WeakCompactness
+module
+
+public import Muskat.Two.WeakCompactness
+
+@[expose] public section
 
 /-! Reconstruction of local weak L² limits of planar vector fields, with a
 single subsequence and representative valid on every bounded set. -/
@@ -22,7 +26,7 @@ theorem lp_vec_norm_sq {μ : Measure ℂ} {f : ℂ → ℂ} (hf : MemLp f 2 μ) 
     ‖hf.toLp f‖^2 = ∫ z, ‖f z‖^2 ∂μ := by
   rw [← real_inner_self_eq_norm_sq,lp_vec_inner]; simp only [real_inner_self_eq_norm_sq]
 
-private theorem integral_inner_indicator {S T : Set ℂ} (hT : MeasurableSet T) (hsub : T ⊆ S)
+theorem integral_inner_indicator {S T : Set ℂ} (hT : MeasurableSet T) (hsub : T ⊆ S)
     (f g : ℂ → ℂ) :
     (∫ z in S, inner ℝ (f z) (T.indicator g z)) = ∫ z in T, inner ℝ (f z) (g z) := by
   have he (z) : inner ℝ (f z) (T.indicator g z) = T.indicator (fun z => inner ℝ (f z) (g z)) z := by
@@ -61,7 +65,7 @@ theorem weakL2subseq {f : ℕ → ℂ → ℂ} (hf : ∀ n K, IsCompact K → Me
       Tendsto (fun n => ∫ z in K, inner ℝ (f (s n) z) (g z)) atTop
         (𝓝 (∫ z in K, inner ℝ (v i z) (g z))) := by
     have hgi : MemLp (K.indicator g) 2 (μ i) := by
-      apply (memLp_indicator_iff_restrict hK.measurableSet).mpr
+      apply (memLp_indicator_iff_restrict hK.measurableSet.nullMeasurableSet).mpr
       dsimp only [μ]; rwa [Measure.restrict_restrict hK.measurableSet,inter_eq_left.mpr hKi]
     simpa only [integral_inner_indicator hK.measurableSet hKi] using hw i _ hgi
   have hagree {i j : ℕ} (hij : i ≤ j) : (v i : ℂ → ℂ) =ᵐ[μ i] (v j : ℂ → ℂ) := by

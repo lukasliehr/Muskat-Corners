@@ -1,5 +1,9 @@
-import Muskat.Two.EqualStream
-import Muskat.Two.VelocityEquation
+module
+
+public import Muskat.Two.EqualStream
+public import Muskat.Two.VelocityEquation
+
+@[expose] public section
 
 /-! The fundamental solution for the stream's horizontal source. The angular
 derivative integrates to zero by periodicity; the radial derivative gives the
@@ -14,7 +18,7 @@ open scoped Topology ContDiff Laplacian
 
 namespace Muskat.Two
 
-private theorem directional_components (A : ℂ →L[ℝ] ℝ) (v : ℂ) :
+theorem directional_components (A : ℂ →L[ℝ] ℝ) (v : ℂ) :
     A v = v.re * A 1 + v.im * A I := by
   have he : v.re • (1 : ℂ) + v.im • I = v := by simp [real_smul]
   calc

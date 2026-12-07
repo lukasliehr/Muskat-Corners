@@ -1,4 +1,8 @@
-import Muskat.Two.AnnularEnergy
+module
+
+public import Muskat.Two.AnnularEnergy
+
+@[expose] public section
 
 /-! Scale-uniform contraction of the Dirichlet energy of homogeneous planar
 transmission solutions. The cutoff varies only on the annulus. -/
@@ -27,24 +31,24 @@ theorem diskEnergy_mono {w : ℂ → ℝ} {D : ℂ → ℂ} (hw : WeakSpatialGra
   setIntegral_mono_set (local_energy_integrable (hw.1 _ (isCompact_closedBall _ _)).2)
     (.of_forall (energyDensity_nonneg D)) (.of_forall (closedBall_subset_closedBall h))
 
-private def cutoffBase : ContDiffBump (0:ℂ) := ⟨1,2,by norm_num,by norm_num⟩
+def cutoffBase : ContDiffBump (0:ℂ) := ⟨1,2,by norm_num,by norm_num⟩
 
-private def diskCut (c : ℂ) (r : ℝ) (z : ℂ) := cutoffBase (r⁻¹ • (z-c))
+def diskCut (c : ℂ) (r : ℝ) (z : ℂ) := cutoffBase (r⁻¹ • (z-c))
 
-private theorem diskCut_test (c : ℂ) {r : ℝ} (hr : 0 < r) : IsTestOn univ (diskCut c r) := by
+theorem diskCut_test (c : ℂ) {r : ℝ} (hr : 0 < r) : IsTestOn univ (diskCut c r) := by
   let e := (Homeomorph.addRight (-c)).trans (Homeomorph.smul (Units.mk0 r⁻¹ (inv_ne_zero hr.ne')))
   have he : diskCut c r = (cutoffBase : ℂ → ℝ) ∘ e := rfl
   exact ⟨cutoffBase.contDiff.comp ((contDiff_const (c := r⁻¹)).smul (contDiff_id.sub contDiff_const)),
     he ▸ cutoffBase.hasCompactSupport.comp_homeomorph e,subset_univ _⟩
 
-private theorem diskCut_one (c : ℂ) {r : ℝ} (hr : 0 < r) {z : ℂ} (hz : z ∈ closedBall c r) :
+theorem diskCut_one (c : ℂ) {r : ℝ} (hr : 0 < r) {z : ℂ} (hz : z ∈ closedBall c r) :
     diskCut c r z = 1 := by
   apply cutoffBase.one_of_mem_closedBall
   change dist (r⁻¹ • (z-c)) 0 ≤ 1
   rw [dist_zero_right,norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr hr),inv_mul_eq_div,div_le_one hr]
   exact mem_closedBall_iff_norm.mp hz
 
-private theorem diskCut_support (c : ℂ) {r : ℝ} (hr : 0 < r) :
+theorem diskCut_support (c : ℂ) {r : ℝ} (hr : 0 < r) :
     tsupport (diskCut c r) ⊆ closedBall c (2*r) := by
   apply closure_minimal _ isClosed_closedBall
   intro z hz
@@ -55,7 +59,7 @@ private theorem diskCut_support (c : ℂ) {r : ℝ} (hr : 0 < r) :
   rw [norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr hr),inv_mul_eq_div,div_lt_iff₀ hr] at hnorm
   exact mem_closedBall_iff_norm.mpr hnorm.le
 
-private theorem diskCut_partial_bound :
+theorem diskCut_partial_bound :
     ∃ B > 0, ∀ c : ℂ, ∀ r > 0, ∀ e : ℂ, ‖e‖ = 1 → ∀ z, |spatialD e (diskCut c r) z| ≤ B/r := by
   obtain ⟨B,hB⟩ := (cutoffBase.hasCompactSupport.fderiv ℝ).exists_bound_of_continuous
     (cutoffBase.contDiff.continuous_fderiv (by decide : (1:WithTop ℕ∞) ≠ 0))
@@ -73,7 +77,7 @@ private theorem diskCut_partial_bound :
   rw [he,mul_one] at h
   exact h.trans ((hB _).trans ((le_abs_self B).trans (by linarith)))
 
-private theorem diskCut_partial_zero {c z e : ℂ} {R : ℝ} (hr : 0 < R)
+theorem diskCut_partial_zero {c z e : ℂ} {R : ℝ} (hr : 0 < R)
     (hz : z ∈ tsupport (diskCut c R)) (h : z ∉ shell c R) : spatialD e (diskCut c R) z = 0 := by
   have hZ := mem_closedBall_iff_norm.mp (diskCut_support c hr hz)
   have hlt : ‖z-c‖ < R := lt_of_not_ge (fun hh => h ⟨hh,hZ⟩)
@@ -81,7 +85,7 @@ private theorem diskCut_partial_zero {c z e : ℂ} {R : ℝ} (hr : 0 < R)
     filter_upwards [isOpen_ball.mem_nhds (mem_ball_iff_norm.mpr hlt)] with y hy using diskCut_one c hr (ball_subset_closedBall hy)
   rw [spatialD,hh.fderiv_eq]; simp
 
-private theorem shell_energy {w : ℂ → ℝ} {D : ℂ → ℂ} (hw : WeakSpatialGradient w D) (c : ℂ) {R : ℝ} (hR : 0 < R) :
+theorem shell_energy {w : ℂ → ℝ} {D : ℂ → ℂ} (hw : WeakSpatialGradient w D) (c : ℂ) {R : ℝ} (hR : 0 < R) :
     (∫ z in shell c R, energyDensity D z) = diskEnergy D c (2*R)-diskEnergy D c R := by
   have he : shell c R = closedBall c (2*R) \ ball c R := by
     ext z
@@ -122,7 +126,7 @@ theorem caccioppoli_shell {l M : ℝ} (hl : 0 < l) (hM : 0 < M) :
     exact subset_tsupport _ (show η z ≠ 0 from (diskCut_one p hR hz).trans_ne one_ne_zero)
   have hweighted : IntegrableOn (fun z => η z^2*H z) K := by
     have hh := (compact_memLp_top_continuous (ht.1.continuous.pow 2) hK)
-    exact ((memLp_one_iff_integrable.mpr hE).mul' hh : MemLp _ 1 (volume.restrict K)).integrable (by norm_num)
+    exact (hh.fun_mul (memLp_one_iff_integrable.mpr hE) : MemLp _ 1 (volume.restrict K)).integrable (by norm_num)
   have hleft : diskEnergy D p R ≤ ∫ z in K, η z^2*H z := by
     apply le_trans _ (setIntegral_mono_set hweighted (.of_forall fun z => mul_nonneg (sq_nonneg _) (energyDensity_nonneg _ _))
       (.of_forall hsub))
@@ -136,7 +140,7 @@ theorem caccioppoli_shell {l M : ℝ} (hl : 0 < l) (hM : 0 < M) :
   let G (z : ℂ) := (spatialD 1 η z)^2+(spatialD Complex.I η z)^2
   have hG : Continuous G := ((spatialD_test ht 1).1.continuous.pow 2).add ((spatialD_test ht Complex.I).1.continuous.pow 2)
   have hi : IntegrableOn (fun z => V z*G z) K := by
-    have hh := (memLp_one_iff_integrable.mpr (hVar hK)).mul' (compact_memLp_top_continuous hG hK) (r := 1)
+    have hh := (compact_memLp_top_continuous hG hK).fun_mul (memLp_one_iff_integrable.mpr (hVar hK)) (r := 1)
     change Integrable (fun z => V z*G z) (volume.restrict K)
     simpa only [mul_comm (G _)] using hh.integrable (by norm_num)
   have hIV : Integrable (A.indicator V) := (hVar ha).integrable_indicator ha.measurableSet

@@ -1,5 +1,9 @@
-import Muskat.Two.SelectorFits
-import Muskat.Two.SelectorPower
+module
+
+public import Muskat.Two.SelectorFits
+public import Muskat.Two.SelectorPower
+
+@[expose] public section
 
 /-! Quantitative selector bounds obtained from a homogeneous corner profile. -/
 

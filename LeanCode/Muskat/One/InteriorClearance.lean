@@ -1,5 +1,9 @@
-import Muskat.One.InteriorDistortion
-import Muskat.Analysis.BoundaryDerivative
+module
+
+public import Muskat.One.InteriorDistortion
+public import Muskat.Analysis.BoundaryDerivative
+
+@[expose] public section
 
 /-! Quantitative clearance of non-tangential parameter points and of reflected far edges. -/
 
@@ -10,7 +14,7 @@ open scoped Topology ContDiff NNReal
 
 namespace Muskat.Proof
 
-private theorem harmonic_disk_step {h : ℂ → ℝ} {w c : ℂ} {R : ℝ} (hR : 0 < R)
+theorem harmonic_disk_step {h : ℂ → ℝ} {w c : ℂ} {R : ℝ} (hR : 0 < R)
     (hu : HarmonicOnNhd h (closedBall c R)) (hn : ∀ z ∈ closedBall c R, 0 ≤ h z)
     (hd : dist w c ≤ R/2) : h c ≤ 3*h w := by
   have H := harmonic_disk_lower hR hu (fun z hz => hn z (sphere_subset_closedBall hz))

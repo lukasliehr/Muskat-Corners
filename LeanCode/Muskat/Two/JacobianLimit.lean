@@ -1,6 +1,10 @@
-import Muskat.Two.WeightedTest
-import Muskat.Two.ConformalPhase
-import Muskat.Analysis.SmoothRadialDegree
+module
+
+public import Muskat.Two.WeightedTest
+public import Muskat.Two.ConformalPhase
+public import Muskat.Analysis.SmoothRadialDegree
+
+@[expose] public section
 
 /-! # Stability of the signed Jacobian under local energy approximation -/
 
@@ -18,7 +22,7 @@ theorem SquareLimit.varying_mul {μ : Measure ℂ} {f k : ℕ → ℂ → ℝ} {
   have hn (n : ℕ) := memLp_top_of_bound (μ := μ) (hk n).aestronglyMeasurable B (ae_of_all _ (hb n))
   have hN := memLp_top_of_bound (μ := μ) hK.aestronglyMeasurable B (ae_of_all _ hb')
   let u (n : ℕ) (z : ℂ) := (k n z-K z)*F z
-  have hu (n : ℕ) : MemLp (u n) 2 μ := h.lim_mem.mul' ((hn n).sub hN)
+  have hu (n : ℕ) : MemLp (u n) 2 μ := ((hn n).sub hN).fun_mul h.lim_mem
   have hc : Tendsto (fun n => ∫ z, u n z^2 ∂μ) atTop (𝓝 0) := by
     have H := tendsto_integral_filter_of_dominated_convergence (μ := μ)
       (F := fun n z => u n z^2) (f := fun _ => (0:ℝ)) (fun z => (2*B)^2*F z^2)
@@ -34,14 +38,14 @@ theorem SquareLimit.varying_mul {μ : Measure ℂ} {f k : ℕ → ℂ → ℝ} {
         exact mul_le_mul_of_nonneg_right HH (sq_nonneg _)) (h.lim_mem.integrable_sq.const_mul _) (ae_of_all _ fun z => by
           simpa [u] using (((ht z).sub_const (K z)).mul_const (F z)).pow 2)
     simpa only [integral_zero] using H
-  refine ⟨fun n => (h.seq_mem n).mul' (hn n),h.lim_mem.mul' hN,?_⟩
+  refine ⟨fun n => (hn n).fun_mul (h.seq_mem n),hN.fun_mul h.lim_mem,?_⟩
   apply squeeze_zero (fun _ => integral_nonneg (fun _ => sq_nonneg _)) (g := fun n =>
     2*B^2*(∫ z, (f n z-F z)^2 ∂μ) + 2*(∫ z, u n z^2 ∂μ))
   · intro n
     have i₁ := ((h.seq_mem n).sub h.lim_mem).integrable_sq
     have i₂ := (hu n).integrable_sq
     have h₁ : Integrable (fun z => (k n z*f n z-K z*F z)^2) μ :=
-      (((h.seq_mem n).mul' (hn n)).sub (h.lim_mem.mul' hN)).integrable_sq
+      (((hn n).fun_mul (h.seq_mem n)).sub (hN.fun_mul h.lim_mem)).integrable_sq
     have ia : Integrable (fun z => 2*B^2*(f n z-F z)^2) μ := i₁.const_mul _
     have ib : Integrable (fun z => 2*u n z^2) μ := i₂.const_mul _
     rw [← integral_const_mul,← integral_const_mul,← integral_add ia ib]

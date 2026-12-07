@@ -1,5 +1,9 @@
-import Muskat.One.FlankRegularity
-import Muskat.One.InteriorDistortion
+module
+
+public import Muskat.One.FlankRegularity
+public import Muskat.One.InteriorDistortion
+
+@[expose] public section
 
 /-! # Local Lipschitz bounds for a conformal chart on the smooth flanks -/
 

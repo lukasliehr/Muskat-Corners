@@ -1,5 +1,9 @@
-import Muskat.Two.RoundIteration
-import Muskat.Two.NormalizedCornerMap
+module
+
+public import Muskat.Two.RoundIteration
+public import Muskat.Two.NormalizedCornerMap
+
+@[expose] public section
 
 /-! Scale-independent upper polynomial growth and lower bounds on fixed
 circles for normalized, weakly quasisymmetric plane coordinates. -/

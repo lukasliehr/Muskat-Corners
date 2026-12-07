@@ -1,7 +1,11 @@
-import Muskat.Analysis.RiemannMapping
-import Muskat.Analysis.Weak
-import Muskat.Analysis.PoissonDisk
-import Muskat.One.InnerDomains
+module
+
+public import Muskat.Analysis.RiemannMapping
+public import Muskat.Analysis.Weak
+public import Muskat.Analysis.PoissonDisk
+public import Muskat.One.InnerDomains
+
+@[expose] public section
 
 /-! Compactly contained smooth subdomains with solvable harmonic Dirichlet problems. -/
 
@@ -25,7 +29,7 @@ theorem isSimplyConnected_below {g : ℝ → ℝ} (hg : Continuous g) :
   rw [he, Homeomorph.isSimplyConnected_image, IsSimplyConnected]
   infer_instance
 
-private theorem conformal_boundary {S : Set ℂ} {F : ℂ → ℂ} {r : ℝ}
+theorem conformal_boundary {S : Set ℂ} {F : ℂ → ℂ} {r : ℝ}
     (hS : IsOpen S) (hF : AnalyticOnNhd ℂ F S) (hd : ∀ z ∈ S, deriv F z ≠ 0)
     (hr : 0 < r) {U : Set ℂ} (hU : U = S ∩ F ⁻¹' ball 0 r)
     (hcl : closure U ⊆ S) (hfr : ∀ z ∈ frontier U, ‖F z‖ = r) : HasC2Boundary U := by

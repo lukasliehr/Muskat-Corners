@@ -1,5 +1,9 @@
-import Muskat.Two.AngularDegrees
-import Muskat.Analysis.Winding
+module
+
+public import Muskat.Two.AngularDegrees
+public import Muskat.Analysis.Winding
+
+@[expose] public section
 
 /-! # Angular transfer and lifted arguments of the cone modes -/
 

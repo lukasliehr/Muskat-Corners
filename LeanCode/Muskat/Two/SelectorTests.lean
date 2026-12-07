@@ -1,4 +1,8 @@
-import Muskat.Two.WedgeTest
+module
+
+public import Muskat.Two.WedgeTest
+
+@[expose] public section
 
 /-! Compact moment tests for a moving two-ray corner. -/
 

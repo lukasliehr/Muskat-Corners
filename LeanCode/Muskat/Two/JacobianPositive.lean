@@ -1,4 +1,8 @@
-import Muskat.Two.HydraulicProper
+module
+
+public import Muskat.Two.HydraulicProper
+
+@[expose] public section
 
 /-! The hydraulic Jacobian is positive almost everywhere, including for
 rough interfaces. On either open phase the critical set of a nonconstant

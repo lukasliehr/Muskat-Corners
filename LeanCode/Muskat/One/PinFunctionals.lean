@@ -1,5 +1,9 @@
-import Muskat.One.TraceCutoffs
-import Muskat.One.ObstacleComparison
+module
+
+public import Muskat.One.TraceCutoffs
+public import Muskat.One.ObstacleComparison
+
+@[expose] public section
 
 /-! # The pin height and trace moment along the actual loading path -/
 
@@ -19,7 +23,7 @@ def pinHeight (e ρ : ℝ) (u : ℂ → ℝ) : ℝ :=
 /-- The fixed cutoff of the actual contact trace in boundary coordinates. -/
 def pinTrace (a : ℝ) (ha : 0 < a) (G : ℝ → ℂ) (V : ℂ → ℝ) (x : ℝ) := traceCutoff a ha x * V (G x)
 
-private theorem height_bounded {e ρ s : ℝ} (he : 0 < e) {u : ℂ → ℝ} (hu : ∀ z, u z ∈ Icc 0 s) :
+theorem height_bounded {e ρ s : ℝ} (he : 0 < e) {u : ℂ → ℝ} (hu : ∀ z, u z ∈ Icc 0 s) :
     BddAbove (insert 0 ((fun z : ℂ => u z/‖z‖^2) '' {z : ℂ | e < ‖z‖ ∧ ‖z‖ < ρ})) := by
   have hs := (hu 0).1.trans (hu 0).2
   refine ⟨s/e^2,?_⟩

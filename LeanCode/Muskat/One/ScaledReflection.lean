@@ -1,6 +1,10 @@
-import Muskat.One.GraphReflection
-import Muskat.One.ChartNormal
-import Muskat.Analysis.Scale
+module
+
+public import Muskat.One.GraphReflection
+public import Muskat.One.ChartNormal
+public import Muskat.Analysis.Scale
+
+@[expose] public section
 
 /-! Reflection and far-edge clearance on a scale-normalized chart. -/
 

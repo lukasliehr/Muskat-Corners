@@ -1,6 +1,6 @@
 {
-  "challenge_module": "Showcase",
-  "solution_module": "Showcase_WithProofs",
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
   "theorem_names": [
     "Muskat.pressure_criterion",
     "Muskat.obtuse_corner_smooths",

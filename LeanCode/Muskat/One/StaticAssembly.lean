@@ -1,7 +1,11 @@
-import Muskat.One.ExteriorCost
-import Muskat.One.StaticRay
-import Muskat.One.HeightBootstrap
-import Muskat.One.UniformBootstrap
+module
+
+public import Muskat.One.ExteriorCost
+public import Muskat.One.StaticRay
+public import Muskat.One.HeightBootstrap
+public import Muskat.One.UniformBootstrap
+
+@[expose] public section
 
 /-! # Closing the simultaneous bootstrap for the actual disk solutions -/
 

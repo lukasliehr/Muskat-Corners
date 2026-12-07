@@ -1,4 +1,8 @@
-import Muskat.Two.AngularTwoModes
+module
+
+public import Muskat.Two.AngularTwoModes
+
+@[expose] public section
 
 /-! # Physical two-mode coordinates of a two-phase cone -/
 

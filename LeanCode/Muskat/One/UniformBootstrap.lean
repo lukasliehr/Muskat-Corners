@@ -1,4 +1,8 @@
-import Muskat.One.StaticBootstrap
+module
+
+public import Muskat.One.StaticBootstrap
+
+@[expose] public section
 
 /-! # A pin-independent bound on the small branch of the load interval -/
 

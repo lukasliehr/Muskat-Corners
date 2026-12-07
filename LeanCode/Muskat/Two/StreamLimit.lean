@@ -1,5 +1,9 @@
-import Muskat.Two.StreamPrimitive
-import Muskat.Two.LocalLimit
+module
+
+public import Muskat.Two.StreamPrimitive
+public import Muskat.Two.LocalLimit
+
+@[expose] public section
 
 /-! Reconstruction and normalization of a global local-H¹ stream. -/
 
@@ -19,7 +23,7 @@ theorem compact_memLp_of_continuous {u : ℂ → ℝ} (hu : Continuous u) {K : S
   apply MemLp.of_bound hu.aestronglyMeasurable C
   filter_upwards [self_mem_ae_restrict (μ := (volume : Measure ℂ)) hK.measurableSet] with z hz using hC z hz
 
-private theorem localPairing_tendsto {f : ℕ → ℂ → ℝ} {g φ : ℂ → ℝ} (hφ : Continuous φ)
+theorem localPairing_tendsto {f : ℕ → ℂ → ℝ} {g φ : ℂ → ℝ} (hφ : Continuous φ)
     (hc : HasCompactSupport φ) (hf : ∀ n, MemLp (f n) 2 (volume.restrict (tsupport φ)))
     (hg : MemLp g 2 (volume.restrict (tsupport φ)))
     (ht : Tendsto (fun n => ∫ z in tsupport φ, (f n z-g z)^2) atTop (𝓝 0)) :
@@ -45,7 +49,7 @@ private theorem localPairing_tendsto {f : ℕ → ℂ → ℝ} {g φ : ℂ → �
     rw [hz,hφz,Real.inner_apply]
   simpa only [V,W,hx] using hinner
 
-private theorem streamForm_difference_bound (v₁ v₂ w₁ w₂ : ℂ → ℝ) (z : ℂ) :
+theorem streamForm_difference_bound (v₁ v₂ w₁ w₂ : ℂ → ℝ) (z : ℂ) :
     ‖streamForm v₁ v₂ z-streamForm w₁ w₂ z‖^2 ≤
       2*((v₁ z-w₁ z)^2+(v₂ z-w₂ z)^2) := by
   have he : streamForm v₁ v₂ z-streamForm w₁ w₂ z =
@@ -57,7 +61,7 @@ private theorem streamForm_difference_bound (v₁ v₂ w₁ w₂ : ℂ → ℝ) 
   have hs := mul_self_le_mul_self (norm_nonneg _) h
   nlinarith [sq_abs (v₁ z-w₁ z),sq_abs (v₂ z-w₂ z),sq_nonneg (|v₁ z-w₁ z|-|v₂ z-w₂ z|)]
 
-private theorem mean_sub {u v : ℂ → ℝ} (hu : Continuous u) (hv : Continuous v) (c : ℂ) {R : ℝ} :
+theorem mean_sub {u v : ℂ → ℝ} (hu : Continuous u) (hv : Continuous v) (c : ℂ) {R : ℝ} :
     diskMean (u-v) c R = diskMean u c R-diskMean v c R := by
   have hi := hu.continuousOn.integrableOn_compact (μ := (volume : Measure ℂ)) (isCompact_closedBall c R)
   have hj := hv.continuousOn.integrableOn_compact (μ := (volume : Measure ℂ)) (isCompact_closedBall c R)

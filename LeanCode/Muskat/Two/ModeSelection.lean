@@ -1,5 +1,9 @@
-import Muskat.Two.ModeScale
-import Muskat.Two.PairCompactness
+module
+
+public import Muskat.Two.ModeScale
+public import Muskat.Two.PairCompactness
+
+@[expose] public section
 
 /-! Interpolation between dyadic radii and selection of one homogeneous cone mode. -/
 
@@ -21,7 +25,7 @@ namespace CornerModePair
 
 variable {v : ℂ} (P : CornerModePair v)
 
-private theorem nearest_dyadic {r : ℕ → ℝ} (hr : ∀ n, 0 < r n) (ht : Tendsto r atTop (𝓝[>] 0)) :
+theorem nearest_dyadic {r : ℕ → ℝ} (hr : ∀ n, 0 < r n) (ht : Tendsto r atTop (𝓝[>] 0)) :
     ∃ d : ℕ → ℕ, Tendsto d atTop atTop ∧ ∀ᶠ n in atTop, dyadic (d n)/r n ∈ Icc (1:ℝ) 2 := by
   let s (n : ℕ) := min (r n) 1
   have H (n : ℕ) := exists_nat_pow_near_of_lt_one (lt_min (hr n) zero_lt_one) (min_le_right (r n) 1)
@@ -43,7 +47,7 @@ private theorem nearest_dyadic {r : ℕ → ℝ} (hr : ∀ n, 0 < r n) (ht : Ten
     refine ⟨(one_le_div (hr n)).mpr ?_,(div_le_iff₀ (hr n)).mpr (hD n).le⟩
     simpa only [dyadic,min_eq_left hn.le] using hhi n
 
-private theorem interpolated_share {Φ : ℂ → ℂ} {c : ℂ}
+theorem interpolated_share {Φ : ℂ → ℂ} {c : ℂ}
     (hM : ∀ r > 0, 0 < coordinateAmplitude Φ c r) {σ : ℝ}
     (H : Tendsto (fun n => P.share (normalizedCornerMap Φ c (dyadic n))) atTop (𝓝 σ))
     {r : ℕ → ℝ} (hr : ∀ n, 0 < r n) (ht : Tendsto r atTop (𝓝[>] 0))

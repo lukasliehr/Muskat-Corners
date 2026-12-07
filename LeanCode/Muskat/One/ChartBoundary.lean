@@ -1,4 +1,8 @@
-import Muskat.One.ChartLevels
+module
+
+public import Muskat.One.ChartLevels
+
+@[expose] public section
 
 /-! The continuous boundary coordinate and exclusion of collapsed boundary arcs. -/
 

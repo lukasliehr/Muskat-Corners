@@ -1,6 +1,10 @@
-import Muskat.One.ChartCollar
-import Muskat.One.PinLipschitz
-import Muskat.One.TraceCutoffs
+module
+
+public import Muskat.One.ChartCollar
+public import Muskat.One.PinLipschitz
+public import Muskat.One.TraceCutoffs
+
+@[expose] public section
 
 /-! # Compact Lipschitz traces for a fixed pressure-coordinate half-disk -/
 

@@ -1,5 +1,9 @@
-import Muskat.One.SampleGeometry
-import Muskat.One.Growth
+module
+
+public import Muskat.One.SampleGeometry
+public import Muskat.One.Growth
+
+@[expose] public section
 
 /-! Harnack comparison of physical vertical samples and the pressure ray. -/
 

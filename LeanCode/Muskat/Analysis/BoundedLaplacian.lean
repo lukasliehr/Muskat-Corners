@@ -1,4 +1,8 @@
-import Muskat.One.Gradient
+module
+
+public import Muskat.One.Gradient
+
+@[expose] public section
 
 /-! # Interior estimates for a bounded distributional source -/
 

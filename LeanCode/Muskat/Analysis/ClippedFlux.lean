@@ -1,5 +1,9 @@
-import Muskat.Analysis.RectangleGreen
-import Muskat.Analysis.SmoothClip
+module
+
+public import Muskat.Analysis.RectangleGreen
+public import Muskat.Analysis.SmoothClip
+
+@[expose] public section
 
 /-! Compact exterior Green tests for a positive phase with a classical Poisson equation. -/
 
@@ -75,7 +79,7 @@ def phaseFluxDensity (F : ℂ → ℂ) (V : ℂ → ℝ) (q : ℂ → ℝ) (τ :
     phaseClip τ v*chartJacobian F z) +
   2*q z*phaseClip τ v * (fderiv ℝ q z 1*fluxX F V z + fderiv ℝ q z Complex.I*fluxY F V z)
 
-private theorem clipped_fields {F : ℂ → ℂ} {V q : ℂ → ℝ} {τ : ℝ} (hτ : 0 < τ) {z : ℂ}
+theorem clipped_fields {F : ℂ → ℂ} {V q : ℂ → ℝ} {τ : ℝ} (hτ : 0 < τ) {z : ℂ}
     (hc : ContinuousAt (V ∘ F) z) (hoff : q =ᶠ[𝓝 z] 0 ∨ V (F z) < τ ∨
       ContDiffAt ℝ 1 q z ∧ ContDiffAt ℝ 2 F z ∧ ContDiffAt ℝ 2 V (F z) ∧ (Δ V) (F z) = 1) :
     let U (w : ℂ) := q w^2*phaseClip τ (V (F w))*fluxX F V w

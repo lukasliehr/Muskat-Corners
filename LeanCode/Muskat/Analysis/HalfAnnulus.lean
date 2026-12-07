@@ -1,4 +1,8 @@
-import Muskat.Analysis.Halfplane
+module
+
+public import Muskat.Analysis.Halfplane
+
+@[expose] public section
 
 /-! Harmonic comparison near an isolated boundary point of the half-plane. -/
 
@@ -18,7 +22,7 @@ theorem halfDiskBarrier_continuous : Continuous halfDiskBarrier := by
 theorem halfDiskBarrier_harmonic (z : ℂ) : HarmonicAt halfDiskBarrier z :=
   (show AnalyticAt ℂ (fun z : ℂ => z^2+2*Complex.I*z) z by fun_prop).harmonicAt_re
 
-private theorem halfDiskBarrier_eq (z : ℂ) :
+theorem halfDiskBarrier_eq (z : ℂ) :
     halfDiskBarrier z = z.re^2 - z.im^2 - 2*z.im := by
   simp [halfDiskBarrier, pow_two, Complex.mul_re, Complex.mul_im, sub_eq_add_neg]
 

@@ -1,4 +1,10 @@
-import Muskat.Analysis.Halfplane
+module
+
+public import Muskat.Analysis.Halfplane
+
+import all Mathlib.MeasureTheory.Measure.ResolventTransform
+
+@[expose] public section
 
 /-! # Poisson representation on the lower half-plane
 
@@ -63,10 +69,10 @@ theorem halfPoisson_formula (k : ℝ → ℝ) (x : ℝ) {y : ℝ} (hy : 0 < y) :
   field_simp [hy.ne']
   simp [G, mul_comm]
 
-private def boundaryDensity (k : ℝ → ℝ) (u : ℝ) : ℝ≥0∞ :=
+def boundaryDensity (k : ℝ → ℝ) (u : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (k u * (1+u^2)⁻¹)
 
-private theorem finite_boundaryMeasure {k : ℝ → ℝ} (hk : Continuous k)
+theorem finite_boundaryMeasure {k : ℝ → ℝ} (hk : Continuous k)
     (hn : ∀ u, 0 ≤ k u) {M : ℝ} (hM : ∀ u, |k u| ≤ M) :
     IsFiniteMeasure (volume.withDensity (boundaryDensity k)) := by
   apply isFiniteMeasure_withDensity
@@ -78,10 +84,10 @@ private theorem finite_boundaryMeasure {k : ℝ → ℝ} (hk : Continuous k)
   rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (by positivity : 0 ≤ (1+u^2)⁻¹)]
   exact mul_le_mul_of_nonneg_right (hM u) (by positivity)
 
-private def analyticPoisson (μ : Measure ℝ) (z : ℂ) : ℂ :=
+def analyticPoisson (μ : Measure ℝ) (z : ℂ) : ℂ :=
   (μ.real univ : ℂ) * z + (1+z^2) * resolventTransform μ z
 
-private theorem analyticPoisson_analytic (μ : Measure ℝ) [IsFiniteMeasure μ] {z : ℂ}
+theorem analyticPoisson_analytic (μ : Measure ℝ) [IsFiniteMeasure μ] {z : ℂ}
     (hz : z.im < 0) : AnalyticAt ℂ (analyticPoisson μ) z := by
   have hm : z ∉ (algebraMap ℝ ℂ) '' μ.support := by
     rintro ⟨r, _, rfl⟩
@@ -92,7 +98,7 @@ private theorem analyticPoisson_analytic (μ : Measure ℝ) [IsFiniteMeasure μ]
   have ha := ((analyticOn_resolventTransform (μ := μ)).analyticAt (ho.mem_nhds hm))
   exact (analyticAt_const.mul analyticAt_id).add ((analyticAt_const.add (analyticAt_id.pow 2)).mul ha)
 
-private theorem imag_herglotz (u : ℝ) (z : ℂ) (hz : z.im < 0) :
+theorem imag_herglotz (u : ℝ) (z : ℂ) (hz : z.im < 0) :
     (z + (1 + z^2) * ((u : ℂ)-z)⁻¹).im =
       (1+u^2)*z.im/((u-z.re)^2+z.im^2) := by
   have h : (u-z.re)^2+z.im^2 ≠ 0 := by positivity [sq_pos_of_ne_zero (ne_of_lt hz)]
@@ -100,7 +106,7 @@ private theorem imag_herglotz (u : ℝ) (z : ℂ) (hz : z.im < 0) :
   field_simp
   ring_nf at h ⊢
 
-private theorem analyticPoisson_im {k : ℝ → ℝ} (hk : Continuous k)
+theorem analyticPoisson_im {k : ℝ → ℝ} (hk : Continuous k)
     (hn : ∀ u, 0 ≤ k u) {M : ℝ} (hM : ∀ u, |k u| ≤ M) {z : ℂ} (hz : z.im < 0) :
     (analyticPoisson (volume.withDensity (boundaryDensity k)) z).im =
       ∫ u : ℝ, k u * z.im / ((u-z.re)^2+z.im^2) := by

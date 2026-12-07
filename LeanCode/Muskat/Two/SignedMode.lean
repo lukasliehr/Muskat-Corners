@@ -1,4 +1,8 @@
-import Muskat.Two.ModeSelection
+module
+
+public import Muskat.Two.ModeSelection
+
+@[expose] public section
 
 /-! Continuity and unit-disk normalization fix the magnitude and sign of a pure cone limit. -/
 
@@ -9,7 +13,7 @@ open scoped Topology
 
 namespace Muskat.Two
 
-private theorem fixed_sign_near_zero {f : ℝ → ℝ} (hc : Continuous f) (hn : ∀ᶠ r : ℝ in 𝓝[>] 0, f r ≠ 0) :
+theorem fixed_sign_near_zero {f : ℝ → ℝ} (hc : Continuous f) (hn : ∀ᶠ r : ℝ in 𝓝[>] 0, f r ≠ 0) :
     ∃ σ : ℝ, σ ≠ 0 ∧ ∀ᶠ r : ℝ in 𝓝[>] 0, 0 < σ*f r := by
   obtain ⟨R,hR,HR⟩ := mem_nhdsGT_iff_exists_Ioc_subset.mp hn
   let σ : ℝ := if f R < 0 then -1 else 1

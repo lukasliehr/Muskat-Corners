@@ -1,4 +1,8 @@
-import Muskat.One.ScalePrimitive
+module
+
+public import Muskat.One.ScalePrimitive
+
+@[expose] public section
 
 /-! # Logarithmic divergence of the terminal ray weight -/
 

@@ -1,5 +1,9 @@
-import Muskat.One.Trace
-import Muskat.Analysis.PoissonRatio
+module
+
+public import Muskat.One.Trace
+public import Muskat.Analysis.PoissonRatio
+
+@[expose] public section
 
 /-! # The Poisson normal difference and the symmetrized boundary form -/
 
@@ -18,15 +22,15 @@ theorem integral_inverse_quadratic (x : ℝ) {y : ℝ} (hy : 0 < y) :
   field_simp at H
   simpa only [one_div,mul_comm y] using H.symm
 
-private theorem translated_weight {y : ℝ} (hy : 0 < y) (x : ℝ) :
+theorem translated_weight {y : ℝ} (hy : 0 < y) (x : ℝ) :
     Integrable (fun v : ℝ => ((v-x)^2+y^2)⁻¹) := by
   simpa only [sub_eq_add_neg] using (integrable_inv_sq_add_sq hy).comp_add_right (-x)
 
 /-- One of the two terms interchanged by swapping coordinates. -/
-private def fluxTerm (f g : ℝ → ℝ) (y : ℝ) (z : ℝ × ℝ) :=
+def fluxTerm (f g : ℝ → ℝ) (y : ℝ) (z : ℝ × ℝ) :=
   (f z.1 - f z.2) * g z.1 / ((z.1-z.2)^2+y^2)
 
-private theorem fluxTerm_integrable {f g : ℝ → ℝ} (hf : Measurable f) {M : ℝ}
+theorem fluxTerm_integrable {f g : ℝ → ℝ} (hf : Measurable f) {M : ℝ}
     (hM : ∀ u, |f u| ≤ M) (hgm : Measurable g) (hg : Integrable g) {y : ℝ} (hy : 0 < y) :
     Integrable (fluxTerm f g y) (volume.prod volume) := by
   have hi := (measurePreserving_prod_sub (volume : Measure ℝ) volume).integrable_comp_of_integrable

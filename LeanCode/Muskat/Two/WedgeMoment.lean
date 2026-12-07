@@ -1,5 +1,9 @@
-import Muskat.Two.FrameModulus
-import Muskat.Two.WedgeTest
+module
+
+public import Muskat.Two.FrameModulus
+public import Muskat.Two.WedgeTest
+
+@[expose] public section
 
 /-! The two-parameter flux limit in the moving frame. -/
 
@@ -12,7 +16,7 @@ open scoped Topology ContDiff NNReal
 
 namespace Muskat.Two
 
-private theorem trace_moment_tendsto {g : ℝ → ℝ} {f : ℕ → ℝ → ℝ} {L : ℝ≥0}
+theorem trace_moment_tendsto {g : ℝ → ℝ} {f : ℕ → ℝ → ℝ} {L : ℝ≥0}
     (hg : Continuous g) (hf : ∀ n, LipschitzWith L (f n))
     (hl : ∀ x, Tendsto (fun n => f n x) atTop (𝓝 (g x))) (c : ℝ) {η : ℝ → ℝ} (hη : IsTestOn univ η) :
     Tendsto (fun n => ∫ x, η x*nonlinearTrace c (f n) x) atTop (𝓝 (∫ x, η x*nonlinearTrace c g x)) := by

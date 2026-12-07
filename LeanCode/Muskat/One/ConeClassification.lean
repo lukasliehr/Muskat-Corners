@@ -1,5 +1,9 @@
-import Muskat.One.ConeChords
-import Muskat.One.ReleasedGraph
+module
+
+public import Muskat.One.ConeChords
+public import Muskat.One.ReleasedGraph
+
+@[expose] public section
 
 /-! # Classification of nonzero homogeneous cone profiles -/
 
@@ -11,7 +15,7 @@ open scoped ContDiff Laplacian Topology NNReal
 
 namespace Muskat.Proof
 
-private theorem complexGradient_top {L : ℝ≥0} (P : GraphObstacle L) (x : ℝ) :
+theorem complexGradient_top {L : ℝ≥0} (P : GraphObstacle L) (x : ℝ) :
     complexGradient P.u (apex P.current x) = 0 := by
   let c := apex P.current x
   have h := (P.bounds c).2
@@ -20,7 +24,7 @@ private theorem complexGradient_top {L : ℝ≥0} (P : GraphObstacle L) (x : ℝ
   change complexGradient P.u c = 0
   simp [complexGradient,hm.fderiv_eq_zero]
 
-private theorem phase_match {L : ℝ≥0} (P : GraphObstacle L) (hom : HomogeneousQuadratic P.u)
+theorem phase_match {L : ℝ≥0} (P : GraphObstacle L) (hom : HomogeneousQuadratic P.u)
     {A : ℂ} (hA : EqOn (complexGradient P.u) (fun z => A*z) (closure (below P.initial)))
     {e s n : ℝ} (he : e ≠ 0) (hs : ∀ x, 0 < e*x → P.initial x = s*x)
     (hn : ∀ x, 0 < e*x → P.current x = n*x) : A = slopeParameter s - slopeParameter n := by

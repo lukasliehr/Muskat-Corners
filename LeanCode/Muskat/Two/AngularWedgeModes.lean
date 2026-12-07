@@ -1,6 +1,10 @@
-import Muskat.Two.AngularHomogeneous
-import Muskat.Two.AngularCircle
-import Muskat.Two.ModePair
+module
+
+public import Muskat.Two.AngularHomogeneous
+public import Muskat.Two.AngularCircle
+public import Muskat.Two.ModePair
+
+@[expose] public section
 
 /-! # The two fixed physical modes of a downward graph wedge
 
@@ -43,7 +47,7 @@ section WedgePair
 
 variable {p q l h : ℝ} (hpq : q < p) (hl : 0 < l) (hh : 0 < h) (hμ : l ≠ h)
 
-private abbrev vertexRay (q : ℝ) : ℂ := ⟨1,q⟩
+abbrev vertexRay (q : ℝ) : ℂ := ⟨1,q⟩
 
 theorem wedge_physical_ray_ne (odd : Bool) :
     ((graphCone hpq hl hh).physical odd (bisector p q) (vertexRay q)).re ≠ 0 := by
@@ -55,9 +59,9 @@ theorem wedge_physical_ray_ne (odd : Bool) :
     Complex.smul_re,smul_eq_mul]
   exact mul_ne_zero (Real.rpow_pos_of_pos (inv_pos.mpr (Real.cos_arctan_pos q)) _).ne' (C.canonical_ray odd)
 
-private def lowParity (l h : ℝ) : Bool := decide (l<h)
+def lowParity (l h : ℝ) : Bool := decide (l<h)
 
-private theorem ordered_degrees (hμ : l ≠ h) :
+theorem ordered_degrees (hμ : l ≠ h) :
     let C := graphCone hpq hl hh
     C.degree (lowParity l h) 1 < 1 ∧ 1 < C.degree (!(lowParity l h)) 1 := by
   let C := graphCone hpq hl hh
@@ -96,7 +100,7 @@ theorem wedgeModePair_right_values :
   ⟨(graphCone hpq hl hh).oriented_value _ _ _ (wedge_physical_ray_ne hpq hl hh (lowParity l h)),
     (graphCone hpq hl hh).oriented_value _ _ _ (wedge_physical_ray_ne hpq hl hh (!(lowParity l h)))⟩
 
-private theorem global_power_of_outer {F : ℂ → ℂ} (hF : Continuous F)
+theorem global_power_of_outer {F : ℂ → ℂ} (hF : Continuous F)
     (hg : ∃ A N : ℝ, ∀ z, 1 ≤ ‖z‖ → ‖F z‖ ≤ A*‖z‖^N) :
     ∃ G P : ℝ, 0 ≤ P ∧ ∀ z, ‖F z‖ ≤ G*(1+‖z‖^P) := by
   obtain ⟨A,N,hA⟩ := hg

@@ -1,4 +1,8 @@
-import Muskat.Two.WeightedTest
+module
+
+public import Muskat.Two.WeightedTest
+
+@[expose] public section
 
 /-! Local energy inequality and scale-uniform disk cutoffs. -/
 
@@ -47,17 +51,17 @@ theorem caccioppoli {w : ℂ → ℝ} {D : ℂ → ℂ} {c : ℂ → ℝ}
   have hη₂ : MemLp (fun z => η z^2) ⊤ μ := compact_memLp_top_continuous (hη.1.continuous.pow 2) hη.2.1
   have hμ : MemLp c ⊤ μ := memLp_top_of_bound hcm.aestronglyMeasurable M (.of_forall hcM)
   have hE : Integrable E μ :=
-    (((memLp_one_iff_integrable.mpr (hX.integrable_sq.add hY.integrable_sq)).mul' hη₂ : MemLp _ 1 μ).integrable (by norm_num))
+    ((hη₂.fun_mul (memLp_one_iff_integrable.mpr (hX.integrable_sq.add hY.integrable_sq)) : MemLp _ 1 μ).integrable (by norm_num))
   have hT : MemLp (fun z => (A z)^2+(B z)^2) ⊤ μ :=
     compact_memLp_top_continuous ((hcA.pow 2).add (hcB.pow 2)) hη.2.1
   have hV : Integrable V μ := by
-    have hh := ((memLp_one_iff_integrable.mpr hW.integrable_sq).mul' hT : MemLp _ 1 μ).integrable (by norm_num)
+    have hh := (hT.fun_mul (memLp_one_iff_integrable.mpr hW.integrable_sq) : MemLp _ 1 μ).integrable (by norm_num)
     simpa only [V,mul_comm ((A _)^2+(B _)^2)] using hh
   have hterm {x g : ℂ → ℝ} (hx : MemLp x 2 μ) (hg : Continuous g) :
       Integrable (fun z => c z*x z*(η z^2*x z+2*η z*g z*(w z-m))) μ := by
-    have h₁ := hx.mul' hη₂ (r := 2)
-    have h₂ := hW.mul' (compact_memLp_top_continuous (((continuous_const (y := (2:ℝ))).mul hη.1.continuous).mul hg) hη.2.1) (r := 2)
-    exact (((h₁.add h₂).mul' (hx.mul' hμ (r := 2)) : MemLp _ 1 μ).integrable (by norm_num))
+    have h₁ := hη₂.fun_mul hx (r := 2)
+    have h₂ := (compact_memLp_top_continuous (((continuous_const (y := (2:ℝ))).mul hη.1.continuous).mul hg) hη.2.1).fun_mul hW (r := 2)
+    exact (((hμ.fun_mul hx (r := 2)).fun_mul (h₁.add h₂) : MemLp _ 1 μ).integrable (by norm_num))
   have hJ : Integrable J μ := (hterm hX hcA).add (hterm hY hcB)
   have hpt (z : ℂ) : l*E z ≤ 2*J z+(4*M)*V z := by
     have hE' : 0 ≤ E z := mul_nonneg (sq_nonneg _) (add_nonneg (sq_nonneg _) (sq_nonneg _))

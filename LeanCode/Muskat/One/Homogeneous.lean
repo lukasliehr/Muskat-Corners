@@ -1,4 +1,8 @@
-import Muskat.One.TangentData
+module
+
+public import Muskat.One.TangentData
+
+@[expose] public section
 
 /-! # The complex gradient of a homogeneous obstacle profile -/
 

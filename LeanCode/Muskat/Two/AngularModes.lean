@@ -1,4 +1,8 @@
-import Muskat.Two.AngularTransfer
+module
+
+public import Muskat.Two.AngularTransfer
+
+@[expose] public section
 
 /-! # Periodic angular stream and conjugate modes, with their actual winding -/
 

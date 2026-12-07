@@ -1,6 +1,10 @@
-import Muskat.One.RecoveryGeometry
-import Muskat.One.PinQuadraticBarrier
-import Muskat.One.TraceRecovery
+module
+
+public import Muskat.One.RecoveryGeometry
+public import Muskat.One.PinQuadraticBarrier
+public import Muskat.One.TraceRecovery
+
+@[expose] public section
 
 /-! # Uniform improvement of the pinned height from the actual trace moment -/
 

@@ -1,4 +1,8 @@
-import Muskat.Two.EqualStream
+module
+
+public import Muskat.Two.EqualStream
+
+@[expose] public section
 
 /-! Compact-uniform continuity of the renormalized logarithmic stream. -/
 
@@ -13,18 +17,18 @@ namespace Muskat.Two
 
 /-- Bounded, continuous version of the inverse kernel, agreeing with it
 outside the unit disk. -/
-private def regularKernel (z : ℂ) : ℝ := z.re / max 1 (‖z‖^2)
+def regularKernel (z : ℂ) : ℝ := z.re / max 1 (‖z‖^2)
 
-private theorem continuous_regularKernel : Continuous regularKernel := by
+theorem continuous_regularKernel : Continuous regularKernel := by
   apply Continuous.div Complex.continuous_re (continuous_const.max (continuous_norm.pow 2))
   intro z
   exact ne_of_gt (lt_of_lt_of_le zero_lt_one (le_max_left ..))
 
-private theorem regularKernel_eq {z : ℂ} (hz : 1 ≤ ‖z‖) : regularKernel z = logKernel z := by
+theorem regularKernel_eq {z : ℂ} (hz : 1 ≤ ‖z‖) : regularKernel z = logKernel z := by
   rw [regularKernel, max_eq_right (by nlinarith : 1 ≤ ‖z‖^2), logKernel,
     Complex.inv_re,Complex.sq_norm]
 
-private theorem abs_regularKernel_le (z : ℂ) : |regularKernel z| ≤ 1 := by
+theorem abs_regularKernel_le (z : ℂ) : |regularKernel z| ≤ 1 := by
   have hp : (0 : ℝ) < max 1 (‖z‖^2) := lt_of_lt_of_le zero_lt_one (le_max_left ..)
   rw [regularKernel,abs_div,abs_of_pos hp,div_le_one hp]
   apply (Complex.abs_re_le_norm _).trans
@@ -32,9 +36,9 @@ private theorem abs_regularKernel_le (z : ℂ) : |regularKernel z| ≤ 1 := by
   · exact (show ‖z‖ ≤ ‖z‖^2 by nlinarith).trans (le_max_right ..)
   · exact (le_of_not_ge hz).trans (le_max_left ..)
 
-private def singularKernel (z : ℂ) : ℝ := logKernel z - regularKernel z
+def singularKernel (z : ℂ) : ℝ := logKernel z - regularKernel z
 
-private theorem integrable_singularKernel : Integrable singularKernel := by
+theorem integrable_singularKernel : Integrable singularKernel := by
   let K := Metric.closedBall (0 : ℂ) 1
   apply (integrableOn_iff_integrable_of_support_subset (s := K) ?_).mp
   · have hK : IsCompact K := isCompact_closedBall _ _
@@ -46,32 +50,32 @@ private theorem integrable_singularKernel : Integrable singularKernel := by
     exact hζ (by simp [singularKernel,regularKernel_eq hz.le])
 
 /-- Translate the entire integrable singular part continuously in L¹. -/
-private def translatedSingular (z : ℂ) : ℂ →₁[volume] ℝ :=
+def translatedSingular (z : ℂ) : ℂ →₁[volume] ℝ :=
   Lp.compMeasurePreserving (fun ζ : ℂ => z-ζ) (volume.measurePreserving_sub_left z)
     (integrable_singularKernel.toL1 singularKernel)
 
-private theorem continuous_translatedSingular : Continuous translatedSingular := by
+theorem continuous_translatedSingular : Continuous translatedSingular := by
   let m (z : ℂ) : C(ℂ,ℂ) := ⟨fun ζ => z-ζ, continuous_const.sub continuous_id⟩
   have hm : Continuous m := ContinuousMap.continuous_of_continuous_uncurry _
     (continuous_fst.sub continuous_snd)
   exact (continuous_const (y := integrable_singularKernel.toL1 singularKernel)).compMeasurePreservingLp
     hm (fun z => volume.measurePreserving_sub_left z) (by simp)
 
-private theorem ae_translatedSingular (z : ℂ) :
+theorem ae_translatedSingular (z : ℂ) :
     (translatedSingular z : ℂ → ℝ) =ᵐ[volume] (fun ζ => singularKernel (z-ζ)) := by
   apply (Lp.coeFn_compMeasurePreserving _ _).trans
   exact (volume.measurePreserving_sub_left z).quasiMeasurePreserving.ae_eq_comp
     integrable_singularKernel.coeFn_toL1
 
-private def regularBracket (z ζ : ℂ) : ℝ :=
+def regularBracket (z ζ : ℂ) : ℝ :=
   regularKernel (z-ζ) - regularKernel (-ζ) + if 1 < ‖ζ‖ then (z / ζ^2).re else 0
 
-private theorem bracket_decomposition (z ζ : ℂ) :
+theorem bracket_decomposition (z ζ : ℂ) :
     kernelBracket z ζ = singularKernel (z-ζ) - singularKernel (-ζ) + regularBracket z ζ := by
   unfold kernelBracket singularKernel regularBracket
   ring
 
-private theorem measurable_regularBracket (z : ℂ) : Measurable (regularBracket z) := by
+theorem measurable_regularBracket (z : ℂ) : Measurable (regularBracket z) := by
   unfold regularBracket
   apply Measurable.add
   · exact (continuous_regularKernel.comp (continuous_const.sub continuous_id)).measurable.sub
@@ -79,13 +83,13 @@ private theorem measurable_regularBracket (z : ℂ) : Measurable (regularBracket
   · exact Measurable.ite ((isOpen_lt continuous_const continuous_norm).measurableSet)
       (by fun_prop) measurable_const
 
-private theorem continuous_regularBracket (ζ : ℂ) : Continuous (fun z => regularBracket z ζ) := by
+theorem continuous_regularBracket (ζ : ℂ) : Continuous (fun z => regularBracket z ζ) := by
   unfold regularBracket
   have hc : Continuous (fun z : ℂ => regularKernel (z-ζ)) :=
     continuous_regularKernel.comp (continuous_id.sub continuous_const)
   by_cases h : 1 < ‖ζ‖ <;> simp only [h, if_true, if_false] <;> fun_prop
 
-private theorem abs_regularBracket_le (z ζ : ℂ) : |regularBracket z ζ| ≤ 2+‖z‖ := by
+theorem abs_regularBracket_le (z ζ : ℂ) : |regularBracket z ζ| ≤ 2+‖z‖ := by
   apply (abs_add_le ..).trans
   have hlin : |if 1 < ‖ζ‖ then (z/ζ^2).re else 0| ≤ ‖z‖ := by
     split_ifs with h
@@ -96,15 +100,15 @@ private theorem abs_regularBracket_le (z ζ : ℂ) : |regularBracket z ζ| ≤ 2
   linarith [abs_sub (regularKernel (z-ζ)) (regularKernel (-ζ)),abs_regularKernel_le (z-ζ),
     abs_regularKernel_le (-ζ)]
 
-private def bracketBound (B : ℝ) (ζ : ℂ) : ℝ :=
+def bracketBound (B : ℝ) (ζ : ℂ) : ℝ :=
   (Metric.closedBall (0 : ℂ) (2*B+2)).indicator (fun _ => 2+B) ζ +
     (2*B^2) * (if 1 < ‖ζ‖ then (‖ζ‖^3)⁻¹ else 0)
 
-private theorem integrable_bracketBound (B : ℝ) : Integrable (bracketBound B) :=
+theorem integrable_bracketBound (B : ℝ) : Integrable (bracketBound B) :=
   (integrableOn_const (C := 2+B) (isCompact_closedBall (0 : ℂ) (2*B+2)).measure_lt_top.ne
     |>.integrable_indicator measurableSet_closedBall).add (integrable_cubicTail.const_mul _)
 
-private theorem regularBracket_domination {z : ℂ} {B : ℝ} (hz : ‖z‖ ≤ B) (ζ : ℂ) :
+theorem regularBracket_domination {z : ℂ} {B : ℝ} (hz : ‖z‖ ≤ B) (ζ : ℂ) :
     |regularBracket z ζ| ≤ bracketBound B ζ := by
   have hB := (norm_nonneg z).trans hz
   let K := Metric.closedBall (0 : ℂ) (2*B+2)
@@ -127,11 +131,11 @@ private theorem regularBracket_domination {z : ℂ} {B : ℝ} (hz : ‖z‖ ≤ 
     rw [div_eq_mul_inv]
     gcongr
 
-private theorem integrable_regularBracket (z : ℂ) : Integrable (regularBracket z) :=
+theorem integrable_regularBracket (z : ℂ) : Integrable (regularBracket z) :=
   (integrable_bracketBound ‖z‖).mono' (measurable_regularBracket z).aestronglyMeasurable
     (.of_forall fun ζ => regularBracket_domination le_rfl ζ)
 
-private theorem continuous_regularBracketL1 :
+theorem continuous_regularBracketL1 :
     Continuous (fun z => (integrable_regularBracket z).toL1 (regularBracket z)) := by
   apply continuous_iff_continuousAt.mpr
   intro z

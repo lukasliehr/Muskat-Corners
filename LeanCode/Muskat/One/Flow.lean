@@ -1,4 +1,8 @@
-import Muskat.Analysis.Halfplane
+module
+
+public import Muskat.Analysis.Halfplane
+
+@[expose] public section
 
 /-! # Obstacle witnesses, flat barriers and strict release -/
 
@@ -36,7 +40,7 @@ theorem witness_flat_bounds (S : OneFluid) {t H : ℝ} (ht : 0 < t)
       witness S t z ≤ flatPotential t (z.im - H) :=
   (witness_spec S ht).2.2.2.2 H hH z
 
-private theorem integral_sub_height (a b Y : ℝ) :
+theorem integral_sub_height (a b Y : ℝ) :
     (∫ s in a..b, s - Y) = (b ^ 2 - a ^ 2) / 2 - (b - a) * Y := by
   rw [intervalIntegral.integral_sub (f := fun s : ℝ => s) (g := fun _ => Y)
     (continuous_id.intervalIntegrable _ _) (continuous_const.intervalIntegrable _ _),

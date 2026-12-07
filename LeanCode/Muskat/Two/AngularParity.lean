@@ -1,4 +1,8 @@
-import Muskat.Two.AngularWinding
+module
+
+public import Muskat.Two.AngularWinding
+
+@[expose] public section
 
 /-! # Parity resolution of the periodic cone transfer space -/
 

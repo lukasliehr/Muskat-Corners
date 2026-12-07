@@ -1,4 +1,8 @@
-import Muskat.One.ConeLimit
+module
+
+public import Muskat.One.ConeLimit
+
+@[expose] public section
 
 /-! # Unique limits of the rescaled free graph and obstacle field -/
 
@@ -10,7 +14,7 @@ open scoped ContDiff Laplacian Topology NNReal
 
 namespace Muskat.Proof
 
-private theorem unique_stationary_field {L : ℝ≥0} (P Q : GraphObstacle L) {s t : ℝ}
+theorem unique_stationary_field {L : ℝ≥0} (P Q : GraphObstacle L) {s t : ℝ}
     (hi : P.initial = tangentGraph s t) (hj : Q.initial = tangentGraph s t)
     (hP : HomogeneousQuadratic P.u) (hQ : HomogeneousQuadratic Q.u)
     (hp0 : P.current 0 = 0) (hq0 : Q.current 0 = 0)
@@ -37,7 +41,7 @@ private theorem unique_stationary_field {L : ℝ≥0} (P Q : GraphObstacle L) {s
     · exact (hp (flat_homogeneous_zero P hP (s := s) (by rw [hi]; funext z; simp [tangentGraph]) hp0)).elim
     · exact homogeneous_cone_unique P Q hP hQ hp hq h hi hj hp0 hq0
 
-private theorem local_limit_of_subsequences {E F : Type*} [NormedAddCommGroup E] [ProperSpace E] [PseudoMetricSpace F]
+theorem local_limit_of_subsequences {E F : Type*} [NormedAddCommGroup E] [ProperSpace E] [PseudoMetricSpace F]
     {f : ℝ → E → F} {g : E → F}
     (H : ∀ s : ℕ → ℝ, Tendsto s atTop atTop → ∃ σ : ℕ → ℕ, StrictMono σ ∧ TendstoLocallyUniformly (fun n => f (s (σ n))) g atTop) :
     TendstoLocallyUniformly f g atTop := by

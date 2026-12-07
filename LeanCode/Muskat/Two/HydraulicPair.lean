@@ -1,4 +1,8 @@
-import Muskat.Two.StreamLimit
+module
+
+public import Muskat.Two.StreamLimit
+
+@[expose] public section
 
 /-! The two homogeneous conductivity equations and conjugacy law for the
 hydraulic coordinate. -/
@@ -12,7 +16,7 @@ open scoped Topology ContDiff
 
 namespace Muskat.Two
 
-private theorem linear_x_pair {φ : ℂ → ℝ} (hφ : IsTestOn univ φ) (e : ℂ) :
+theorem linear_x_pair {φ : ℂ → ℝ} (hφ : IsTestOn univ φ) (e : ℂ) :
     (∫ z, z.re * spatialD e φ z) = -e.re * ∫ z, φ z := by
   have hd := spatialD_test hφ e
   have hi := hφ.1.continuous.integrable_of_hasCompactSupport (μ := volume) hφ.2.1

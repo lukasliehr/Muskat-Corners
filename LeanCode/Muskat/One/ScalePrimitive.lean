@@ -1,5 +1,9 @@
-import Muskat.One.PreterminalLoads
-import Muskat.One.SampleAmplification
+module
+
+public import Muskat.One.PreterminalLoads
+public import Muskat.One.SampleAmplification
+
+@[expose] public section
 
 /-! # The primitive of the inverse-square ray weight -/
 

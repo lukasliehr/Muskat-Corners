@@ -1,5 +1,9 @@
-import Muskat.One.PinnedCost
-import Muskat.One.StaticToFlow
+module
+
+public import Muskat.One.PinnedCost
+public import Muskat.One.StaticToFlow
+
+@[expose] public section
 
 /-! # The pin-independent scalar inequality for the trace moment -/
 

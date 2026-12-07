@@ -1,6 +1,10 @@
-import Muskat.Two.HarmonicAverage
-import Muskat.Two.VelocityResidual
-import Muskat.Two.Dissipation
+module
+
+public import Muskat.Two.HarmonicAverage
+public import Muskat.Two.VelocityResidual
+public import Muskat.Two.Dissipation
+
+@[expose] public section
 
 /-! Expanding averages of the two kinds of terms in the harmonic discrepancy. -/
 

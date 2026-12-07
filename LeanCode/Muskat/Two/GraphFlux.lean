@@ -1,4 +1,8 @@
-import Muskat.Two.TraceTransport
+module
+
+public import Muskat.Two.TraceTransport
+
+@[expose] public section
 
 /-! The spatial flux in the transport equation is exactly the derivative
 of the stream trace, including the contribution from the vertical cutoff. -/

@@ -1,6 +1,10 @@
-import Muskat.One.TraceRegularity
-import Muskat.One.ScaledChartDomain
-import Muskat.One.FluxMatching
+module
+
+public import Muskat.One.TraceRegularity
+public import Muskat.One.ScaledChartDomain
+public import Muskat.One.FluxMatching
+
+@[expose] public section
 
 /-! # The uniform upper bound for the actual exterior flux -/
 

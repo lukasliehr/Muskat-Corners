@@ -1,4 +1,8 @@
-import Muskat.One.ScalarTrace
+module
+
+public import Muskat.One.ScalarTrace
+
+@[expose] public section
 
 /-! # The uniform exterior trace-cost estimate for a normalized graph -/
 

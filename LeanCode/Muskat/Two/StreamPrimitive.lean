@@ -1,4 +1,8 @@
-import Muskat.Two.LocalMollifier
+module
+
+public import Muskat.Two.LocalMollifier
+
+@[expose] public section
 
 /-! Compactly smooth approximations to the stream of a divergence-free
 slice. The normalization is the area mean on the fixed unit disk. -/
@@ -38,7 +42,7 @@ theorem smoothed_spatialD {u : ℂ → ℝ} (hu : LocallyIntegrable u) (n : ℕ)
 /-- Covector obtained by quarter-rotating a planar velocity. -/
 def streamForm (v₁ v₂ : ℂ → ℝ) (z : ℂ) : ℂ →L[ℝ] ℝ := v₂ z • Complex.reCLM - v₁ z • Complex.imCLM
 
-private theorem smooth_streamPrimitive {v₁ v₂ : ℂ → ℝ} (h₁ : ContDiff ℝ 1 v₁) (h₂ : ContDiff ℝ 1 v₂)
+theorem smooth_streamPrimitive {v₁ v₂ : ℂ → ℝ} (h₁ : ContDiff ℝ 1 v₁) (h₂ : ContDiff ℝ 1 v₂)
     (hdiv : ∀ z, spatialD 1 v₁ z + spatialD Complex.I v₂ z = 0) :
     ∃ w : ℂ → ℝ, ContDiff ℝ 1 w ∧ (∀ z, fderiv ℝ w z = streamForm v₁ v₂ z) ∧ diskMean w 0 1 = 0 := by
   let form :=  streamForm v₁ v₂

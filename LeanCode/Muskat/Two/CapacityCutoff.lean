@@ -1,6 +1,10 @@
-import Muskat.Two.TraceLayer
-import Muskat.Analysis.SmoothRadialDegree
-import Muskat.Two.ScaleTransmission
+module
+
+public import Muskat.Two.TraceLayer
+public import Muskat.Analysis.SmoothRadialDegree
+public import Muskat.Two.ScaleTransmission
+
+@[expose] public section
 
 /-! Logarithmic cutoffs of a planar point. Their radial Dirichlet masses
 tend to zero, while each cutoff equals one in a neighborhood of its pole. -/

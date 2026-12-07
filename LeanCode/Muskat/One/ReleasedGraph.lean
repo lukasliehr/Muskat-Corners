@@ -1,4 +1,8 @@
-import Muskat.One.Growth
+module
+
+public import Muskat.One.Growth
+
+@[expose] public section
 
 /-! # The holomorphic coordinate at a released free boundary -/
 
@@ -38,14 +42,14 @@ theorem freeHodograph_on_top (S : OneFluid) {t : ℝ} (ht : 0 < t) (x : ℝ) :
   change (⟨c.re - fderiv ℝ (witness S t) c 1, fderiv ℝ (witness S t) c Complex.I⟩ : ℂ) = x
   rw [hd]; simp [c,apex]; rfl
 
-private def q (z : ℂ) := (1/2 : ℝ) * z.re^2
+def q (z : ℂ) := (1/2 : ℝ) * z.re^2
 
-private theorem q_deriv (z : ℂ) : HasFDerivAt q (z.re • Complex.reCLM) z := by
+theorem q_deriv (z : ℂ) : HasFDerivAt q (z.re • Complex.reCLM) z := by
   have H := (((hasDerivAt_pow 2 z.re).comp_hasFDerivAt z Complex.reCLM.hasFDerivAt).const_mul (1/2 : ℝ))
   change HasFDerivAt (fun y : ℂ => (1/2 : ℝ) * y.re^2) _ z
   simpa [smul_smul, Function.comp_def] using H
 
-private theorem q_weak : WeakLap univ q (fun _ => 1) := by
+theorem q_weak : WeakLap univ q (fun _ => 1) := by
   have hq : ContDiff ℝ 2 (fun z : ℂ => z.re^2) := Complex.reCLM.contDiff.pow 2
   have H := weakLap_of_contDiffAt (U := univ) MeasurableSet.univ (fun _ _ => hq.contDiffAt)
   have he : Δ (fun z : ℂ => z.re^2) = fun _ => 2 := funext laplacian_re_sq
@@ -86,7 +90,7 @@ theorem vertical_deriv (x y : ℝ) : HasDerivAt (vertical x) Complex.I y := by
   rw [he]
   simpa using ((Complex.ofRealCLM.hasFDerivAt (x := y)).hasDerivAt.mul_const Complex.I).const_add (x : ℂ)
 
-private theorem witness_vertical_deriv (S : OneFluid) {t : ℝ} (ht : 0 < t) (x y : ℝ) :
+theorem witness_vertical_deriv (S : OneFluid) {t : ℝ} (ht : 0 < t) (x y : ℝ) :
     HasDerivAt ((witness S t) ∘ vertical x) ((freeHodograph S t (vertical x y)).im) y :=
   ((witness_spec S ht).1.differentiable (by decide) _).hasFDerivAt.comp_hasDerivAt y (vertical_deriv x y)
 

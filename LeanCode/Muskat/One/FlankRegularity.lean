@@ -1,5 +1,9 @@
-import Muskat.One.FlankAngles
-import Muskat.Analysis.BoundaryGradient
+module
+
+public import Muskat.One.FlankAngles
+public import Muskat.Analysis.BoundaryGradient
+
+@[expose] public section
 
 /-! Compact upper and lower bounds for the derivative at smooth graph flanks. -/
 
@@ -10,7 +14,7 @@ open scoped Topology ContDiff NNReal
 
 namespace Muskat.Proof
 
-private theorem abs_halfDisk_comparison {f : ℂ → ℝ} {M e r : ℝ} (hM : 0 ≤ M) (he : 0 ≤ e)
+theorem abs_halfDisk_comparison {f : ℂ → ℝ} {M e r : ℝ} (hM : 0 ≤ M) (he : 0 ≤ e)
     (hr : 0 < r) (ha : HarmonicOnNhd f {w | w.im < 0})
     (hc : ContinuousOn f {w | w.im ≤ 0}) (hb : ∀ w : ℂ, w.im ≤ 0 → |f w| ≤ M)
     (hedge : ∀ x : ℝ, |x| ≤ r → |f (x : ℂ)| ≤ e)
@@ -50,7 +54,7 @@ namespace CornerChart
 
 variable {g : ℝ → ℝ} {x₀ : ℝ} (C : CornerChart g x₀)
 
-private theorem centered_chord_halfDisk {x θ e r : ℝ} (he : 0 ≤ e) (hr : 0 < r)
+theorem centered_chord_halfDisk {x θ e r : ℝ} (he : 0 ≤ e) (hr : 0 < r)
     (hθ : |θ| ≤ π) (H : ∀ h > 0, h ≤ r → ∀ u : ℝ, |u-x| ≤ r → |(C.chord h (u:ℂ)).arg-θ| ≤ e)
     {w : ℂ} (hw : w.im < 0) (hrw : ‖w-(x:ℂ)‖ < r) :
     |(deriv C.F w).arg-θ| ≤ e + 6*π*‖w-(x:ℂ)‖/r := by

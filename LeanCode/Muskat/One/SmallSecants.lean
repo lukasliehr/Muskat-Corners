@@ -1,6 +1,10 @@
-import Muskat.One.DetectorLimits
-import Muskat.One.SampleAmplification
-import Muskat.One.Displacement
+module
+
+public import Muskat.One.DetectorLimits
+public import Muskat.One.SampleAmplification
+public import Muskat.One.Displacement
+
+@[expose] public section
 
 /-! # Uniform smallness of the graph displacement before the last contact -/
 

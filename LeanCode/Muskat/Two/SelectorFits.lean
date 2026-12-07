@@ -1,4 +1,8 @@
-import Muskat.Two.SelectorMoment
+module
+
+public import Muskat.Two.SelectorMoment
+
+@[expose] public section
 
 /-! Detecting the departure of a center with two fixed smooth height moments. -/
 
@@ -25,7 +29,7 @@ theorem FlankFits.wedge_error {g : ℝ → ℝ} {a L ε ρ p q : ℝ}
   · simpa only [wedge,if_neg hp.not_gt,abs_of_pos hp] using
       (h.2.2 u ⟨hp,(abs_of_pos hp) ▸ hu⟩).2
 
-private theorem selectorHeight_affine_bound {η g : ℝ → ℝ} (hη : IsTestOn univ η)
+theorem selectorHeight_affine_bound {η g : ℝ → ℝ} (hη : IsTestOn univ η)
     (hann : ∀ a b : ℝ, (∫ y, η y*(a+b*y)) = 0) (hg : Continuous g) {x r E : ℝ} (hr : 0 < r)
     (A B : ℝ) (fit : ∀ y ∈ tsupport η, |g (x+r*y)-(A+B*y)| ≤ E) :
     |selectorHeight η g x r| ≤ r*E*selectorNorm η := by

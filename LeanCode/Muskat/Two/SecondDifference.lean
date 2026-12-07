@@ -1,4 +1,8 @@
-import Muskat.Two.WedgeMoment
+module
+
+public import Muskat.Two.WedgeMoment
+
+@[expose] public section
 
 /-! Scale comparisons and second-difference estimates for corner isolation. -/
 

@@ -1,6 +1,10 @@
-import Muskat.Two.ConformalPhase
-import Muskat.Two.TransmissionLimit
-import Muskat.Analysis.PlanarFlux
+module
+
+public import Muskat.Two.ConformalPhase
+public import Muskat.Two.TransmissionLimit
+public import Muskat.Analysis.PlanarFlux
+
+@[expose] public section
 
 /-! Composition of a continuous planar H¹ map with a smooth scalar
 target function, with the actual weak gradient on every compact set. -/
@@ -30,7 +34,7 @@ theorem smoothed_locallyUniformly {f : ℂ → ℝ} (hf : Continuous f) : Tendst
 theorem compact_mul_field_memLp {K : Set ℂ} (hK : IsCompact K) {D : ℂ → ℂ} (hD : MemLp D 2 (volume.restrict K))
     {k : ℂ → ℝ} (hk : Continuous k) : MemLp (fun z => k z • D z) 2 (volume.restrict K) := by
   obtain ⟨C,hC⟩ := hK.exists_bound_of_continuousOn hk.continuousOn
-  apply hD.smul (memLp_top_of_bound hk.aestronglyMeasurable C _)
+  apply (memLp_top_of_bound hk.aestronglyMeasurable C _).smul hD
   filter_upwards [self_mem_ae_restrict (μ := (volume : Measure ℂ)) hK.measurableSet] with z hz using hC z hz
 
 /-- Weak chain rule for a C¹ scalar function of a continuous locally H¹

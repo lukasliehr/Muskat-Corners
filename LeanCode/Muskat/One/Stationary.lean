@@ -1,4 +1,8 @@
-import Muskat.One.WeissLimits
+module
+
+public import Muskat.One.WeissLimits
+
+@[expose] public section
 
 /-! # Extension of a locally stationary blow-up and its energy -/
 
@@ -10,7 +14,7 @@ open scoped ContDiff Laplacian Topology NNReal
 
 namespace Muskat.Proof
 
-private theorem eval_loc {E F : Type*} [TopologicalSpace E] [PseudoMetricSpace F] {f : ℕ → E → F} {g : E → F}
+theorem eval_loc {E F : Type*} [TopologicalSpace E] [PseudoMetricSpace F] {f : ℕ → E → F} {g : E → F}
     (h : TendstoLocallyUniformly f g atTop) (x : E) : Tendsto (fun n => f n x) atTop (𝓝 (g x)) :=
   (tendstoLocallyUniformlyOn_univ.mpr h).tendsto_at (mem_univ x)
 
@@ -21,7 +25,7 @@ theorem radialDefect_rescale {u : ℂ → ℝ} (cu : Differentiable ℝ u) {r : 
   simp only [scalePoint,zero_add,rescaleField,radialDefect,spatialD,map_smul,smul_eq_mul]
   field_simp
 
-private theorem euler_ray {u : ℂ → ℝ} (cu : ContDiff ℝ 1 u) (he : ∀ z ∈ ball 0 1, radialDefect u z = 0)
+theorem euler_ray {u : ℂ → ℝ} (cu : ContDiff ℝ 1 u) (he : ∀ z ∈ ball 0 1, radialDefect u z = 0)
     {z : ℂ} (hz : z ∈ ball 0 1) {s : ℝ} (hs : 0 < s) (hż : s • z ∈ ball 0 1) : u (s • z) = s^2*u z := by
   let f (r : ℝ) := rescaleField u 0 r z
   have step {a b : ℝ} (ha : 0 < a) (hab : a < b) (hb : b*‖z‖ < 1) : f a = f b := by

@@ -1,4 +1,8 @@
-import Muskat.Two.SpatialDifferences
+module
+
+public import Muskat.Two.SpatialDifferences
+
+@[expose] public section
 
 /-! Lower semicontinuity of weighted disk energy with locally weak gradients
 and moving, bounded, positive conductivities. -/
@@ -58,7 +62,7 @@ theorem weightedGradient_norm (m : ℂ → ℝ) (D : ℂ → ℂ) (z : ℂ) (hp 
 theorem weightedGradient_mem {m : ℂ → ℝ} (hm : Measurable m) {M : ℝ} (hb : ∀ z, m z ≤ M)
     {D : ℂ → ℂ} {K : Set ℂ} (hD : MemLp D 2 (volume.restrict K)) :
     MemLp (conjugateGradient (fun z => Real.sqrt (m z)) D) 2 (volume.restrict K) := by
-  apply (hD.const_mul Complex.I).smul (memLp_top_of_bound hm.sqrt.aestronglyMeasurable (Real.sqrt M) (.of_forall fun z => ?_))
+  apply (memLp_top_of_bound hm.sqrt.aestronglyMeasurable (Real.sqrt M) (.of_forall fun z => ?_)).smul (hD.const_mul Complex.I)
   rw [Real.norm_eq_abs,abs_of_nonneg (Real.sqrt_nonneg _)]
   exact Real.sqrt_le_sqrt (hb z)
 

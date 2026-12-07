@@ -1,5 +1,9 @@
-import Muskat.Analysis.GreenCoercivity
-import Muskat.One.ExteriorPoincare
+module
+
+public import Muskat.Analysis.GreenCoercivity
+public import Muskat.One.ExteriorPoincare
+
+@[expose] public section
 
 /-! # The uniform reflected energy estimate on positive-height rectangles -/
 

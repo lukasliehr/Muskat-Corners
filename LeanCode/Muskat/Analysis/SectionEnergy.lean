@@ -1,5 +1,9 @@
-import Muskat.Analysis.SectorTrace
-import Muskat.Analysis.PlanarFlux
+module
+
+public import Muskat.Analysis.SectorTrace
+public import Muskat.Analysis.PlanarFlux
+
+@[expose] public section
 
 /-! Vertical energy slices and arclength change of variables for a graph. -/
 

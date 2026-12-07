@@ -1,4 +1,8 @@
-import Muskat.One.LocalObstacleGradient
+module
+
+public import Muskat.One.LocalObstacleGradient
+
+@[expose] public section
 
 /-! # Height and gradient in a collar of the pin -/
 
@@ -8,7 +12,7 @@ open Set Filter MeasureTheory InnerProductSpace Metric Real
 open scoped ENNReal NNReal Topology Distributions ContDiff Laplacian
 namespace Muskat.Proof
 
-private theorem pinAnnulus_log {e R s : ℝ} (he : 0 < e) (hR : e < R) (hR' : R < 5/2)
+theorem pinAnnulus_log {e R s : ℝ} (he : 0 < e) (hR : e < R) (hR' : R < 5/2)
     (he' : e ≤ 1/2) {b : RealField} (v : DiskObstacle e s b) {M : ℝ}
     (houter : ∀ z : ℂ, ‖z‖ = R → v.value z ≤ M) :
     ∀ z : ℂ, e < ‖z‖ → ‖z‖ < R →

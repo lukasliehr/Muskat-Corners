@@ -1,5 +1,9 @@
-import Muskat.Two.NormalizedCornerMap
-import Muskat.Two.SelectorProfile
+module
+
+public import Muskat.Two.NormalizedCornerMap
+public import Muskat.Two.SelectorProfile
+
+@[expose] public section
 
 /-! # Evaluating a signed homogeneous tangent on the actual right graph -/
 
@@ -9,7 +13,7 @@ open Classical Set Filter MeasureTheory InnerProductSpace Metric Muskat.Proof Re
 open scoped ENNReal NNReal Topology ContDiff
 namespace Muskat.Two
 
-private theorem scale_half_right : Tendsto (fun r : ℝ => r/2) (𝓝[>] 0) (𝓝[>] 0) := by
+theorem scale_half_right : Tendsto (fun r : ℝ => r/2) (𝓝[>] 0) (𝓝[>] 0) := by
   refine tendsto_nhdsWithin_iff.mpr ⟨?_,?_⟩
   · have H : ContinuousAt (fun r : ℝ => r/2) 0 := by fun_prop
     simpa only [zero_div] using H.tendsto.mono_left (nhdsWithin_le_nhds (s := Ioi 0))

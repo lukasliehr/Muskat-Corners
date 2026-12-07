@@ -1,6 +1,10 @@
-import Muskat.One.PinRemoval
-import Muskat.One.Necessity
-import Muskat.Analysis.Scale
+module
+
+public import Muskat.One.PinRemoval
+public import Muskat.One.Necessity
+public import Muskat.Analysis.Scale
+
+@[expose] public section
 
 /-! # Comparison of the evolving potential with an unpinned disk barrier -/
 

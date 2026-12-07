@@ -1,4 +1,8 @@
-import Muskat.Two.AngularBasis
+module
+
+public import Muskat.Two.AngularBasis
+
+@[expose] public section
 
 /-! # The constant angular mode and full weighted Parseval identity -/
 

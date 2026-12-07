@@ -1,5 +1,9 @@
-import Muskat.Two.ConformalPhase
-import Muskat.Analysis.SchwarzReflection
+module
+
+public import Muskat.Two.ConformalPhase
+public import Muskat.Analysis.SchwarzReflection
+
+@[expose] public section
 
 /-! Liouville's theorem for the flat two-phase transmission system. The
 upper and lower holomorphic coordinates are joined by explicit reflection;
@@ -14,7 +18,7 @@ open scoped Topology ContDiff ComplexConjugate
 
 namespace Muskat.Two
 
-private theorem holomorphic_zero_of_sublinear {F : ℂ → ℂ} (hF : Differentiable ℂ F) (h0 : F 0 = 0)
+theorem holomorphic_zero_of_sublinear {F : ℂ → ℂ} (hF : Differentiable ℂ F) (h0 : F 0 = 0)
     {a C : ℝ} (ha : a < 1) (h : ∀ z, 1 ≤ ‖z‖ → ‖F z‖ ≤ C*‖z‖^a) : ∀ z,F z = 0 := by
   let G := dslope F 0
   have hd : Differentiable ℂ G := differentiableOn_univ.mp

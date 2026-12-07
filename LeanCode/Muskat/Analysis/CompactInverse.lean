@@ -1,4 +1,8 @@
-import Muskat.Analysis.UniqueFiber
+module
+
+public import Muskat.Analysis.UniqueFiber
+
+@[expose] public section
 
 /-! # Inverting an analytic coordinate over a compact source -/
 

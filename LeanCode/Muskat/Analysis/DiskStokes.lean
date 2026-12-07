@@ -1,4 +1,8 @@
-import Muskat.Analysis.DiskJacobian
+module
+
+public import Muskat.Analysis.DiskJacobian
+
+@[expose] public section
 
 /-! # Stokes' formula for a radial test of a plane map -/
 

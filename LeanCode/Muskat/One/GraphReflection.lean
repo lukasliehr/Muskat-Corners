@@ -1,5 +1,9 @@
-import Muskat.One.InteriorClearance
-import Muskat.One.PinnedCap
+module
+
+public import Muskat.One.InteriorClearance
+public import Muskat.One.PinnedCap
+
+@[expose] public section
 
 /-! Vertical reflection of the graph and conformal change of variables on the exterior. -/
 

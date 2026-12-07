@@ -1,4 +1,8 @@
-import Muskat.One.ChartBoundary
+module
+
+public import Muskat.One.ChartBoundary
+
+@[expose] public section
 
 /-! A proper extension of the pressure chart and its boundary normalization. -/
 

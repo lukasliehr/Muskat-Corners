@@ -1,5 +1,9 @@
-import Muskat.Two.LocalEnergy
-import Muskat.Two.VelocityResidual
+module
+
+public import Muskat.Two.LocalEnergy
+public import Muskat.Two.VelocityResidual
+
+@[expose] public section
 
 /-! Local square-integrable approximation by compact, smooth spatial
 convolution, including convergence of the two gradients of a weak primitive. -/
@@ -20,7 +24,7 @@ theorem toLp2_norm_sq {f : ℂ → ℝ} {μ : Measure ℂ} (hf : MemLp f 2 μ) :
   filter_upwards [hf.coeFn_toLp] with y hy
   rw [hy,real_inner_self_eq_norm_sq,Real.norm_eq_abs,sq_abs]
 
-private theorem translation_square_tendsto {f : ℂ → ℝ} (hf : MemLp f 2 volume) :
+theorem translation_square_tendsto {f : ℂ → ℝ} (hf : MemLp f 2 volume) :
     Tendsto (fun u : ℂ => ∫ y, (f (y-u)-f y)^2) (𝓝 0) (𝓝 0) := by
   let V := hf.toLp f
   let shift (u : ℂ) : C(ℂ,ℂ) := ⟨fun y => y-u,continuous_id.sub continuous_const⟩
@@ -57,7 +61,7 @@ theorem smoothed_smooth {f : ℂ → ℝ} (hf : LocallyIntegrable f) (n : ℕ) :
   (smoothingBump n).hasCompactSupport_normed.contDiff_convolution_left (ContinuousLinearMap.mul ℝ ℝ)
     (smoothingBump n).contDiff_normed hf
 
-private theorem weighted_square {b u : ℂ → ℝ} (hb : ∀ x, 0 ≤ b x) (hb₁ : ∫ x, b x = 1)
+theorem weighted_square {b u : ℂ → ℝ} (hb : ∀ x, 0 ≤ b x) (hb₁ : ∫ x, b x = 1)
     (hi : Integrable (fun x => b x*u x)) (hEi : Integrable (fun x => b x*u x^2)) :
     (∫ x, b x*u x)^2 ≤ ∫ x, b x*u x^2 := by
   have hbi := integrable_of_integral_eq_one hb₁
@@ -71,7 +75,7 @@ private theorem weighted_square {b u : ℂ → ℝ} (hb : ∀ x, 0 ≤ b x) (hb�
   change m^2 ≤ _
   linarith
 
-private theorem mollifier_global_square {f : ℂ → ℝ} (hf : MemLp f 2 volume) (hfm : Measurable f) :
+theorem mollifier_global_square {f : ℂ → ℝ} (hf : MemLp f 2 volume) (hfm : Measurable f) :
     Tendsto (fun n => ∫ x, (smoothed f n x-f x)^2) atTop (𝓝 0) := by
   let D (t x : ℂ) := f (x-t)-f x
   let E (t : ℂ) := ∫ x, (D t x)^2
@@ -150,7 +154,7 @@ theorem locallyIntegrable_of_compact_memLp {u : ℂ → ℝ} (hu : ∀ K : Set �
   letI : IsFiniteMeasure (volume.restrict K) := isFiniteMeasure_restrict.mpr hK.measure_lt_top.ne
   exact (hu K hK).integrable (by norm_num)
 
-private theorem smoothed_ae_congr {f g : ℂ → ℝ} (h : f =ᵐ[volume] g) (n : ℕ) :
+theorem smoothed_ae_congr {f g : ℂ → ℝ} (h : f =ᵐ[volume] g) (n : ℕ) :
     smoothed f n = smoothed g n := by
   funext x
   apply integral_congr_ae
@@ -166,11 +170,11 @@ theorem mollifier_local_square {u : ℂ → ℝ} (hu : ∀ K : Set ℂ, IsCompac
   let K := closedBall (0:ℂ) (R+1)
   have hcK : IsCompact K := isCompact_closedBall _ _
   let f := K.indicator u
-  have hf : MemLp f 2 volume := (memLp_indicator_iff_restrict hcK.measurableSet).mpr (hu _ hcK)
-  let g := hf.1.mk f
-  have hfg : f =ᵐ[volume] g := hf.1.ae_eq_mk
+  have hf : MemLp f 2 volume := (memLp_indicator_iff_restrict hcK.measurableSet.nullMeasurableSet).mpr (hu _ hcK)
+  let g := hf.aestronglyMeasurable.mk f
+  have hfg : f =ᵐ[volume] g := hf.aestronglyMeasurable.ae_eq_mk
   have hg := hf.ae_eq hfg
-  have hm := mollifier_global_square hg hf.1.stronglyMeasurable_mk.measurable
+  have hm := mollifier_global_square hg hf.aestronglyMeasurable.stronglyMeasurable_mk.measurable
   have hSf : HasCompactSupport f := hcK.of_isClosed_subset (isClosed_tsupport _)
     (closure_minimal (show Function.support f ⊆ K from support_indicator_subset) hcK.isClosed)
   have hSg (n : ℕ) : HasCompactSupport (smoothed g n) := by

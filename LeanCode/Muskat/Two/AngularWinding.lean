@@ -1,4 +1,8 @@
-import Muskat.Two.AngularSpectrum
+module
+
+public import Muskat.Two.AngularSpectrum
+
+@[expose] public section
 
 /-! # Winding for every nonzero vector in an angular eigenspace -/
 

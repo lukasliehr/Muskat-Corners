@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! # Phase of a diagonal elliptic rotation
 
@@ -18,20 +22,20 @@ namespace Muskat.Two
 /-- The diagonal distortion of the usual circle. -/
 def ellipsePoint (m x : ℝ) : ℂ := ⟨cos x,m*sin x⟩
 
-private def denominator (m x : ℝ) : ℝ := cos x^2+m*sin x^2
-private def numerator (m x : ℝ) : ℝ := (m-1)*sin x*cos x
+def denominator (m x : ℝ) : ℝ := cos x^2+m*sin x^2
+def numerator (m x : ℝ) : ℝ := (m-1)*sin x*cos x
 
 def ellipsePhase (m x : ℝ) : ℝ := x+arctan (numerator m x/denominator m x)
 
 theorem ellipsePhase_def (m x : ℝ) : ellipsePhase m x = x+arctan (((m-1)*sin x*cos x)/(cos x^2+m*sin x^2)) := rfl
 
-private theorem denominator_pos {m : ℝ} (hm : 0 < m) (x : ℝ) : 0 < denominator m x := by
+theorem denominator_pos {m : ℝ} (hm : 0 < m) (x : ℝ) : 0 < denominator m x := by
   rcases eq_or_ne (sin x) 0 with h|h
   · have H := sin_sq_add_cos_sq x; simp only [h,zero_pow (by decide : 2 ≠ 0),zero_add] at H
     simp [denominator,h,H]
   · exact add_pos_of_nonneg_of_pos (sq_nonneg _) (mul_pos hm (sq_pos_of_ne_zero h))
 
-private theorem ellipse_size_pos {m : ℝ} (hm : 0 < m) (x : ℝ) : 0 < cos x^2+m^2*sin x^2 := by
+theorem ellipse_size_pos {m : ℝ} (hm : 0 < m) (x : ℝ) : 0 < cos x^2+m^2*sin x^2 := by
   simpa [denominator] using denominator_pos (sq_pos_of_pos hm) x
 
 theorem ellipsePhase_continuous {m : ℝ} (hm : 0 < m) : Continuous (ellipsePhase m) := by

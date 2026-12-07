@@ -1,4 +1,8 @@
-import Muskat.Analysis.HalfAnnulus
+module
+
+public import Muskat.Analysis.HalfAnnulus
+
+@[expose] public section
 
 /-! Normal convergence to an actual tangential derivative of a holomorphic graph parametrization. -/
 
@@ -9,7 +13,7 @@ open scoped Topology ContDiff ComplexConjugate
 
 namespace Muskat.Proof
 
-private theorem halfDisk_norm_majorant {q : ℂ → ℂ} {r M e : ℝ} (hr : 0 < r)
+theorem halfDisk_norm_majorant {q : ℂ → ℂ} {r M e : ℝ} (hr : 0 < r)
     (hM : 0 ≤ M) (he : 0 ≤ e)
     (hc : ContinuousOn q {w | w.im ≤ 0 ∧ ‖w‖ ≤ r})
     (ha : AnalyticOnNhd ℂ q {w | w.im < 0 ∧ ‖w‖ < r})
@@ -57,7 +61,7 @@ private theorem halfDisk_norm_majorant {q : ℂ → ℂ} {r M e : ℝ} (hr : 0 <
   · have HB := halfDiskBarrier_nonneg hi (by rwa [hn,div_le_one hr])
     exact (heq w).trans <| (hline w h hwr).trans (le_add_of_nonneg_right (mul_nonneg hM HB))
 
-private theorem norm_sub_upper_pole {w : ℂ} {v : ℝ} (hv : 0 < v) (hw : w.im ≤ 0) :
+theorem norm_sub_upper_pole {w : ℂ} {v : ℝ} (hv : 0 < v) (hw : w.im ≤ 0) :
     ‖w‖ ≤ ‖w-(v : ℂ)*Complex.I‖ := by
   rw [← sq_le_sq₀ (norm_nonneg _) (norm_nonneg _),Complex.sq_norm,Complex.sq_norm]
   simp only [Complex.normSq_apply,Complex.sub_re,Complex.sub_im,Complex.mul_I_re,Complex.mul_I_im,

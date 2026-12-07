@@ -1,4 +1,8 @@
-import Muskat.Analysis.FluxTest
+module
+
+public import Muskat.Analysis.FluxTest
+
+@[expose] public section
 
 /-! Pairing the finite Poisson difference quotient with compact shell data. -/
 

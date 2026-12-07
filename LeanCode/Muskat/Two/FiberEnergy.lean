@@ -1,7 +1,11 @@
-import Muskat.Two.WholeRadial
-import Muskat.Two.WeakChain
-import Muskat.Two.FlatTransmission
-import Muskat.Two.CapacityCutoff
+module
+
+public import Muskat.Two.WholeRadial
+public import Muskat.Two.WeakChain
+public import Muskat.Two.FlatTransmission
+public import Muskat.Two.CapacityCutoff
+
+@[expose] public section
 
 /-! Composition with smooth radial target tests bounds their source
 energies by the Jacobian area identity, and every fiber is a null set. -/

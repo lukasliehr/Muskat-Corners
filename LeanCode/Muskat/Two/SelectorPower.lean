@@ -1,4 +1,8 @@
-import Muskat.Two.SelectorTests
+module
+
+public import Muskat.Two.SelectorTests
+
+@[expose] public section
 
 /-! A fixed moment of a non-affine homogeneous flank has a uniform sign under small translations. -/
 
@@ -13,17 +17,17 @@ def selectorSign (negative : Bool) : ℝ := if negative then -1 else 1
 
 @[simp] theorem abs_selectorSign (b : Bool) : |selectorSign b| = 1 := by cases b <;> norm_num [selectorSign]
 
-private def shiftedPower (v k x : ℝ) := (max (1/4:ℝ) (x+v))^k
+def shiftedPower (v k x : ℝ) := (max (1/4:ℝ) (x+v))^k
 
-private theorem shiftedPower_continuous (v k : ℝ) : Continuous (shiftedPower v k) := by
+theorem shiftedPower_continuous (v k : ℝ) : Continuous (shiftedPower v k) := by
   apply Continuous.rpow_const (continuous_const.max (continuous_id.add continuous_const))
   intro x; exact Or.inl ((lt_of_lt_of_le (by norm_num : (0:ℝ)<1/4) (le_max_left ..)).ne')
 
-private theorem shiftedPower_eq {v x : ℝ} (hv : |v| ≤ 1/4) (hx : 1 < x) (k : ℝ) :
+theorem shiftedPower_eq {v x : ℝ} (hv : |v| ≤ 1/4) (hx : 1 < x) (k : ℝ) :
     shiftedPower v k x = (x+v)^k := by
   rw [shiftedPower,max_eq_right (by linarith [(abs_le.mp hv).1])]
 
-private theorem shifted_ibp {φ : ℝ → ℝ} (hφ : IsTestOn (Ioo 1 2) φ) {v : ℝ} (hv : |v| ≤ 1/4) (k : ℝ) :
+theorem shifted_ibp {φ : ℝ → ℝ} (hφ : IsTestOn (Ioo 1 2) φ) {v : ℝ} (hv : |v| ≤ 1/4) (k : ℝ) :
     (∫ x, deriv φ x*shiftedPower v k x) = -k*(∫ x, φ x*shiftedPower v (k-1) x) := by
   let G (x : ℝ) := k*shiftedPower v (k-1) x
   have HC : Continuous G := continuous_const.mul (shiftedPower_continuous ..)

@@ -1,7 +1,11 @@
-import Muskat.Analysis.WeakAlgebra
-import Muskat.Analysis.Comparison
-import Muskat.Analysis.GreenIdentity
-import Muskat.One.Flow
+module
+
+public import Muskat.Analysis.WeakAlgebra
+public import Muskat.Analysis.Comparison
+public import Muskat.Analysis.GreenIdentity
+public import Muskat.One.Flow
+
+@[expose] public section
 
 /-! # Distributional comparison of obstacle witnesses -/
 
@@ -13,11 +17,11 @@ open scoped ContDiff Laplacian Topology
 
 namespace Muskat.Proof
 
-private theorem current_domain_open {g₀ g : ℝ → ℝ} {t : ℝ} {w : ℂ → ℝ}
+theorem current_domain_open {g₀ g : ℝ → ℝ} {t : ℝ} {w : ℂ → ℝ}
     (hw : IsObstaclePotential g₀ g t w) : IsOpen (below g) :=
   hw.2.2.1 ▸ isOpen_lt continuous_const hw.1.continuous
 
-private theorem obstacle_weakLap {g₀ g : ℝ → ℝ} {t : ℝ} {w : ℂ → ℝ}
+theorem obstacle_weakLap {g₀ g : ℝ → ℝ} {t : ℝ} {w : ℂ → ℝ}
     (hw : IsObstaclePotential g₀ g t w) (hg₀ : Continuous g₀) :
     WeakLap univ w ((below g \ below g₀).indicator fun _ => 1) :=
   (weakLap_indicator_iff ((current_domain_open hw).measurableSet.diff

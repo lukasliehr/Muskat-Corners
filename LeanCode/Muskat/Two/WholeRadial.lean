@@ -1,4 +1,8 @@
-import Muskat.Analysis.RadialDegree
+module
+
+public import Muskat.Analysis.RadialDegree
+
+@[expose] public section
 
 /-! The whole-plane area identity and the topological degree argument for
 a proper map whose fibers can be separated by source circles. -/
@@ -68,7 +72,7 @@ theorem radialProduct_integrable {F : ℂ → ℂ} {J : ℂ → ℝ} (hF : IsPro
     have hh : ρ < ‖F z-q‖ := lt_of_not_ge (fun hh => hn (mem_closedBall.mpr (show dist (F z) q ≤ ρ from (dist_eq_norm (F z) q).symm ▸ hh)))
     exact hz (show h (‖F z-q‖^2)*J z = 0 by rw [hs _ ((sq_le_sq₀ hρ.le (norm_nonneg _)).mpr hh.le),zero_mul])
 
-private theorem bump_disk_pos {F : ℂ → ℂ} {J : ℂ → ℝ} (hF : IsProperMap F) (hJ : LocallyIntegrable J volume)
+theorem bump_disk_pos {F : ℂ → ℂ} {J : ℂ → ℝ} (hF : IsProperMap F) (hJ : LocallyIntegrable J volume)
     (hpos : ∀ᵐ z : ℂ, 0 < J z) (x : ℂ) {R ρ : ℝ} (hR : 0 < R) (hρ : 0 < ρ) :
     0 < ∫ z in closedBall x R,radialBump ρ (‖F z-F x‖^2)*J z := by
   let k := fun z => radialBump ρ (‖F z-F x‖^2)
@@ -112,7 +116,7 @@ theorem surjective_of_wholeRadial {F : ℂ → ℂ} {J : ℂ → ℝ} (hF : IsPr
 def FiberSeparatingRadii (F : ℂ → ℂ) :=
   ∀ x q : ℂ, ∀ d > 0, ∃ r ∈ Ioo (0:ℝ) d, ∀ z ∈ sphere x r, F z ≠ q
 
-private theorem target_radius {F : ℂ → ℂ} (cf : Continuous F) {x q : ℂ} {R : ℝ}
+theorem target_radius {F : ℂ → ℂ} (cf : Continuous F) {x q : ℂ} {R : ℝ}
     (hR : 0 < R) (hne : ∀ z ∈ sphere x R, F z ≠ q) :
     ∃ d > 0, ∀ z ∈ sphere x R, d < ‖F z-q‖ := by
   have hn : (sphere x R).Nonempty := ⟨x+(R:ℂ),by simp [abs_of_pos hR]⟩

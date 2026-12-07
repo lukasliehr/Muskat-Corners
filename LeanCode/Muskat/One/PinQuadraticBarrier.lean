@@ -1,7 +1,11 @@
-import Muskat.One.PinFunctionals
-import Muskat.One.PinnedCap
-import Muskat.One.PoissonRecovery
-import Muskat.One.Chart
+module
+
+public import Muskat.One.PinFunctionals
+public import Muskat.One.PinnedCap
+public import Muskat.One.PoissonRecovery
+public import Muskat.One.Chart
+
+@[expose] public section
 
 /-! # Physical exterior comparison and the Poisson majorant for the pinned obstacle -/
 

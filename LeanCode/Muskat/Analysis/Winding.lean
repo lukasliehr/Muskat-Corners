@@ -1,9 +1,13 @@
 /-
 Copyright (c) 2026 Will (Ziang) Li. All rights reserved.
-Released under Apache 2.0, see THIRD_PARTY_LICENSE.txt.
+Released under Apache 2.0, see LICENSE and NOTICE.
 Authors: Will (Ziang) Li
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! # Integral winding of continuous plane loops
 

@@ -1,4 +1,8 @@
-import Muskat.One.Gradient
+module
+
+public import Muskat.One.Gradient
+
+@[expose] public section
 
 /-! # Local compactness of Poisson fields and their gradients -/
 

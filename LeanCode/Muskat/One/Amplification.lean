@@ -1,4 +1,8 @@
-import Muskat.One.Increments
+module
+
+public import Muskat.One.Increments
+
+@[expose] public section
 
 /-! # Time dependence of pressure accumulation and the load factor -/
 

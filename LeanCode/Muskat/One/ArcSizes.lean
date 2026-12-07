@@ -1,4 +1,8 @@
-import Muskat.One.BoundaryArcs
+module
+
+public import Muskat.One.BoundaryArcs
+
+@[expose] public section
 
 /-! Boundary arc size and horizontal distortion on a parameter half-disk. -/
 
@@ -11,7 +15,7 @@ namespace Muskat.Proof.CornerChart
 
 variable {g : ℝ → ℝ} {x₀ : ℝ} (C : CornerChart g x₀)
 
-private theorem halfDisk_analytic_re {G : ℂ → ℂ} (ha : AnalyticOnNhd ℂ G {w | w.im < 0})
+theorem halfDisk_analytic_re {G : ℂ → ℂ} (ha : AnalyticOnNhd ℂ G {w | w.im < 0})
     (hn : ∀ w : ℂ, w.im < 0 → 0 ≤ (G w).re) {t y : ℝ} (ht : 0 < t) (hy : 0 < y) :
     (∫ x in Icc (-(2*y)) (2*y), (G (⟨x,-t⟩ : ℂ)).re) ≤ 20*π*y*(G (⟨0,-(t+y)⟩ : ℂ)).re := by
   let T (w : ℂ) := w-(t : ℂ)*Complex.I

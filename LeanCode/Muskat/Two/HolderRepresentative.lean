@@ -1,4 +1,8 @@
-import Muskat.Two.MeanControl
+module
+
+public import Muskat.Two.MeanControl
+
+@[expose] public section
 
 /-! The continuous representative selected by limits of disk means. -/
 
@@ -16,15 +20,15 @@ def meanLimit (w : ℂ → ℝ) (x : ℂ) (R : ℝ) :=
 
 def continuousRepresentative (w : ℂ → ℝ) := fun x => meanLimit w x 1
 
-private theorem sqrt_lt_one_of_mem {θ : ℝ} (hθ : θ ∈ Ioo (0:ℝ) 1) : Real.sqrt θ < 1 := by
+theorem sqrt_lt_one_of_mem {θ : ℝ} (hθ : θ ∈ Ioo (0:ℝ) 1) : Real.sqrt θ < 1 := by
   nlinarith [Real.sq_sqrt hθ.1.le,hθ.2,sq_nonneg (Real.sqrt θ-1)]
 
-private def meanConstant := Real.sqrt (32/Real.pi)*2
+def meanConstant := Real.sqrt (32/Real.pi)*2
 
-private theorem dyadicRadius_positive {R : ℝ} (hR : 0 < R) (n : ℕ) : 0 < dyadicRadius R n := by
+theorem dyadicRadius_positive {R : ℝ} (hR : 0 < R) (n : ℕ) : 0 < dyadicRadius R n := by
   dsimp [dyadicRadius]; positivity
 
-private theorem energy_sqrt_dyadic {D : ℂ → ℂ} {θ : ℝ} (hθ : θ ∈ Ioo (0:ℝ) 1) (hd : EnergyContracts D θ)
+theorem energy_sqrt_dyadic {D : ℂ → ℂ} {θ : ℝ} (hθ : θ ∈ Ioo (0:ℝ) 1) (hd : EnergyContracts D θ)
     (x : ℂ) {R : ℝ} (hR : 0 < R) (n : ℕ) :
     Real.sqrt (diskEnergy D x (dyadicRadius R n)) ≤ (Real.sqrt θ)^n*Real.sqrt (diskEnergy D x R) := by
   have hh := Real.sqrt_le_sqrt (hd.dyadic hθ.1 x hR n)
@@ -57,7 +61,7 @@ theorem dyadicMean_limit {w : ℂ → ℝ} {D : ℂ → ℂ} (hw : WeakSpatialGr
   have hh := dist_le_of_le_geometric_of_tendsto₀ (Real.sqrt θ) A hs hdif hy
   simpa only [f,Real.dist_eq,dyadicRadius,pow_zero,mul_one,A] using hh
 
-private theorem meanLimit_scale_eq {w : ℂ → ℝ} {D : ℂ → ℂ} (hw : WeakSpatialGradient w D)
+theorem meanLimit_scale_eq {w : ℂ → ℝ} {D : ℂ → ℂ} (hw : WeakSpatialGradient w D)
     {θ : ℝ} (hθ : θ ∈ Ioo (0:ℝ) 1) (hd : EnergyContracts D θ) (x : ℂ) {r R : ℝ} (hr : 0 < r)
     (hR : r ≤ R) : meanLimit w x r = meanLimit w x R := by
   have hRp := hr.trans_le hR

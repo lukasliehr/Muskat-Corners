@@ -1,4 +1,8 @@
-import Muskat.Two.FlatBlowdown
+module
+
+public import Muskat.Two.FlatBlowdown
+
+@[expose] public section
 
 /-! Liouville rigidity at the flat end of a bounded graph. The conclusion
 includes uniqueness of the weak gradient as a locally square-integrable field. -/

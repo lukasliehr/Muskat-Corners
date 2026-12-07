@@ -1,4 +1,8 @@
-import Muskat.Two.Wedge
+module
+
+public import Muskat.Two.Wedge
+
+@[expose] public section
 
 /-! Explicit angular integration of the inverse-square kernel on wedges. -/
 
@@ -11,13 +15,13 @@ open scoped Topology ContDiff
 
 namespace Muskat.Two
 
-private def slopeSector (m : ℝ) : Set ℂ := {z | 0 < z.re ∧ z.im < m*z.re}
+def slopeSector (m : ℝ) : Set ℂ := {z | 0 < z.re ∧ z.im < m*z.re}
 
-private theorem measurable_slopeSector (m : ℝ) : MeasurableSet (slopeSector m) :=
+theorem measurable_slopeSector (m : ℝ) : MeasurableSet (slopeSector m) :=
   ((isOpen_lt continuous_const Complex.continuous_re).inter
     (isOpen_lt Complex.continuous_im (continuous_const.mul Complex.continuous_re))).measurableSet
 
-private theorem angular_sector {θ : ℝ} (hθ : θ ∈ Ioo (-Real.pi) Real.pi) (m : ℝ) :
+theorem angular_sector {θ : ℝ} (hθ : θ ∈ Ioo (-Real.pi) Real.pi) (m : ℝ) :
     (0 < Real.cos θ ∧ Real.sin θ < m*Real.cos θ) ↔ θ ∈ Ioo (-(Real.pi/2)) (Real.arctan m) := by
   have hc : 0 < Real.cos θ ↔ θ ∈ Ioo (-(Real.pi/2)) (Real.pi/2) := by
     refine ⟨?_,Real.cos_pos_of_mem_Ioo⟩
@@ -40,9 +44,9 @@ private theorem angular_sector {θ : ℝ} (hθ : θ ∈ Ioo (-Real.pi) Real.pi) 
     have hh : θ ∈ Ioo (-(Real.pi/2)) (Real.pi/2) := ⟨h.1,h.2.trans (Real.arctan_lt_pi_div_two _)⟩
     exact ⟨hc.mpr hh,(hcrit hh).mpr h.2⟩
 
-private def angularKernel (θ : ℝ) : ℂ := ((circleMap 0 1 θ)^2)⁻¹
+def angularKernel (θ : ℝ) : ℂ := ((circleMap 0 1 θ)^2)⁻¹
 
-private theorem sector_integral (m : ℝ) {r R : ℝ} (hr : 0 < r) (hR : r ≤ R) :
+theorem sector_integral (m : ℝ) {r R : ℝ} (hr : 0 < r) (hR : r ≤ R) :
     (∫ ζ in slopeSector m, annularKernel r R ζ) =
       Real.log (R/r) • ∫ θ in -(Real.pi/2)..Real.arctan m, angularKernel θ := by
   let T := Ioo (-Real.pi) Real.pi
@@ -91,7 +95,7 @@ private theorem sector_integral (m : ℝ) {r R : ℝ} (hr : 0 < r) (hR : r ≤ R
     Measure.restrict_restrict measurableSet_Ioo,inter_eq_left.mpr hJT,← integral_Ioc_eq_integral_Ioo,
     ← intervalIntegral.integral_of_le (Real.neg_pi_div_two_lt_arctan m).le]
 
-private theorem tiltedHalf_zero (m : ℝ) {r R : ℝ} (hr : 0 < r) :
+theorem tiltedHalf_zero (m : ℝ) {r R : ℝ} (hr : 0 < r) :
     ∫ ζ in below (fun x => m*x), annularKernel r R ζ = 0 := by
   let D := below fun x => m*x
   let K := annularKernel r R
@@ -144,10 +148,10 @@ theorem wedge_annular_moment (p q : ℝ) {r R : ℝ} (hr : 0 < r) (hR : r ≤ R)
   rw [add_comm]
   exact (intervalIntegral.integral_add_adjacent_intervals (hC.intervalIntegrable ..) (hC.intervalIntegrable ..)).symm
 
-private theorem angularKernel_continuous : Continuous angularKernel :=
+theorem angularKernel_continuous : Continuous angularKernel :=
   ((differentiable_circleMap 0 1).continuous.pow 2).inv₀ (by simp [circleMap])
 
-private theorem angularKernel_physical (q θ : ℝ) :
+theorem angularKernel_physical (q θ : ℝ) :
     ((⟨1,q⟩ : ℂ)*angularKernel θ).re = Real.cos (2*θ) + q*Real.sin (2*θ) := by
   let e := circleMap 0 1 θ
   have he : ‖e‖ = 1 := by simp [e,norm_circleMap_zero]
@@ -160,7 +164,7 @@ private theorem angularKernel_physical (q θ : ℝ) :
     e,circleMap_zero_im,circleMap_zero_re,one_mul]
   nlinarith [Real.sin_sq_add_cos_sq θ]
 
-private theorem wedge_angular_coefficient (p q : ℝ) :
+theorem wedge_angular_coefficient (p q : ℝ) :
     ((⟨1,q⟩ : ℂ)*(∫ θ in Real.arctan p..Real.arctan q, angularKernel θ)).re = (q-p)/(1+p^2) := by
   let Z : ℂ := ⟨1,q⟩
   let P (u : ℝ) := (Real.sin (2*u)-q*Real.cos (2*u))/2

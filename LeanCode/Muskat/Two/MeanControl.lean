@@ -1,4 +1,8 @@
-import Muskat.Two.EnergyDecay
+module
+
+public import Muskat.Two.EnergyDecay
+
+@[expose] public section
 
 /-! Dyadic energy decay and comparisons of disk means. -/
 

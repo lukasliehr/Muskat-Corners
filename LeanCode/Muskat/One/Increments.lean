@@ -1,4 +1,8 @@
-import Muskat.One.Order
+module
+
+public import Muskat.One.Order
+
+@[expose] public section
 
 /-! # Pressure increments and the release endpoint -/
 
@@ -40,9 +44,9 @@ theorem pressure_mono (S : OneFluid) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) 
     (fun z hz => (le_of_lt (show z.im < S.f s z.re from hz)).trans (height_flat_bounds S hs hH z.re).2)
 
 /-- The spatial profile at infinity used for cancellation between different times. -/
-private def depth (z : ℂ) : ℝ := max 0 (-z.im)
+def depth (z : ℂ) : ℝ := max 0 (-z.im)
 
-private theorem witness_profile_bound (S : OneFluid) {t : ℝ} (ht : 0 ≤ t) :
+theorem witness_profile_bound (S : OneFluid) {t : ℝ} (ht : 0 ≤ t) :
     ∃ C : ℝ, ∀ z, |witness S t z - t * depth z| ≤ C := by
   rcases ht.eq_or_lt with rfl | ht
   · exact ⟨0, by simp⟩
@@ -66,7 +70,7 @@ private theorem witness_profile_bound (S : OneFluid) {t : ℝ} (ht : 0 ≤ t) :
 theorem witness_flat_remainder (S : OneFluid) {t : ℝ} (ht : 0 ≤ t) :
     ∃ C : ℝ, ∀ z, |witness S t z - t * max 0 (-z.im)| ≤ C := witness_profile_bound S ht
 
-private theorem pressure_profile_bound (S : OneFluid) {t : ℝ} (ht : 0 ≤ t) :
+theorem pressure_profile_bound (S : OneFluid) {t : ℝ} (ht : 0 ≤ t) :
     ∃ C : ℝ, ∀ z, |S.p t z - depth z| ≤ C := by
   obtain ⟨H, hH⟩ := S.bounded
   let C := H + t
@@ -86,7 +90,7 @@ private theorem pressure_profile_bound (S : OneFluid) {t : ℝ} (ht : 0 ≤ t) :
   exact abs_le.mpr ⟨by linarith, by linarith⟩
 
 /-- Global cancellation of the linear tails of a potential increment and pressure. -/
-private theorem increment_discrepancy_bounded (S : OneFluid) {s t a : ℝ}
+theorem increment_discrepancy_bounded (S : OneFluid) {s t a : ℝ}
     (hs : 0 ≤ s) (hst : s ≤ t) (ha : 0 ≤ a) : ∃ C : ℝ, ∀ z,
     |witness S t z - witness S s z - (t - s) * S.p a z| ≤ C := by
   obtain ⟨Ct, hCt⟩ := witness_profile_bound S (hs.trans hst)

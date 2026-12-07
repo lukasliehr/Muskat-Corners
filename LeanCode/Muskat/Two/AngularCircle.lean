@@ -1,5 +1,9 @@
-import Muskat.Two.AngularCoordinate
-import Muskat.Analysis.RadialDegree
+module
+
+public import Muskat.Two.AngularCoordinate
+public import Muskat.Analysis.RadialDegree
+
+@[expose] public section
 
 /-! # Independence of the chosen starting ray in a physical boundary winding -/
 
@@ -11,17 +15,17 @@ open scoped Topology
 
 namespace Muskat.Two
 
-private def startLoop (F : ℂ → ℂ) (cF : Continuous F) (R a : ℝ) : C(I,ℂ) :=
+def startLoop (F : ℂ → ℂ) (cF : Continuous F) (R a : ℝ) : C(I,ℂ) :=
   ⟨fun t => F (R • unitPhase (2*π*(t:ℝ)+a)),cF.comp ((unitPhase_continuous.comp
     ((continuous_const.mul continuous_subtype_val).add continuous_const)).const_smul R)⟩
 
-private theorem startLoop_continuous {F : ℂ → ℂ} (hF : Continuous F) (R : ℝ) :
+theorem startLoop_continuous {F : ℂ → ℂ} (hF : Continuous F) (R : ℝ) :
     Continuous (startLoop F hF R) := by
   let G : C(ℝ × I,ℂ) := ⟨fun p => F (R • unitPhase (2*π*(p.2:ℝ)+p.1)),hF.comp ((unitPhase_continuous.comp
     ((continuous_const.mul (continuous_subtype_val.comp continuous_snd)).add continuous_fst)).const_smul R)⟩
   exact G.curry.continuous
 
-private theorem startLoop_closed {F : ℂ → ℂ} (hF : Continuous F) (R a : ℝ) :
+theorem startLoop_closed {F : ℂ → ℂ} (hF : Continuous F) (R a : ℝ) :
     startLoop F hF R a 0=startLoop F hF R a 1 := by
   change F (R • unitPhase (2*π*0+a))=F (R • unitPhase (2*π*1+a))
   rw [mul_zero,zero_add,mul_one,add_comm,AngularCone.unitPhase_period]

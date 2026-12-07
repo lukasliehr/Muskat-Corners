@@ -1,5 +1,9 @@
-import Muskat.Analysis.BoundaryGradient
-import Muskat.One.Growth
+module
+
+public import Muskat.Analysis.BoundaryGradient
+public import Muskat.One.Growth
+
+@[expose] public section
 
 /-! # The uniform gradient inequality for nonnegative Poisson solutions
 
@@ -65,7 +69,7 @@ theorem replacement_bounds_local {U : Set ℂ} {u : ℂ → ℝ} (cu : Continuou
   change P w ≤ _
   linarith [sq_nonneg (c.re-w.re)]
 
-private theorem replacement_bounds {u : ℂ → ℝ} {A : Set ℂ} (hA : MeasurableSet A) (cu : Continuous u)
+theorem replacement_bounds {u : ℂ → ℝ} {A : Set ℂ} (hA : MeasurableSet A) (cu : Continuous u)
     (hu : WeakLap univ u (A.indicator fun _ => 1)) (c : ℂ) {r : ℝ} (hr : 0 < r) :
     ∀ w ∈ ball c r, u w ≤ poissonExtension c r u w ∧ poissonExtension c r u w ≤ u w + r^2 := by
   have sub := hu.subharmonic (Eventually.of_forall (fun w => by by_cases hw : w ∈ A <;> simp [hw]))

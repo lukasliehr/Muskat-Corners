@@ -1,4 +1,8 @@
-import Muskat.One.Growth
+module
+
+public import Muskat.One.Growth
+
+@[expose] public section
 
 /-! # Squared displacement and uniform continuity of the evolving graph -/
 
@@ -50,7 +54,7 @@ theorem circleAverage_poisson_one {u : ℂ → ℝ} {c : ℂ} {r : ℝ} (hr : 0 
   linarith
 
 /-- Euclidean support function of the Lipschitz cone. -/
-private theorem weighted_components (L : ℝ≥0) (z : ℂ) :
+theorem weighted_components (L : ℝ≥0) (z : ℂ) :
     (L:ℝ)*|z.re| + |z.im| ≤ Real.sqrt (1 + (L:ℝ)^2) * ‖z‖ := by
   have he := Complex.sq_norm z
   rw [Complex.normSq_apply] at he
@@ -63,7 +67,7 @@ private theorem weighted_components (L : ℝ≥0) (z : ℂ) :
 
 /-- The intermediate disk and its exact radius. On its circle all points lie
 in the upward cone of the initial graph point. -/
-private theorem gap_disk {a b : ℝ → ℝ} {L : ℝ≥0} (ha : LipschitzWith L a) (hb : LipschitzWith L b)
+theorem gap_disk {a b : ℝ → ℝ} {L : ℝ≥0} (ha : LipschitzWith L a) (hb : LipschitzWith L b)
     {x : ℝ} (hd : a x < b x) : let d := b x-a x
     let r := d / (2*Real.sqrt (1+(L:ℝ)^2))
     let c : ℂ := ⟨x,(a x+b x)/2⟩

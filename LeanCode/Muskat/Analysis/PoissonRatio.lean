@@ -1,4 +1,8 @@
-import Muskat.Analysis.HalfplanePoisson
+module
+
+public import Muskat.Analysis.HalfplanePoisson
+
+@[expose] public section
 
 /-! # The Poisson ratio and its logarithmic derivative on an interior ray -/
 

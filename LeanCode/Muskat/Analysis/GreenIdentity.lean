@@ -1,4 +1,8 @@
-import Muskat.Analysis.Weak
+module
+
+public import Muskat.Analysis.Weak
+
+@[expose] public section
 
 /-! # The weak Laplacian of a classical function
 
@@ -51,7 +55,7 @@ theorem laplacian_eq_spatialD {u : ℂ → ℝ} {x : ℂ} (hu : ContDiffAt ℝ 2
   rw [hh, hh, laplacian_eq_iteratedFDeriv_complexPlane]
   simp [iteratedFDeriv_two_apply]
 
-private theorem integral_spatialD_twice {U : Set ℂ} {u φ : ℂ → ℝ}
+theorem integral_spatialD_twice {U : Set ℂ} {u φ : ℂ → ℝ}
     (hu : ∀ x ∈ U, ContDiffAt ℝ 2 u x) (hφ : IsTestOn U φ) (v : ℂ) :
     (∫ x, u x * spatialD v (spatialD v φ) x) =
       ∫ x, spatialD v (spatialD v u) x * φ x := by

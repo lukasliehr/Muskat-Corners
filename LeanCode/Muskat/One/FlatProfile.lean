@@ -1,5 +1,9 @@
-import Muskat.Analysis.SublinearMaximum
-import Muskat.One.FlatGradient
+module
+
+public import Muskat.Analysis.SublinearMaximum
+public import Muskat.One.FlatGradient
+
+@[expose] public section
 
 /-! # Rigidity of an entire flat-initial obstacle profile -/
 
@@ -11,7 +15,7 @@ open scoped ContDiff Laplacian Topology NNReal
 
 namespace Muskat.Proof
 
-private theorem tangent_translate_le {L : ℝ≥0} (P : GraphObstacle L) {s a : ℝ} (hi : P.initial = fun x => a+s*x)
+theorem tangent_translate_le {L : ℝ≥0} (P : GraphObstacle L) {s a : ℝ} (hi : P.initial = fun x => a+s*x)
     (e : ℂ) (he : e.im = s*e.re) (z : ℂ) : P.u (z+e) ≤ P.u z := by
   let Z := flatCoordinate s a
   let A := flatStretch s

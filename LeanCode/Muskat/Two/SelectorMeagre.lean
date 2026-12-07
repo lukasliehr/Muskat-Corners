@@ -1,4 +1,8 @@
-import Muskat.Two.SelectorProfile
+module
+
+public import Muskat.Two.SelectorProfile
+
+@[expose] public section
 
 /-! Compact candidate windows and meagerness of times possessing a selected corner mode. -/
 
@@ -9,9 +13,9 @@ open scoped Topology ContDiff NNReal
 
 namespace Muskat.Two
 
-private def selectorWindow (m : ℕ) (j : ℤ) := Icc ((j:ℝ)*(selectorGrid m/4)) (((j:ℝ)+1)*(selectorGrid m/4))
+def selectorWindow (m : ℕ) (j : ℤ) := Icc ((j:ℝ)*(selectorGrid m/4)) (((j:ℝ)+1)*(selectorGrid m/4))
 
-private def selectorPiece {a b : ℝ} (S : TwoFluid (Icc a b)) (hμ : S.μLower ≠ S.μUpper)
+def selectorPiece {a b : ℝ} (S : TwoFluid (Icc a b)) (hμ : S.μLower ≠ S.μUpper)
     (L : ℝ≥0) (n₀ n m : ℕ) (j : ℤ) (sign : Bool) : Set (Icc a b × ℝ) :=
   let T := dissipationLevel S (n₀:ℝ)
   let W (t : T) := auxiliaryTrace S hμ t.1
@@ -21,7 +25,7 @@ private def selectorPiece {a b : ℝ} (S : TwoFluid (Icc a b)) (hμ : S.μLower 
     {z | SelectorBounds (W z.1) (M z.1 z.2) z.2 (selectorAperture L)
       (selectorGrid n) (selectorGrid n) (2-selectorGrid n) (selectorGrid m) sign})
 
-private theorem selectorPiece_mem {a b : ℝ} {S : TwoFluid (Icc a b)} {hμ : S.μLower ≠ S.μUpper}
+theorem selectorPiece_mem {a b : ℝ} {S : TwoFluid (Icc a b)} {hμ : S.μLower ≠ S.μUpper}
     {L : ℝ≥0} {n₀ n m : ℕ} {j : ℤ} {sign : Bool} (z : Icc a b × ℝ) :
     z ∈ selectorPiece S hμ L n₀ n m j sign ↔ z.1 ∈ dissipationLevel S n₀ ∧ z.2 ∈ selectorWindow m j ∧
       z ∈ candidateSet (fun t : Icc a b => S.f t) L (selectorAccuracy L n) (selectorGrid m) (selectorGrid n) ∧
@@ -33,7 +37,7 @@ private theorem selectorPiece_mem {a b : ℝ} {S : TwoFluid (Icc a b)} {hμ : S.
   · rintro ⟨hT,hx,hf,hB⟩
     exact ⟨(⟨z.1,hT⟩,z.2),⟨⟨⟨mem_univ _,hx⟩,hf⟩,hB⟩,rfl⟩
 
-private theorem selectorPiece_compact {a b : ℝ} (S : TwoFluid (Icc a b)) (hμ : S.μLower ≠ S.μUpper)
+theorem selectorPiece_compact {a b : ℝ} (S : TwoFluid (Icc a b)) (hμ : S.μLower ≠ S.μUpper)
     (L : ℝ≥0) (n₀ n m : ℕ) (j : ℤ) (sign : Bool) :
     IsCompact (selectorPiece S hμ L n₀ n m j sign) ∧ InjOn Prod.fst (selectorPiece S hμ L n₀ n m j sign) := by
   let T := dissipationLevel S (n₀:ℝ)
@@ -58,7 +62,7 @@ private theorem selectorPiece_compact {a b : ℝ} (S : TwoFluid (Icc a b)) (hμ 
       ⟨⟨mem_univ _,((selectorPiece_mem w).mp hw).2.1⟩,((selectorPiece_mem w).mp hw).2.2.1⟩ hzw
 
 set_option maxHeartbeats 1000000 in
-private theorem selectorPiece_nowhereDense {a b : ℝ} (hab : a < b) (S : TwoFluid (Icc a b)) (hμ : S.μLower ≠ S.μUpper)
+theorem selectorPiece_nowhereDense {a b : ℝ} (hab : a < b) (S : TwoFluid (Icc a b)) (hμ : S.μLower ≠ S.μUpper)
     (L : ℝ≥0) (n₀ n m : ℕ) (j : ℤ) (sign : Bool) :
     IsNowhereDense (Prod.fst '' selectorPiece S hμ L n₀ n m j sign) := by
   let K := selectorPiece S hμ L n₀ n m j sign

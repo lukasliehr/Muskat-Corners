@@ -1,5 +1,9 @@
-import Muskat.One.TraceWeights
-import Muskat.One.TraceCutoffs
+module
+
+public import Muskat.One.TraceWeights
+public import Muskat.One.TraceCutoffs
+
+@[expose] public section
 
 /-! # The trace moment, the exterior cost, and the reciprocal stretch -/
 

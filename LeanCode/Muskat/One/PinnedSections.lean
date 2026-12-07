@@ -1,7 +1,11 @@
-import Muskat.Analysis.SectionEnergy
-import Muskat.One.PinLipschitz
-import Muskat.One.VerticalLift
-import Muskat.One.TraceCost
+module
+
+public import Muskat.Analysis.SectionEnergy
+public import Muskat.One.PinLipschitz
+public import Muskat.One.VerticalLift
+public import Muskat.One.TraceCost
+
+@[expose] public section
 
 /-! Physical vertical sections of the pinned exterior obstacle and their chart weights. -/
 

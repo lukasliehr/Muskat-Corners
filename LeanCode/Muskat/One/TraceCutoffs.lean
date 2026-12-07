@@ -1,4 +1,8 @@
-import Muskat.One.TraceCommutator
+module
+
+public import Muskat.One.TraceCommutator
+
+@[expose] public section
 
 /-! # The two fixed cutoffs on the pressure-coordinate diameter -/
 
@@ -14,7 +18,7 @@ def traceCutoff (a : ℝ) (ha : 0 < a) : ContDiffBump (0:ℝ) :=
 def outerTraceCutoff (a : ℝ) (ha : 0 < a) : ContDiffBump (0:ℝ) :=
   ⟨7*a/2,4*a,by positivity,by linarith⟩
 
-private def coreCutoff (a : ℝ) (ha : 0 < a) : ContDiffBump (0:ℝ) :=
+def coreCutoff (a : ℝ) (ha : 0 < a) : ContDiffBump (0:ℝ) :=
   ⟨a/2,a,half_pos ha,half_lt_self ha⟩
 
 theorem traceCutoff_one {a : ℝ} (ha : 0 < a) {u : ℝ} (hu : |u| ≤ 2*a) : traceCutoff a ha u = 1 :=

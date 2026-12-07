@@ -1,5 +1,9 @@
-import Muskat.One.FlatGrowth
-import Muskat.One.Gradient
+module
+
+public import Muskat.One.FlatGrowth
+public import Muskat.One.Gradient
+
+@[expose] public section
 
 /-! # Polynomially sublinear gradient growth for flat initial data -/
 

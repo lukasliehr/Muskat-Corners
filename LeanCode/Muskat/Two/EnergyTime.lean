@@ -1,4 +1,8 @@
-import Muskat.Two.HydraulicLimit
+module
+
+public import Muskat.Two.HydraulicLimit
+
+@[expose] public section
 
 /-! Dissipation is lower semicontinuous in time. On every energy sublevel
 the continuous hydraulic coordinate depends jointly continuously on time

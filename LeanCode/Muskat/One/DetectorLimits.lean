@@ -1,5 +1,9 @@
-import Muskat.One.Necessity
-import Muskat.One.LoadLimits
+module
+
+public import Muskat.One.Necessity
+public import Muskat.One.LoadLimits
+
+@[expose] public section
 
 /-! # Integrability at the apex and the size of the vertical samples -/
 

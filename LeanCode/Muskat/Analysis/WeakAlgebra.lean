@@ -1,4 +1,8 @@
-import Muskat.Analysis.Weak
+module
+
+public import Muskat.Analysis.Weak
+
+@[expose] public section
 
 /-! # Linear operations on the weak Laplacian -/
 

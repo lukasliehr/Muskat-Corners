@@ -1,4 +1,8 @@
-import Muskat.Analysis.DiskStokes
+module
+
+public import Muskat.Analysis.DiskStokes
+
+@[expose] public section
 
 /-! # The radial winding identity for smooth maps of the plane -/
 

@@ -1,5 +1,9 @@
-import Muskat.Two.WeakGradientLimit
-import Muskat.Two.WeightedTest
+module
+
+public import Muskat.Two.WeakGradientLimit
+public import Muskat.Two.WeightedTest
+
+@[expose] public section
 
 /-! Compactness and passage through a moving, two-valued conductivity. -/
 
@@ -12,7 +16,7 @@ open scoped Topology ContDiff
 
 namespace Muskat.Two
 
-private theorem lp_vec_dist_sq {μ : Measure ℂ} {f g : ℂ → ℂ} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
+theorem lp_vec_dist_sq {μ : Measure ℂ} {f g : ℂ → ℂ} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
     dist (hf.toLp f) (hg.toLp g)^2 = ∫ z, ‖f z-g z‖^2 ∂μ := by
   rw [dist_eq_norm,← MemLp.toLp_sub]
   exact lp_vec_norm_sq (hf.sub hg)

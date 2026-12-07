@@ -1,7 +1,11 @@
-import Muskat.Two.PairCompactness
-import Muskat.Two.ScaleTransmission
-import Muskat.Two.BlowdownSelection
-import Muskat.Two.FlatInterface
+module
+
+public import Muskat.Two.PairCompactness
+public import Muskat.Two.ScaleTransmission
+public import Muskat.Two.BlowdownSelection
+public import Muskat.Two.FlatInterface
+
+@[expose] public section
 
 /-! A bounded graph disappears at infinity. Tail-selected dilations give a
 nonzero flat-interface limit if a normalized sublinear pair is nonconstant. -/

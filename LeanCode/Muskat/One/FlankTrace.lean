@@ -1,5 +1,9 @@
-import Muskat.Analysis.NormalTrace
-import Muskat.One.ShellWeights
+module
+
+public import Muskat.Analysis.NormalTrace
+public import Muskat.One.ShellWeights
+
+@[expose] public section
 
 /-! Boundary derivatives of the actual graph parametrization and their shell weights.
 The boundary stretch is computed by real differentiation of the boundary trace. -/
@@ -49,7 +53,7 @@ theorem normal_edgeDerivative {L : ℝ≥0} (hg : LipschitzWith L g) :
   have he (t : ℝ) : (x : ℂ)-(t : ℂ)*Complex.I = ⟨x,-t⟩ := by apply Complex.ext <;> simp
   simpa only [he] using normal_derivative_of_boundary_derivative C.F.continuous C.analytic hx
 
-private theorem lintegral_le_bound_of_ae_tendsto {μ : Measure ℝ} {f : ℝ → ℝ → ℝ≥0∞}
+theorem lintegral_le_bound_of_ae_tendsto {μ : Measure ℝ} {f : ℝ → ℝ → ℝ≥0∞}
     {g : ℝ → ℝ≥0∞} (hm : ∀ t, Measurable (f t))
     (hlim : ∀ᵐ x ∂μ, Tendsto (fun t => f t x) (𝓝[>] (0:ℝ)) (𝓝 (g x)))
     {B : ℝ≥0∞} (hB : ∀ᶠ t in 𝓝[>] (0:ℝ), (∫⁻ x, f t x ∂μ) ≤ B) :

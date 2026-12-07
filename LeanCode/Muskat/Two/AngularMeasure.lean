@@ -1,5 +1,9 @@
-import Muskat.Two.AngularDegrees
-import Muskat.Two.AngularSystem
+module
+
+public import Muskat.Two.AngularDegrees
+public import Muskat.Two.AngularSystem
+
+@[expose] public section
 
 /-! # The angular weights on a parametrized pair of arcs -/
 

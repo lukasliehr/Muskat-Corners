@@ -1,8 +1,12 @@
-import Muskat.One.BoundaryArcs
-import Muskat.One.ChartCollar
-import Muskat.One.TraceWeights
-import Muskat.One.ScalePrimitive
-import Muskat.Analysis.Scale
+module
+
+public import Muskat.One.BoundaryArcs
+public import Muskat.One.ChartCollar
+public import Muskat.One.TraceWeights
+public import Muskat.One.ScalePrimitive
+public import Muskat.Analysis.Scale
+
+@[expose] public section
 
 /-! # Scale-uniform chart comparisons for recovery of the pinned height -/
 

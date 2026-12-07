@@ -1,5 +1,9 @@
-import Muskat.Two.CoordinateAmplitude
-import Muskat.Two.ScaleTransmission
+module
+
+public import Muskat.Two.CoordinateAmplitude
+public import Muskat.Two.ScaleTransmission
+
+@[expose] public section
 
 /-! Exact normalization and compact convergence of the corner-scale hydraulic coordinate. -/
 

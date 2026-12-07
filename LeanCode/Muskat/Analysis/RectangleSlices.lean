@@ -1,6 +1,10 @@
-import Muskat.Analysis.RectangleGreen
-import Muskat.Analysis.SectorTrace
-import Muskat.One.ExteriorArea
+module
+
+public import Muskat.Analysis.RectangleGreen
+public import Muskat.Analysis.SectorTrace
+public import Muskat.One.ExteriorArea
+
+@[expose] public section
 
 /-! # Slicing a parameter rectangle and absorbing the far-edge zero -/
 

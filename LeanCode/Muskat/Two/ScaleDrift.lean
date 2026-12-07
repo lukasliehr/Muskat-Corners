@@ -1,4 +1,8 @@
-import Muskat.Two.AffineCorrection
+module
+
+public import Muskat.Two.AffineCorrection
+
+@[expose] public section
 
 /-! Scale dependence of the centered affine drift of the logarithmic stream. -/
 
@@ -19,10 +23,10 @@ def scaleDensity (g : ℝ → ℝ) (r : ℝ) (ζ : ℂ) : ℂ :=
 def centeredDrift (c : ℝ) (g : ℝ → ℝ) (z : ℂ) (r : ℝ) : ℂ :=
   (c : ℂ) * ∫ ζ, scaleDensity (fun x => g (z.re+x)-z.im) r ζ
 
-private def annulusWeight (r R : ℝ) (ζ : ℂ) : ℝ :=
+def annulusWeight (r R : ℝ) (ζ : ℂ) : ℝ :=
   (Ioc r R).indicator (fun s => (s^2)⁻¹) ‖ζ‖
 
-private lemma polarWeight {r R : ℝ} (hr : 0 < r) (s : ℝ) :
+lemma polarWeight {r R : ℝ} (hr : 0 < r) (s : ℝ) :
     s ^ (Module.finrank ℝ ℂ - 1) • (Ioc r R).indicator (fun y => (y^2)⁻¹) s =
       (Ioc r R).indicator (fun y => y⁻¹) s := by
   by_cases hs : s ∈ Ioc r R
@@ -41,20 +45,20 @@ theorem annulusWeight_integral {r R : ℝ} (hr : 0 < r) (hR : r ≤ R) :
     ← intervalIntegral.integral_of_le hR,integral_inv_of_pos hr (hr.trans_le hR)]
   simp [Complex.finrank_real_complex,smul_eq_mul,mul_assoc]
 
-private theorem integrable_annulusWeight {r R : ℝ} (hr : 0 < r) : Integrable (annulusWeight r R) := by
+theorem integrable_annulusWeight {r R : ℝ} (hr : 0 < r) : Integrable (annulusWeight r R) := by
   apply (integrable_fun_norm_addHaar _ (f := (Ioc r R).indicator (fun y => (y^2)⁻¹))).mpr
   simp only [polarWeight hr]
   have hi : IntegrableOn (fun s : ℝ => s⁻¹) (Icc r R) :=
     (continuousOn_id.inv₀ (fun x hx => ne_of_gt (hr.trans_le hx.1))).integrableOn_compact isCompact_Icc
   exact ((hi.mono_set Ioc_subset_Icc_self).integrable_indicator measurableSet_Ioc).integrableOn
 
-private theorem scaleDensity_measurable {g : ℝ → ℝ} (hg : Continuous g) (r : ℝ) :
+theorem scaleDensity_measurable {g : ℝ → ℝ} (hg : Continuous g) (r : ℝ) :
     Measurable (scaleDensity g r) :=
   Measurable.ite ((isOpen_lt continuous_const continuous_norm).measurableSet)
     ((Complex.measurable_ofReal.comp (measurable_stripSource hg)).div (measurable_id.pow_const _))
     measurable_const
 
-private theorem scaleDensity_sub_bound (g : ℝ → ℝ) {r R : ℝ} (hR : r ≤ R) (ζ : ℂ) :
+theorem scaleDensity_sub_bound (g : ℝ → ℝ) {r R : ℝ} (hR : r ≤ R) (ζ : ℂ) :
     ‖scaleDensity g r ζ - scaleDensity g R ζ‖ ≤ annulusWeight r R ζ := by
   by_cases h : r < ‖ζ‖
   · by_cases h' : R < ‖ζ‖
@@ -78,7 +82,7 @@ theorem integrable_scaleDensity {g : ℝ → ℝ} {H r : ℝ} (hg : Continuous g
   · simpa only [sub_add_cancel] using (hsub hr h).add hbase
   · simpa only [sub_sub_cancel] using hbase.sub (hsub zero_lt_one h)
 
-private lemma centeredGraph_bound {g : ℝ → ℝ} {H : ℝ} (hg : ∀ x, |g x| ≤ H) (z : ℂ) (x : ℝ) :
+lemma centeredGraph_bound {g : ℝ → ℝ} {H : ℝ} (hg : ∀ x, |g x| ≤ H) (z : ℂ) (x : ℝ) :
     |g (z.re+x)-z.im| ≤ H+|z.im| :=
   (abs_sub ..).trans (add_le_add_left (hg _) _)
 

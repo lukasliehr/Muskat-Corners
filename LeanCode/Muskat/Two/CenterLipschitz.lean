@@ -1,4 +1,8 @@
-import Muskat.Two.ScaleDrift
+module
+
+public import Muskat.Two.ScaleDrift
+
+@[expose] public section
 
 /-! Lipschitz dependence of the drift on a moving center. Vertical slices
 reduce the bound to the area between the graphs, weighted by (1+x²)⁻¹. -/
@@ -12,7 +16,7 @@ open scoped Topology NNReal
 
 namespace Muskat.Two
 
-private theorem density_difference_pointwise (g f : ℝ → ℝ) (x y : ℝ) :
+theorem density_difference_pointwise (g f : ℝ → ℝ) (x y : ℝ) :
     ‖driftDensity g ⟨x,y⟩ - driftDensity f ⟨x,y⟩‖ ≤
       (Ico (min (g x) (f x)) (max (g x) (f x))).indicator (fun _ => 2*(1+x^2)⁻¹) y := by
   let ζ : ℂ := ⟨x,y⟩

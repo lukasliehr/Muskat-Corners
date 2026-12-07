@@ -1,4 +1,8 @@
-import Muskat.Two.ConjugateCompactness
+module
+
+public import Muskat.Two.ConjugateCompactness
+
+@[expose] public section
 
 /-! Compactness and passage to the weak system for conjugate pairs with
 a common ellipticity range and locally uniformly bounded values. -/

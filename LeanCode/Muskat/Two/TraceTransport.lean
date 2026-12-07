@@ -1,4 +1,8 @@
-import Muskat.Two.TraceLayer
+module
+
+public import Muskat.Two.TraceLayer
+
+@[expose] public section
 
 /-! Identification of the vertical boundary trace in the transport flux. -/
 
@@ -11,15 +15,15 @@ open scoped Topology ContDiff NNReal
 
 namespace Muskat.Two
 
-private def lowerCutoff (f : ℝ → ℝ) (N : ℝ) (z : ℂ) : ℝ :=
+def lowerCutoff (f : ℝ → ℝ) (N : ℝ) (z : ℂ) : ℝ :=
   Real.smoothTransition (N*(f z.re-z.im))
 
-private theorem lowerCutoff_smooth {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f) (N : ℝ) :
+theorem lowerCutoff_smooth {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f) (N : ℝ) :
     ContDiff ℝ ∞ (lowerCutoff f N) := by
   apply Real.smoothTransition.contDiff.comp
   exact contDiff_const.mul ((hf.comp Complex.reCLM.contDiff).sub Complex.imCLM.contDiff)
 
-private theorem lowerCutoff_vertical {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f) (N : ℝ) (z : ℂ) :
+theorem lowerCutoff_vertical {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f) (N : ℝ) (z : ℂ) :
     spatialD Complex.I (lowerCutoff f N) z = -(N*transitionDensity (N*(f z.re-z.im))) := by
   let l (s : ℝ) := z+s • Complex.I
   have hd : HasDerivAt l Complex.I 0 := by
@@ -35,7 +39,7 @@ private theorem lowerCutoff_vertical {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f)
   rw [hφ] at h
   simpa only [l,zero_smul,add_zero,spatialD,transitionDensity,mul_neg,neg_mul,mul_comm (deriv _ _)] using h.unique hh
 
-private theorem cutoff_integral_tendsto {g : ℝ → ℝ} (hg : Continuous g) {f : ℕ → ℝ → ℝ}
+theorem cutoff_integral_tendsto {g : ℝ → ℝ} (hg : Continuous g) {f : ℕ → ℝ → ℝ}
     (hf : ∀ n, Continuous (f n)) (ht : ∀ x, Tendsto (fun n => f n x) atTop (𝓝 (g x)))
     {A : ℂ → ℝ} (hA : Integrable A) :
     Tendsto (fun n : ℕ => ∫ z, A z * lowerCutoff (f n) (n+1 : ℝ) z) atTop (𝓝 (∫ z in below g, A z)) := by

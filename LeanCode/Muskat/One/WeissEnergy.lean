@@ -1,5 +1,9 @@
-import Muskat.One.WeissWeight
-import Muskat.One.ConeClassification
+module
+
+public import Muskat.One.WeissWeight
+public import Muskat.One.ConeClassification
+
+@[expose] public section
 
 /-! # The weighted Weiss energy and its exact two-profile variation -/
 
@@ -21,12 +25,12 @@ def weissDensity (A : Set ℂ) (u : ℂ → ℝ) (z : ℂ) := diskWeight z * (gr
 
 def weissEnergy (A : Set ℂ) (u : ℂ → ℝ) : ℝ := ∫ z in closedBall 0 1, weissDensity A u z
 
-private theorem continuous_pair {u v : ℂ → ℝ} (cu : ContDiff ℝ 1 u) (cv : ContDiff ℝ 1 v) : Continuous (gradientPair u v) := by
+theorem continuous_pair {u v : ℂ → ℝ} (cu : ContDiff ℝ 1 u) (cv : ContDiff ℝ 1 v) : Continuous (gradientPair u v) := by
   have C {f : ℂ → ℝ} (cf : ContDiff ℝ 1 f) (w : ℂ) : Continuous (spatialD w f) :=
     (cf.continuous_fderiv (by decide)).clm_apply continuous_const
   exact ((C cu 1).mul (C cv 1)).add ((C cu Complex.I).mul (C cv Complex.I))
 
-private theorem integrable_density {A : Set ℂ} (hA : MeasurableSet A) {u : ℂ → ℝ} (cu : ContDiff ℝ 1 u) :
+theorem integrable_density {A : Set ℂ} (hA : MeasurableSet A) {u : ℂ → ℝ} (cu : ContDiff ℝ 1 u) :
     IntegrableOn (weissDensity A u) (closedBall 0 1) := by
   let K := closedBall (0:ℂ) 1
   have hK := isCompact_closedBall (0:ℂ) 1
@@ -39,7 +43,7 @@ private theorem integrable_density {A : Set ℂ} (hA : MeasurableSet A) {u : ℂ
   apply H.congr (ae_of_all _ (fun z => ?_))
   by_cases h : z ∈ A <;> simp [weissDensity,density,h] <;> ring
 
-private theorem radial_fderiv (u : ℂ → ℝ) (z : ℂ) : fderiv ℝ u z z = z.re*spatialD 1 u z + z.im*spatialD Complex.I u z := by
+theorem radial_fderiv (u : ℂ → ℝ) (z : ℂ) : fderiv ℝ u z z = z.re*spatialD 1 u z + z.im*spatialD Complex.I u z := by
   have H : z = z.re • (1:ℂ) + z.im • Complex.I := by simp [Complex.real_smul]
   calc
     _ = fderiv ℝ u z (z.re • (1:ℂ) + z.im • Complex.I) := congrArg (fderiv ℝ u z) H

@@ -1,4 +1,10 @@
-import Muskat.Analysis.PoissonDisk
+module
+
+public import Muskat.Analysis.PoissonDisk
+
+import all Mathlib.Analysis.Complex.Poisson
+
+@[expose] public section
 
 /-! # A boundary derivative bound for a half-disk map -/
 

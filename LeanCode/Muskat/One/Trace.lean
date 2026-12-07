@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! # The real symmetric trace form on a punctured boundary
 
@@ -20,7 +24,7 @@ def traceMoment (g : ℝ → ℝ) : ℝ := ∫ u, g u / u^2
 def tracePairing (f g : ℝ → ℝ) : ℝ :=
   (∫ z, traceKernel f g z ∂volume.prod volume) / (2 * π)
 
-private theorem cauchyWeight_integrable (K : Set ℝ) (hK : IsCompact K) :
+theorem cauchyWeight_integrable (K : Set ℝ) (hK : IsCompact K) :
     Integrable (fun z : ℝ × ℝ =>
       (K.indicator 1 z.1 + K.indicator 1 z.2) * (1 + (z.1 - z.2)^2)⁻¹)
         (volume.prod volume) := by

@@ -1,5 +1,9 @@
-import Muskat.Two.HolderRepresentative
-import Muskat.Two.HydraulicPair
+module
+
+public import Muskat.Two.HolderRepresentative
+public import Muskat.Two.HydraulicPair
+
+@[expose] public section
 
 /-! A homogeneous, uniformly elliptic planar conductivity solution admits
 a continuous conjugate with the reciprocal homogeneous equation. -/
@@ -15,12 +19,12 @@ namespace Muskat.Two
 
 def conjugateGradient (m : ℂ → ℝ) (D : ℂ → ℂ) (z : ℂ) : ℂ := m z • (Complex.I*D z)
 
-private theorem cfield_memLp {m : ℂ → ℝ} (hm : Measurable m) {M : ℝ} (hM : ∀ z, |m z| ≤ M)
+theorem cfield_memLp {m : ℂ → ℝ} (hm : Measurable m) {M : ℝ} (hM : ∀ z, |m z| ≤ M)
     {D : ℂ → ℂ} {K : Set ℂ} (hD : MemLp D 2 (volume.restrict K)) :
     MemLp (fun z => m z • D z) 2 (volume.restrict K) :=
-  hD.smul (memLp_top_of_bound hm.aestronglyMeasurable M (.of_forall hM))
+  (memLp_top_of_bound hm.aestronglyMeasurable M (.of_forall hM)).smul hD
 
-private theorem component_pair_integrable {D : ℂ → ℂ} (hD : ∀ K : Set ℂ, IsCompact K → MemLp D 2 (volume.restrict K))
+theorem component_pair_integrable {D : ℂ → ℂ} (hD : ∀ K : Set ℂ, IsCompact K → MemLp D 2 (volume.restrict K))
     (A : ℂ →L[ℝ] ℝ) {φ : ℂ → ℝ} (hφ : IsTestOn univ φ) :
     Integrable (fun z => A (D z)*φ z) :=
   (locallyIntegrable_of_compact_memLp (fun K hK => (hD K hK).continuousLinearMap_comp A)).integrable_smul_right_of_hasCompactSupport

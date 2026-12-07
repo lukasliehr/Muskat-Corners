@@ -1,4 +1,8 @@
-import Muskat.Analysis.WeakGradient
+module
+
+public import Muskat.Analysis.WeakGradient
+
+@[expose] public section
 
 /-! Classical pullback of a divergence and its Dirichlet energy in the real complex plane. -/
 

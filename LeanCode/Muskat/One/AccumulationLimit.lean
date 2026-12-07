@@ -1,4 +1,8 @@
-import Muskat.One.TerminalIntegral
+module
+
+public import Muskat.One.TerminalIntegral
+
+@[expose] public section
 
 /-! # Approaching an infinite pressure detector from earlier times -/
 

@@ -1,4 +1,8 @@
-import Muskat.Analysis.PlanarFlux
+module
+
+public import Muskat.Analysis.PlanarFlux
+
+@[expose] public section
 
 /-! Compact Green flux tests in upper parameter rectangles. -/
 

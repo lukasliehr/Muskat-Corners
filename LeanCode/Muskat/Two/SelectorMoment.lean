@@ -1,5 +1,9 @@
-import Muskat.Two.SelectorTests
-import Muskat.Two.UnequalTrace
+module
+
+public import Muskat.Two.SelectorTests
+public import Muskat.Two.UnequalTrace
+
+@[expose] public section
 
 /-! Localized height and auxiliary-stream moments for the unequal-viscosity graph law. -/
 

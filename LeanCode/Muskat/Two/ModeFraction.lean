@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Selection of a pure exponent by scale contraction of the higher-mode fraction. -/
 

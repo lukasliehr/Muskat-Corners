@@ -1,5 +1,9 @@
-import Muskat.Analysis.WeakGradient
-import Muskat.Analysis.Scale
+module
+
+public import Muskat.Analysis.WeakGradient
+public import Muskat.Analysis.Scale
+
+@[expose] public section
 
 /-! # A compact radial Weiss weight and the homogeneity defect -/
 
@@ -35,7 +39,7 @@ theorem diskWeight_support : tsupport diskWeight ⊆ closedBall 0 1 := by
   by_contra hn
   exact hz (by simp [diskWeight,diskFactor_zero (le_of_not_ge (show ¬‖z‖ ≤ 1 from fun H => hn (mem_closedBall_zero_iff.mpr H)))])
 
-private theorem sqPositive_deriv (s : ℝ) : HasDerivAt (fun x : ℝ => (max 0 x)^2) (2*max 0 s) s := by
+theorem sqPositive_deriv (s : ℝ) : HasDerivAt (fun x : ℝ => (max 0 x)^2) (2*max 0 s) s := by
   rcases lt_trichotomy s 0 with h | rfl | h
   · rw [max_eq_left h.le,mul_zero]
     apply (hasDerivAt_const s (0:ℝ)).congr_of_eventuallyEq
@@ -56,7 +60,7 @@ private theorem sqPositive_deriv (s : ℝ) : HasDerivAt (fun x : ℝ => (max 0 x
     apply (by simpa using hasDerivAt_pow 2 s : HasDerivAt (fun x : ℝ => x^2) (2*s) s).congr_of_eventuallyEq
     filter_upwards [Ioi_mem_nhds h] with y hy using congrArg (·^2) (max_eq_right (le_of_lt (show 0<y from hy)))
 
-private theorem sqPositive_smooth : ContDiff ℝ 1 (fun s : ℝ => (max 0 s)^2) := by
+theorem sqPositive_smooth : ContDiff ℝ 1 (fun s : ℝ => (max 0 s)^2) := by
   apply contDiff_one_iff_deriv.mpr
   refine ⟨fun s => (sqPositive_deriv s).differentiableAt,?_⟩
   rw [show deriv (fun s : ℝ => (max 0 s)^2) = fun s => 2*max 0 s from funext (fun z => (sqPositive_deriv z).deriv)]

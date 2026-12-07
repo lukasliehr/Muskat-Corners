@@ -1,4 +1,8 @@
-import Muskat.Two.GraphFlux
+module
+
+public import Muskat.Two.GraphFlux
+
+@[expose] public section
 
 /-! The physical graph transport law, tested with a scalar time cutoff and
 a compact smooth spatial moment. -/
@@ -12,10 +16,10 @@ open scoped Topology ContDiff
 
 namespace Muskat.Two
 
-private def lowerSpaceTime {a b : ℝ} (S : TwoFluid (Icc a b)) : Set (ℝ × ℂ) :=
+def lowerSpaceTime {a b : ℝ} (S : TwoFluid (Icc a b)) : Set (ℝ × ℂ) :=
   {p | p.1 ∈ Icc a b ∧ p.2 ∈ below (S.f p.1)}
 
-private theorem measurable_lowerSpaceTime {a b : ℝ} (hab : a ≤ b) (S : TwoFluid (Icc a b)) :
+theorem measurable_lowerSpaceTime {a b : ℝ} (hab : a ≤ b) (S : TwoFluid (Icc a b)) :
     MeasurableSet (lowerSpaceTime S) := by
   let G (p : ℝ × ℂ) := S.f (projIcc a b hab p.1) p.2.re
   have hc : Continuous G := (continuousHeight S).comp
@@ -29,7 +33,7 @@ private theorem measurable_lowerSpaceTime {a b : ℝ} (hab : a ≤ b) (S : TwoFl
   rw [he]
   exact (measurable_fst measurableSet_Icc).inter (isOpen_lt (Complex.continuous_im.comp continuous_snd) hc).measurableSet
 
-private theorem lowerSpaceTime_integral {a b : ℝ} (hab : a ≤ b) (S : TwoFluid (Icc a b))
+theorem lowerSpaceTime_integral {a b : ℝ} (hab : a ≤ b) (S : TwoFluid (Icc a b))
     (K : ℝ × ℂ → ℝ) (hK : Integrable K) :
     (∫ p in lowerSpaceTime S, K p) = ∫ t in Icc a b, ∫ z in below (S.f t), K (t,z) := by
   have hm := measurable_lowerSpaceTime hab S
@@ -50,7 +54,7 @@ private theorem lowerSpaceTime_integral {a b : ℝ} (hab : a ≤ b) (S : TwoFlui
         (indicator_of_notMem hz (fun z => K (t,z))).symm
   · simp [Set.indicator,lowerSpaceTime,ht]
 
-private theorem lower_height_integral {g : ℝ → ℝ} (hg : Continuous g) {H : ℝ} (hH : 0 ≤ H)
+theorem lower_height_integral {g : ℝ → ℝ} (hg : Continuous g) {H : ℝ} (hH : 0 ≤ H)
     (hb : ∀ x, |g x| ≤ H) {η : ℝ → ℝ} (hη : IsTestOn univ η) :
     let β := verticalProfile H hH
     (∫ z in below g, tensorTest η β z) =
@@ -98,9 +102,9 @@ private theorem lower_height_integral {g : ℝ → ℝ} (hg : Continuous g) {H :
   rw [integral_add hh
     ((hη.1.continuous.integrable_of_hasCompactSupport hη.2.1).mul_const c),integral_mul_const,mul_comm _ c]
 
-private def spaceTimeTest (τ : ℝ → ℝ) (ψ : ℂ → ℝ) (p : ℝ × ℂ) := τ p.1*ψ p.2
+def spaceTimeTest (τ : ℝ → ℝ) (ψ : ℂ → ℝ) (p : ℝ × ℂ) := τ p.1*ψ p.2
 
-private theorem spaceTimeTest_isTest {I : Set ℝ} {τ : ℝ → ℝ} {ψ : ℂ → ℝ}
+theorem spaceTimeTest_isTest {I : Set ℝ} {τ : ℝ → ℝ} {ψ : ℂ → ℝ}
     (hτ : IsTestOn (interior I) τ) (hψ : IsTestOn univ ψ) :
     IsTestOn (interior I ×ˢ univ) (spaceTimeTest τ ψ) := by
   have hs : tsupport (spaceTimeTest τ ψ) ⊆ tsupport τ ×ˢ tsupport ψ := by
@@ -112,7 +116,7 @@ private theorem spaceTimeTest_isTest {I : Set ℝ} {τ : ℝ → ℝ} {ψ : ℂ 
     (hτ.2.1.isCompact.prod hψ.2.1.isCompact).of_isClosed_subset (isClosed_tsupport _) hs,
     hs.trans (Set.prod_mono hτ.2.2 (subset_univ _))⟩
 
-private theorem spaceTimeTest_deriv {τ : ℝ → ℝ} {ψ : ℂ → ℝ} (hτ : ContDiff ℝ ∞ τ)
+theorem spaceTimeTest_deriv {τ : ℝ → ℝ} {ψ : ℂ → ℝ} (hτ : ContDiff ℝ ∞ τ)
     (hψ : ContDiff ℝ ∞ ψ) (p : ℝ × ℂ) (s : ℝ) (v : ℂ) :
     fderiv ℝ (spaceTimeTest τ ψ) p (s,v) =
       deriv τ p.1 * s * ψ p.2 + τ p.1 * fderiv ℝ ψ p.2 v := by
@@ -174,7 +178,7 @@ theorem fluxMoment_continuous {a b : ℝ} (S : TwoFluid (Icc a b)) {η : ℝ →
   simpa only [mul_comm _ (deriv η _)] using
     (continuous_integral_test hc (deriv_test hη))
 
-private theorem integral_time_deriv_zero {a b : ℝ} {τ : ℝ → ℝ} (hτ : IsTestOn (interior (Icc a b)) τ) :
+theorem integral_time_deriv_zero {a b : ℝ} {τ : ℝ → ℝ} (hτ : IsTestOn (interior (Icc a b)) τ) :
     (∫ t in Icc a b, deriv τ t) = 0 := by
   rw [setIntegral_eq_integral_of_forall_compl_eq_zero (fun t ht =>
     image_eq_zero_of_notMem_tsupport (fun h => ht (interior_subset (hτ.2.2 (tsupport_deriv_subset h)))))]

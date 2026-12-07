@@ -1,5 +1,9 @@
-import Muskat.Analysis.RegularLimit
-import Muskat.Analysis.BoundedLaplacian
+module
+
+public import Muskat.Analysis.RegularLimit
+public import Muskat.Analysis.BoundedLaplacian
+
+@[expose] public section
 
 /-! # Interior C¹ regularity for the bounded-source weak Poisson equation
 
@@ -14,7 +18,7 @@ open Set Filter MeasureTheory InnerProductSpace Metric ContinuousLinearMap
 open scoped ContDiff Laplacian Topology Convolution NNReal
 namespace Muskat.Proof
 
-private theorem gradient_disk_estimate {f g : ℂ → ℝ} (hf : ContDiff ℝ 2 f) (hg : ContDiff ℝ 2 g)
+theorem gradient_disk_estimate {f g : ℂ → ℝ} (hf : ContDiff ℝ 2 f) (hg : ContDiff ℝ 2 g)
     {x : ℂ} {r e : ℝ} (hr : 0 < r) (he : 0 < e)
     (h₁ : ∀ z ∈ ball x r, (Δ f) z ∈ Icc 0 1) (h₂ : ∀ z ∈ ball x r, (Δ g) z ∈ Icc 0 1)
     (h : ∀ z ∈ sphere x r, |f z-g z| ≤ e) :
@@ -68,9 +72,9 @@ theorem poisson_regular_limit {U : Set ℂ} (hU : IsOpen U) {f : ℕ → ℂ →
   exact (hD.continuousOn (Frequently.of_forall fun n => (hc n).continuous_fderiv (by decide) |>.continuousOn)).congr
     (fun x hx => (hdiff x hx).fderiv)
 
-private def smoothingRadius (n : ℕ) : ℝ := 1/((n:ℝ)+1)
-private theorem smoothingRadius_pos (n : ℕ) : 0 < smoothingRadius n := by unfold smoothingRadius; positivity
-private def smoothingBump (n : ℕ) : ContDiffBump (0 : ℂ) :=
+def smoothingRadius (n : ℕ) : ℝ := 1/((n:ℝ)+1)
+theorem smoothingRadius_pos (n : ℕ) : 0 < smoothingRadius n := by unfold smoothingRadius; positivity
+def smoothingBump (n : ℕ) : ContDiffBump (0 : ℂ) :=
   ⟨smoothingRadius n/2,smoothingRadius n,half_pos (smoothingRadius_pos n),half_lt_self (smoothingRadius_pos n)⟩
 
 /-- A bounded global representative with weak Laplacian in [0,1] on U

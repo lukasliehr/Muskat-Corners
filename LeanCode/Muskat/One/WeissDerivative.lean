@@ -1,4 +1,8 @@
-import Muskat.One.WeissEnergy
+module
+
+public import Muskat.One.WeissEnergy
+
+@[expose] public section
 
 /-! # The rescaled Weiss first variation -/
 
@@ -10,7 +14,7 @@ open scoped ContDiff Laplacian Topology NNReal
 
 namespace Muskat.Proof
 
-private abbrev K : Set ℂ := closedBall 0 1
+abbrev K : Set ℂ := closedBall 0 1
 
 /-- The actual source of a rescaled slice, expressed in unscaled coordinates. -/
 def scaledSource {L : ℝ≥0} (P : GraphObstacle L) (s : ℝ) (z : ℂ) := density (below P.current \ below P.initial) (s • z)
@@ -25,14 +29,14 @@ theorem scaledSource_eq {L : ℝ≥0} (P : GraphObstacle L) {s : ℝ} (hs : 0 < 
   · simp only [scaledSource,density,indicator_of_mem h,indicator_of_mem (he.mpr h)]
   · simp only [scaledSource,density,indicator_of_notMem h,indicator_of_notMem (he.not.mpr h)]
 
-private theorem scaledSource_measurable {L : ℝ≥0} (P : GraphObstacle L) (s : ℝ) : Measurable (scaledSource P s) :=
+theorem scaledSource_measurable {L : ℝ≥0} (P : GraphObstacle L) (s : ℝ) : Measurable (scaledSource P s) :=
   (measurable_const.indicator ((isOpen_below P.current_lipschitz.continuous).measurableSet.diff
     (isOpen_below P.initial_lipschitz.continuous).measurableSet)).comp (continuous_id.const_smul s).measurable
 
-private theorem abs_density_le_one (A : Set ℂ) (z : ℂ) : |density A z| ≤ 1 := by
+theorem abs_density_le_one (A : Set ℂ) (z : ℂ) : |density A z| ≤ 1 := by
   by_cases h : z ∈ A <;> simp [density,h]
 
-private theorem source_stable {L : ℝ≥0} (P : GraphObstacle L) {r : ℝ} (hr : 0 < r) :
+theorem source_stable {L : ℝ≥0} (P : GraphObstacle L) {r : ℝ} (hr : 0 < r) :
     ∀ᵐ z : ℂ, (fun s => scaledSource P s z) =ᶠ[𝓝 r] (fun _ => scaledSource P r z) := by
   have H (g : ℝ → ℝ) (hg : Continuous g) : ∀ᵐ z : ℂ, ∀ᶠ s in 𝓝 r, s • z ∈ below g ↔ r • z ∈ below g := by
     have hc : Continuous (rescaleGraph g 0 r) := by unfold rescaleGraph; fun_prop
@@ -56,7 +60,7 @@ private theorem source_stable {L : ℝ≥0} (P : GraphObstacle L) {r : ℝ} (hr 
   · simp only [scaledSource,density,indicator_of_mem h,indicator_of_mem (eq.mpr h)]
   · simp only [scaledSource,density,indicator_of_notMem h,indicator_of_notMem (eq.not.mpr h)]
 
-private theorem scaledDefect_joint {u : ℂ → ℝ} (cu : ContDiff ℝ 1 u) :
+theorem scaledDefect_joint {u : ℂ → ℝ} (cu : ContDiff ℝ 1 u) :
     ContinuousOn (fun p : ℝ × ℂ => radialDefect (rescaleField u 0 p.1) p.2) (Ioi 0 ×ˢ univ) := by
   have he : EqOn (fun p : ℝ × ℂ => radialDefect (rescaleField u 0 p.1) p.2)
       (fun p => fderiv ℝ u (p.1 • p.2) p.2 / p.1 - 2 * (u (p.1 • p.2)/p.1^2)) (Ioi 0 ×ˢ univ) := by

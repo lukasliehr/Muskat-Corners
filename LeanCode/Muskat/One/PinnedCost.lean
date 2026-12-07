@@ -1,5 +1,9 @@
-import Muskat.One.TraceCost
-import Muskat.One.PinnedFlux
+module
+
+public import Muskat.One.TraceCost
+public import Muskat.One.PinnedFlux
+
+@[expose] public section
 
 /-! # Integrability of the actual interior trace costs with a fixed pin -/
 

@@ -1,4 +1,8 @@
-import Muskat.Two.HydraulicEstimates
+module
+
+public import Muskat.Two.HydraulicEstimates
+
+@[expose] public section
 
 /-! Compactness at varying times and identification of the hydraulic limit
 by whole-plane transmission uniqueness. -/

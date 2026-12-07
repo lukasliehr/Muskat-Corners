@@ -1,4 +1,8 @@
-import Muskat.One.UniqueBlowup
+module
+
+public import Muskat.One.UniqueBlowup
+
+@[expose] public section
 
 /-! # The unique tangent profile and the sublinear gradient of a flat blow-down -/
 
@@ -10,7 +14,7 @@ open scoped ContDiff Laplacian Topology NNReal
 
 namespace Muskat.Proof
 
-private theorem loc_reparam {X Y ι κ : Type*} [TopologicalSpace X] [PseudoMetricSpace Y]
+theorem loc_reparam {X Y ι κ : Type*} [TopologicalSpace X] [PseudoMetricSpace Y]
     {f : ι → X → Y} {g : X → Y} {l : Filter ι} {p : Filter κ}
     (h : TendstoLocallyUniformly f g l) {v : κ → ι} (hv : Tendsto v p l) :
     TendstoLocallyUniformly (f ∘ v) g p := by
@@ -19,7 +23,7 @@ private theorem loc_reparam {X Y ι κ : Type*} [TopologicalSpace X] [PseudoMetr
   obtain ⟨O,hO,H⟩ := Metric.tendstoLocallyUniformly_iff.mp h ε hε x
   exact ⟨O,hO,hv H⟩
 
-private theorem loc_scalePos {X Y : Type*} [TopologicalSpace X] [PseudoMetricSpace Y] {f : ℝ → X → Y} {g : X → Y}
+theorem loc_scalePos {X Y : Type*} [TopologicalSpace X] [PseudoMetricSpace Y] {f : ℝ → X → Y} {g : X → Y}
     {p : Filter ℝ} (hp : ∀ᶠ r in p, 0 < r) (v : ℝ → ℝ) (hv : Tendsto v p atTop) {e : ℝ}
     (he : ∀ r > 0, Real.exp (e*v r) = r)
     (h : TendstoLocallyUniformly (fun t => f (Real.exp (e*t))) g atTop) : TendstoLocallyUniformly f g p := by

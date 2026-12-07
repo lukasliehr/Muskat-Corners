@@ -1,4 +1,8 @@
-import Muskat.Two.AngularKernel
+module
+
+public import Muskat.Two.AngularKernel
+
+@[expose] public section
 
 /-! # The periodic inverse, factored through centered weighted primitives
 
@@ -107,7 +111,7 @@ theorem centered_injective : Function.Injective (centered μ ν) := by
     simpa [← hy,hx,hz] 
   have H := Measure.eq_of_ae_eq hconst continuous_const (primitive μ f).continuous
   have r0 := congrFun H (0:I)
-  rw [primitive_apply,show Iic (0:I) = {0} by ext x; exact ⟨fun h => le_antisymm h unitInterval.nonneg',fun h => le_of_eq h⟩, Measure.restrict_singleton,measure_singleton,zero_smul,integral_zero_measure] at r0
+  rw [primitive_apply,show Iic (0:I) = {0} by ext x; exact ⟨fun h => le_antisymm h unitInterval.nonneg',fun h => (Set.mem_singleton_iff.mp h).le⟩, Measure.restrict_singleton,measure_singleton,zero_smul,integral_zero_measure] at r0
   apply Subtype.ext
   exact eq_zero_of_primitive_zero μ (fun x => (congrFun H x).symm.trans r0)
 

@@ -1,5 +1,9 @@
-import Muskat.One.ChartPhase
-import Muskat.Analysis.BoundaryGradient
+module
+
+public import Muskat.One.ChartPhase
+public import Muskat.Analysis.BoundaryGradient
+
+@[expose] public section
 
 /-! Logarithmic derivatives on the pressure ray and quantitative radial power laws. -/
 
@@ -43,7 +47,7 @@ theorem scaled_logCorrection_deriv {mL mR : ℝ} (hg : Continuous g) (hs : Initi
   · exact fun z hz => (C.logCorrection_hasDerivAt b hz).differentiableAt.differentiableWithinAt
   · simpa only [C.logCorrection_im] using C.derivative_phase hg hs
 
-private theorem logCorrection_real_deriv (b : ℝ) {y : ℝ} (hy : 0 < y) :
+theorem logCorrection_real_deriv (b : ℝ) {y : ℝ} (hy : 0 < y) :
     HasDerivAt (fun t : ℝ => (C.logCorrection b (-(t : ℂ)*Complex.I)).re)
       ((-Complex.I)*deriv (C.logCorrection b) (-(y : ℂ)*Complex.I)).re y := by
   have hz : (-(y : ℂ)*Complex.I).im < 0 := by simpa

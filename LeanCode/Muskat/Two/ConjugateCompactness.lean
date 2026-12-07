@@ -1,6 +1,10 @@
-import Muskat.Two.Conjugate
-import Muskat.Two.TransmissionLimit
-import Muskat.Analysis.CompactFields
+module
+
+public import Muskat.Two.Conjugate
+public import Muskat.Two.TransmissionLimit
+public import Muskat.Analysis.CompactFields
+
+@[expose] public section
 
 /-! Compactness for normalized families of plane conductivity solutions and
 their continuous conjugates. -/
@@ -14,7 +18,7 @@ open scoped Topology ContDiff ENNReal
 
 namespace Muskat.Two
 
-private theorem inner_quarterTurn (u v : ℂ) : inner ℝ (Complex.I*u) v = inner ℝ u (-Complex.I*v) := by
+theorem inner_quarterTurn (u v : ℂ) : inner ℝ (Complex.I*u) v = inner ℝ u (-Complex.I*v) := by
   simp [Complex.inner,Complex.mul_re,Complex.mul_im]; ring
 
 theorem WeakLocally.conjugate {D : ℕ → ℂ → ℂ} {G : ℂ → ℂ} {c : ℕ → ℂ → ℝ} {a : ℂ → ℝ}
@@ -28,17 +32,17 @@ theorem WeakLocally.conjugate {D : ℕ → ℂ → ℂ} {G : ℂ → ℂ} {c : �
   have hC₀ := (abs_nonneg _).trans (hC 0 0)
   have he : ∀ᵐ z ∂μ, |a z| ≤ C := ae_restrict_of_ae (hlim.mono fun z hz => le_of_tendsto hz.abs (.of_forall fun n => hC n z))
   have hm := memLp_top_of_bound ha.aestronglyMeasurable C he
-  refine ⟨((h K hK).1.const_mul Complex.I).smul hm,?_⟩
+  refine ⟨hm.smul ((h K hK).1.const_mul Complex.I),?_⟩
   intro g hg
   let f (z : ℂ) := -Complex.I*g z
   have hf : MemLp f 2 μ := hg.const_mul (-Complex.I)
   let F (n : ℕ) (z : ℂ) := c n z • f z
   let V (z : ℂ) := a z • f z
-  have hF (n) : MemLp (F n) 2 μ := hf.smul (memLp_top_of_bound (hc n).aestronglyMeasurable C (.of_forall (hC n)))
-  have hV : MemLp V 2 μ := hf.smul hm
+  have hF (n) : MemLp (F n) 2 μ := (memLp_top_of_bound (hc n).aestronglyMeasurable C (.of_forall (hC n))).smul hf
+  have hV : MemLp V 2 μ := hm.smul hf
   have hs := tendsto_integral_of_dominated_convergence (μ := μ)
     (F := fun n z => ‖F n z-V z‖^2) (f := fun _ => (0:ℝ)) (fun z => (2*C)^2*‖f z‖^2)
-    (fun n => (((hF n).1.sub hV.1).norm.pow 2)) ((hf.integrable_norm_pow (p := 2) (by norm_num)).const_mul _)
+    (fun n => (((hF n).aestronglyMeasurable.sub hV.aestronglyMeasurable).norm.pow 2)) ((hf.integrable_norm_pow (p := 2) (by norm_num)).const_mul _)
     (fun n => by
       filter_upwards [he] with z hz
       have hh := norm_sub_le (F n z) (V z)

@@ -1,5 +1,9 @@
-import Muskat.Two.AngularExpansion
-import Muskat.Two.AngularParity
+module
+
+public import Muskat.Two.AngularExpansion
+public import Muskat.Two.AngularParity
+
+@[expose] public section
 
 /-! # Leading homogeneous transfer at large radius and its winding -/
 

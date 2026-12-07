@@ -1,5 +1,9 @@
-import Muskat.One.ReflectedCollar
-import Muskat.One.TraceCutoffs
+module
+
+public import Muskat.One.ReflectedCollar
+public import Muskat.One.TraceCutoffs
+
+@[expose] public section
 
 /-! The weighted physical Dirichlet and potential energy in the reflected chart. -/
 

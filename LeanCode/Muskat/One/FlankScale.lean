@@ -1,7 +1,11 @@
-import Muskat.One.GapCurvature
-import Muskat.One.FlatProfile
-import Muskat.One.RigidityAlgebra
-import Muskat.One.BlowupCompact
+module
+
+public import Muskat.One.GapCurvature
+public import Muskat.One.FlatProfile
+public import Muskat.One.RigidityAlgebra
+public import Muskat.One.BlowupCompact
+
+@[expose] public section
 
 /-! # Varying-center blow-ups and recovery of actual flank derivatives -/
 
@@ -19,7 +23,7 @@ def flank (left : Bool) (x : ℝ) : Set ℝ := if left then Iio x else Ioi x
 theorem flank_ne {left : Bool} {x y : ℝ} (h : y ∈ flank left x) : y ≠ x := by
   cases left <;> simp [flank] at h <;> grind
 
-private theorem flank_shift {left : Bool} {x y z : ℝ} (h : y ∈ flank left x) (hb : |z-y| < |y-x|) : z ∈ flank left x := by
+theorem flank_shift {left : Bool} {x y z : ℝ} (h : y ∈ flank left x) (hb : |z-y| < |y-x|) : z ∈ flank left x := by
   cases left <;> simp only [flank, Bool.false_eq_true,if_false,if_true,mem_Ioi,mem_Iio] at h ⊢
   · rw [abs_of_pos (sub_pos.mpr h)] at hb
     linarith [(abs_lt.mp hb).1]

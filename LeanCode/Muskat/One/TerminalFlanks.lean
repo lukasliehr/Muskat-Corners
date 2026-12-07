@@ -1,5 +1,9 @@
-import Muskat.One.UniformFlanks
-import Muskat.One.BlowupLimits
+module
+
+public import Muskat.One.UniformFlanks
+public import Muskat.One.BlowupLimits
+
+@[expose] public section
 
 /-! # Actual derivatives at a nondegenerate terminal cone -/
 
@@ -11,7 +15,7 @@ open scoped ContDiff Laplacian Topology NNReal
 
 namespace Muskat.Proof
 
-private theorem eventually_slope_recovery {ι : Type*} {l : Filter ι} {f : ι → ℝ → ℝ} {a M b m : ℝ}
+theorem eventually_slope_recovery {ι : Type*} {l : Filter ι} {f : ι → ℝ → ℝ} {a M b m : ℝ}
     (ha : 0 < a) (hM : 0 ≤ M)
     (hc : ∀ᶠ i in l, ∀ x ∈ Ioo (-a) a, AnalyticAt ℝ (f i) x ∧ |deriv (deriv (f i)) x| ≤ M)
     (ht : ∀ x ∈ Ioo (-a) a, Tendsto (fun i => f i x) l (𝓝 (b+m*x))) :
@@ -30,7 +34,7 @@ private theorem eventually_slope_recovery {ι : Type*} {l : Filter ι} {f : ι �
     (fun i x hx => (hd i x hx).2) (fun x hx => (ht x hx).congr' (he.mono (fun _ hh => congrFun hh.symm x)))
   exact H.congr' (he.mono fun _ hh => by rw [hh])
 
-private theorem loc_at {ι : Type*} {l : Filter ι} {u : ι → ℝ → ℝ} {v : ℝ → ℝ}
+theorem loc_at {ι : Type*} {l : Filter ι} {u : ι → ℝ → ℝ} {v : ℝ → ℝ}
     (h : TendstoLocallyUniformly u v l) (y : ℝ) : Tendsto (fun n => u n y) l (𝓝 (v y)) :=
   (tendstoLocallyUniformlyOn_univ.mpr h).tendsto_at (mem_univ y)
 

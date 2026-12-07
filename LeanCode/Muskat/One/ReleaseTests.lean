@@ -1,5 +1,9 @@
-import Muskat.One.Spatial
-import Muskat.Analysis.ConformalDomains
+module
+
+public import Muskat.One.Spatial
+public import Muskat.Analysis.ConformalDomains
+
+@[expose] public section
 
 /-! # The Dirichlet tests for the exact release-time formula -/
 
@@ -16,7 +20,7 @@ theorem witness_indicator_on (S : OneFluid) {t : ℝ} (ht : 0 ≤ t) (U : Set �
   exact (pressure_domain_isOpen (S.pressure t ht)).measurableSet.diff
     (pressure_domain_isOpen (S.pressure 0 le_rfl)).measurableSet
 
-private theorem integrableOn_test_product {U : Set ℂ} (hb : Bornology.IsBounded U)
+theorem integrableOn_test_product {U : Set ℂ} (hb : Bornology.IsBounded U)
     {f φ : ℂ → ℝ} (hf : ContinuousOn f (closure U))
     (hφ : IsTestOn U φ) : IntegrableOn (fun z => f z * (Δ φ) z) U := by
   have hc := hf.mul (test_laplacian_regular hφ).1.continuousOn
@@ -94,7 +98,7 @@ theorem infByTests {T : ℝ} {Q : Set ℝ} (lower : ∀ q ∈ Q, T ≤ q)
 
 /-- In a released inner domain the witness itself provides a particular
 solution for the Poisson test. Only harmonic Dirichlet lifts are needed. -/
-private def releaseTestOfLifts (S : OneFluid) {s : ℝ} (hs : 0 ≤ s)
+def releaseTestOfLifts (S : OneFluid) {s : ℝ} (hs : 0 ≤ s)
     {c : ℂ} {U : Set ℂ} (hU : IsOpen U) (hn : IsConnected U)
     (hb : Bornology.IsBounded U) (hC : HasC2Boundary U) (hc : c ∈ U)
     (hsub : closure U ⊆ below (S.f s)) {a H : ℂ → ℝ}

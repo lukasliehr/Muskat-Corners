@@ -1,4 +1,8 @@
-import Muskat.Two.StreamEquation
+module
+
+public import Muskat.Two.StreamEquation
+
+@[expose] public section
 
 /-! Smoothing the discrepancy between the given velocity and the rotated
 weak gradient of the explicit stream yields entire classical harmonic fields. -/
@@ -15,13 +19,13 @@ namespace Muskat.Two
 /-- Pair a translated compact test with a locally integrable field. -/
 def testMoment (u φ : ℂ → ℝ) (x : ℂ) : ℝ := ∫ y, u y * φ (y+x)
 
-private theorem testMoment_eq_convolution (u φ : ℂ → ℝ) :
+theorem testMoment_eq_convolution (u φ : ℂ → ℝ) :
     testMoment u φ = (fun z => u (-z)) ⋆[ContinuousLinearMap.mul ℝ ℝ] φ := by
   funext x
   rw [convolution_def,← integral_neg_eq_self (fun z : ℂ => _)]
   simp [testMoment,add_comm]
 
-private theorem locallyIntegrable_neg_comp {u : ℂ → ℝ} (hu : LocallyIntegrable u) :
+theorem locallyIntegrable_neg_comp {u : ℂ → ℝ} (hu : LocallyIntegrable u) :
     LocallyIntegrable (fun z => u (-z)) := by
   rw [locallyIntegrable_iff]
   intro K hK

@@ -1,5 +1,9 @@
-import Muskat.One.TraceCutoffs
-import Muskat.Analysis.HalfDiskBarrier
+module
+
+public import Muskat.One.TraceCutoffs
+public import Muskat.Analysis.HalfDiskBarrier
+
+@[expose] public section
 
 /-! # The incoming normal flux and the weighted Poisson boundary form -/
 

@@ -1,4 +1,8 @@
-import Muskat.Two.WedgeMoment
+module
+
+public import Muskat.Two.WedgeMoment
+
+@[expose] public section
 
 /-! A non-affine flank is visible after either available short time step. -/
 

@@ -1,4 +1,8 @@
-import Muskat.Analysis.EnergySpace
+module
+
+public import Muskat.Analysis.EnergySpace
+
+@[expose] public section
 
 /-! # The Dirichlet energy minimizer in the pinned and unpinned domains -/
 

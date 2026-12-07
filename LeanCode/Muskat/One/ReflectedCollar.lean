@@ -1,8 +1,12 @@
-import Muskat.One.ExteriorPhases
-import Muskat.One.ScaledReflection
-import Muskat.One.ScaledChartDomain
-import Muskat.One.ReflectedDifferential
-import Muskat.Analysis.ClippedFlux
+module
+
+public import Muskat.One.ExteriorPhases
+public import Muskat.One.ScaledReflection
+public import Muskat.One.ScaledChartDomain
+public import Muskat.One.ReflectedDifferential
+public import Muskat.Analysis.ClippedFlux
+
+@[expose] public section
 
 /-! Scale-uniform localization and classical equations in the exterior parameter rectangle. -/
 

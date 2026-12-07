@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Scale-normalized derivative control from the imaginary part of a holomorphic function. -/
 

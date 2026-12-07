@@ -1,6 +1,10 @@
-import Muskat.One.ChartNormal
-import Muskat.One.PinnedCap
-import Muskat.Analysis.Scale
+module
+
+public import Muskat.One.ChartNormal
+public import Muskat.One.PinnedCap
+public import Muskat.Analysis.Scale
+
+@[expose] public section
 
 /-! # The rescaled chart and its interior obstacle trace -/
 

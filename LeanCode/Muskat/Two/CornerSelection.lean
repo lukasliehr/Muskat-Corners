@@ -1,7 +1,11 @@
-import Muskat.Two.ReflectCone
-import Muskat.Two.SignedMode
-import Muskat.Two.GraphModeProfile
-import Muskat.Two.SelectorMeagre
+module
+
+public import Muskat.Two.ReflectCone
+public import Muskat.Two.SignedMode
+public import Muskat.Two.GraphModeProfile
+public import Muskat.Two.SelectorMeagre
+
+@[expose] public section
 
 /-! The selected trace profile and meagerness for all true unequal-viscosity corners. -/
 

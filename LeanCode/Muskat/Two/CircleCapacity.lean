@@ -1,5 +1,9 @@
-import Muskat.Two.WeakChain
-import Muskat.Analysis.DiskJacobian
+module
+
+public import Muskat.Two.WeakChain
+public import Muskat.Analysis.DiskJacobian
+
+@[expose] public section
 
 /-! A continuous H¹ function taking the value one on every circle of a
 fixed nonempty annulus has a definite local H¹ norm. The estimate uses
@@ -14,7 +18,7 @@ open scoped Topology ContDiff
 
 namespace Muskat.Two
 
-private theorem interval_eval_sq {f : ℝ → ℝ} (cf : ContDiff ℝ 1 f) {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1) :
+theorem interval_eval_sq {f : ℝ → ℝ} (cf : ContDiff ℝ 1 f) {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1) :
     f t^2 ≤ ∫ s in (0:ℝ)..1,2*f s^2+deriv f s^2 := by
   let d := deriv f
   let E (s : ℝ) := f s^2+d s^2
@@ -53,7 +57,7 @@ private theorem interval_eval_sq {f : ℝ → ℝ} (cf : ContDiff ℝ 1 f) {t : 
     intervalIntegral.integral_const_mul]
   linarith
 
-private theorem diskParam_surjective (c : ℂ) {r : ℝ} (hr : 0 < r) {z : ℂ} (hz : z ∈ sphere c r) :
+theorem diskParam_surjective (c : ℂ) {r : ℝ} (hr : 0 < r) {z : ℂ} (hz : z ∈ sphere c r) :
     ∃ t ∈ Icc (0:ℝ) 1,diskParam c ⟨r,t⟩ = z := by
   have hI : circleMap c r '' Ioc (-Real.pi) (-Real.pi+2*Real.pi) = sphere c r := by
     rw [(periodic_circleMap c r).image_Ioc Real.two_pi_pos,range_circleMap,abs_of_pos hr]
@@ -66,7 +70,7 @@ private theorem diskParam_surjective (c : ℂ) {r : ℝ} (hr : 0 < r) {z : ℂ} 
 
 def ringCost (b : ℝ) := 2+2*(2*Real.pi*b)^2
 
-private theorem smooth_ring_cost {w : ℂ → ℝ} (hw : ContDiff ℝ 1 w) (c : ℂ) {a b : ℝ} (ha : 0 < a) (hab : a ≤ b)
+theorem smooth_ring_cost {w : ℂ → ℝ} (hw : ContDiff ℝ 1 w) (c : ℂ) {a b : ℝ} (ha : 0 < a) (hab : a ≤ b)
     (hit : ∀ r ∈ Icc a b, ∃ z ∈ sphere c r, (1/2:ℝ) ≤ |w z|) :
     (b-a)*(2*Real.pi*a)/4 ≤ ringCost b * ∫ z in closedBall c b, w z^2+(spatialD 1 w z)^2+(spatialD Complex.I w z)^2 := by
   let G (z : ℂ) := w z^2+(spatialD 1 w z)^2+(spatialD Complex.I w z)^2

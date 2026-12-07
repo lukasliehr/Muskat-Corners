@@ -1,5 +1,9 @@
-import Muskat.One.StaticAssembly
-import Muskat.One.ReleasedAnalytic
+module
+
+public import Muskat.One.StaticAssembly
+public import Muskat.One.ReleasedAnalytic
+
+@[expose] public section
 
 /-! # The finite and divergent alternatives of the pressure criterion -/
 

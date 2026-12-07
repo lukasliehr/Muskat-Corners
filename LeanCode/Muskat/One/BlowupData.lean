@@ -1,6 +1,10 @@
-import Muskat.Analysis.Scale
-import Muskat.Analysis.ConformalDomains
-import Muskat.One.Displacement
+module
+
+public import Muskat.Analysis.Scale
+public import Muskat.Analysis.ConformalDomains
+public import Muskat.One.Displacement
+
+@[expose] public section
 
 /-! # Scale-invariant graph obstacle data
 

@@ -1,6 +1,10 @@
-import Muskat.Two.AngularCoordinate
-import Muskat.Two.Wedge
-import Muskat.Two.ConformalPhase
+module
+
+public import Muskat.Two.AngularCoordinate
+public import Muskat.Two.Wedge
+public import Muskat.Two.ConformalPhase
+
+@[expose] public section
 
 /-! # The angular cone associated with a downward graph wedge -/
 
@@ -43,7 +47,7 @@ theorem graph_axis_right (p q : ℝ) : bisector p q+opening p q/2=Real.arctan q 
 
 theorem graph_axis_left (p q : ℝ) : bisector p q-opening p q/2=Real.arctan p-π := by unfold bisector opening;ring
 
-private theorem sin_compare (s m : ℝ) :
+theorem sin_compare (s m : ℝ) :
     Real.sin (s-Real.arctan m)=(Real.sin s-m*Real.cos s)*Real.cos (Real.arctan m) := by
   have hc := Real.cos_arctan_pos m
   have h := Real.tan_arctan m

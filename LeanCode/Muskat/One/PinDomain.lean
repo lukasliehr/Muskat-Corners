@@ -1,5 +1,9 @@
-import Muskat.One.PinnedRegularity
-import Muskat.One.AnnularCap
+module
+
+public import Muskat.One.PinnedRegularity
+public import Muskat.One.AnnularCap
+
+@[expose] public section
 
 /-! # The common outer disk and the circular pin -/
 
@@ -32,8 +36,8 @@ theorem pinDomain_frontier {e : ℝ} {z : ℂ} (hz : z ∈ frontier (↑(pinDoma
   · exact Or.inr (h₂.antisymm (le_of_not_gt (fun h' => hn ⟨h,h'⟩)))
   · exact Or.inl (h₁.antisymm' (le_of_not_gt h))
 
-private def coreBump : ContDiffBump (0 : ℂ) := ⟨1/2,1,by norm_num,by norm_num⟩
-private def outerBump : ContDiffBump (0 : ℂ) := ⟨3,4,by norm_num,by norm_num⟩
+def coreBump : ContDiffBump (0 : ℂ) := ⟨1/2,1,by norm_num,by norm_num⟩
+def outerBump : ContDiffBump (0 : ℂ) := ⟨3,4,by norm_num,by norm_num⟩
 
 /-- Smooth global lift, zero in the core and equal to s at the outer boundary. -/
 def capLift (s : ℝ) : 𝓓((⊤ : Opens ℂ),ℝ) :=
@@ -57,7 +61,7 @@ theorem capLift_outer (s : ℝ) {z : ℂ} (hz : ‖z‖ = 5/2) : capLift s z = s
     (mem_closedBall_zero_iff.mpr (by change ‖z‖ ≤ 3; rw [hz]; norm_num))
   simp [capLift,h₁,h₂]
 
-private theorem laplacian_im_sq (z : ℂ) : (Δ (fun w : ℂ => w.im^2)) z = 2 := by
+theorem laplacian_im_sq (z : ℂ) : (Δ (fun w : ℂ => w.im^2)) z = 2 := by
   have D : fderiv ℝ (fun w : ℂ => w.im^2) = fun w => (2*w.im) • Complex.imCLM := by
     funext w
     have H := ((hasDerivAt_pow 2 w.im).comp_hasFDerivAt w (Complex.imCLM.hasFDerivAt (x := w))).fderiv

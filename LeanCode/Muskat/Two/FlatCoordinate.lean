@@ -1,4 +1,8 @@
-import Muskat.Two.EnergyTime
+module
+
+public import Muskat.Two.EnergyTime
+
+@[expose] public section
 
 /-! Identification of a flat transmission coordinate from its constant
 stream gradient, including both closed half-planes and their interface. -/

@@ -1,5 +1,9 @@
-import Muskat.Two.AngularPeriodic
-import Muskat.Two.AngularProjection
+module
+
+public import Muskat.Two.AngularPeriodic
+public import Muskat.Two.AngularProjection
+
+@[expose] public section
 
 /-! # The complete cone spectrum in physical angular coordinates -/
 

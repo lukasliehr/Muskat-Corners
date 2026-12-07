@@ -1,6 +1,10 @@
-import Muskat.One.ChartNormal
-import Muskat.One.TraceWeights
-import Muskat.One.ScalePrimitive
+module
+
+public import Muskat.One.ChartNormal
+public import Muskat.One.TraceWeights
+public import Muskat.One.ScalePrimitive
+
+@[expose] public section
 
 /-! # The reciprocal-stretch weight after normalization of a ray level -/
 
@@ -15,7 +19,7 @@ def traceCore (a : ℝ) : Set ℝ := {u | 0 < |u| ∧ |u| < a}
 theorem measurableSet_traceCore (a : ℝ) : MeasurableSet (traceCore a) :=
   ((isOpen_lt continuous_const continuous_abs).inter (isOpen_lt continuous_abs continuous_const)).measurableSet
 
-private theorem scale_core_integral {f : ℝ → ℝ≥0∞} (hf : Measurable f) {y : ℝ} (hy : 0 < y) (a : ℝ) :
+theorem scale_core_integral {f : ℝ → ℝ≥0∞} (hf : Measurable f) {y : ℝ} (hy : 0 < y) (a : ℝ) :
     (∫⁻ u in traceCore a, f (y*u)) = ENNReal.ofReal y⁻¹ * ∫⁻ z in traceCore (y*a), f z := by
   let k := (traceCore (y*a)).indicator f
   have he (u : ℝ) : (traceCore a).indicator (fun u => f (y*u)) u = k (y • u) := by

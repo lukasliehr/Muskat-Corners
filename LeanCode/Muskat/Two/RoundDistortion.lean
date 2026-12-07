@@ -1,8 +1,12 @@
-import Muskat.Two.RadialJacobian
-import Muskat.Two.CrossingCapacity
-import Muskat.Two.DistortionPaths
-import Muskat.Two.RoundIteration
-import Muskat.Two.FiberRadii
+module
+
+public import Muskat.Two.RadialJacobian
+public import Muskat.Two.CrossingCapacity
+public import Muskat.Two.DistortionPaths
+public import Muskat.Two.RoundIteration
+public import Muskat.Two.FiberRadii
+
+@[expose] public section
 
 /-! # Uniform distortion of the physical hydraulic homeomorphisms -/
 

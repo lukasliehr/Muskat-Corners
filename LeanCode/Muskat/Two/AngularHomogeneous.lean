@@ -1,4 +1,8 @@
-import Muskat.Two.AngularWedge
+module
+
+public import Muskat.Two.AngularWedge
+
+@[expose] public section
 
 /-! # Global homogeneous cone modes in the fixed physical coordinate system -/
 
@@ -10,8 +14,8 @@ open scoped Topology
 
 namespace Muskat.Two
 
-private local instance : Fact (0 < 2*π) := ⟨Real.two_pi_pos⟩
-private local instance : CompactSpace Real.Angle := (inferInstance : CompactSpace (AddCircle (2*π)))
+local instance : Fact (0 < 2*π) := ⟨Real.two_pi_pos⟩
+local instance : CompactSpace Real.Angle := (inferInstance : CompactSpace (AddCircle (2*π)))
 
 theorem unitPhase_arg_angle (θ : ℝ) : ((unitPhase θ).arg : Real.Angle) = (θ:Real.Angle) := by
   rw [unitPhase,Complex.arg_exp_mul_I,Real.Angle.coe_toIocMod]

@@ -1,8 +1,12 @@
-import Muskat.One.ExteriorCost
-import Muskat.One.ExteriorAreaLimit
-import Muskat.One.ExteriorAreaTrace
-import Muskat.One.ExteriorIntegrable
-import Muskat.One.StripEnergy
+module
+
+public import Muskat.One.ExteriorCost
+public import Muskat.One.ExteriorAreaLimit
+public import Muskat.One.ExteriorAreaTrace
+public import Muskat.One.ExteriorIntegrable
+public import Muskat.One.StripEnergy
+
+@[expose] public section
 
 /-! The scale-uniform exterior cost for a normalized chart of an actual flow. -/
 

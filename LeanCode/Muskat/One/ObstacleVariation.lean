@@ -1,5 +1,9 @@
-import Muskat.One.PinnedObstacle
-import Muskat.Analysis.EnergyWeak
+module
+
+public import Muskat.One.PinnedObstacle
+public import Muskat.Analysis.EnergyWeak
+
+@[expose] public section
 
 /-! # The relaxed obstacle energy and its distributional source bounds -/
 
@@ -71,7 +75,7 @@ theorem existsUnique_relaxed_minimizer {U : Opens ℂ} {B : Set ℂ} (hB : IsCom
     rintro _ ⟨x, _, rfl⟩
     exact lp_inner_nonneg hb (lp_posPart_nonneg x.1)
 
-private theorem lp_posPart_step {q : RealField} (v : RealField) (hq : 0 ≤ q)
+theorem lp_posPart_step {q : RealField} (v : RealField) (hq : 0 ≤ q)
     {r : ℝ} (hr : 0 ≤ r) :
     (Lp.posPart (v+r • q)) ≤ (Lp.posPart v)+r • q ∧ (Lp.posPart (v-r • q)) ≤ (Lp.posPart v) := by
   constructor

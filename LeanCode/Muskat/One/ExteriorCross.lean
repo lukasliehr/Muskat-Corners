@@ -1,7 +1,11 @@
-import Muskat.One.ExteriorArea
-import Muskat.One.BottomFlux
-import Muskat.Analysis.SectionEnergy
-import Muskat.Analysis.BoundedTest
+module
+
+public import Muskat.One.ExteriorArea
+public import Muskat.One.BottomFlux
+public import Muskat.Analysis.SectionEnergy
+public import Muskat.Analysis.BoundedTest
+
+@[expose] public section
 
 /-! # The mixed horizontal term of the reflected weighted energy -/
 

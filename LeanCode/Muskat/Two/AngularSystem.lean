@@ -1,4 +1,8 @@
-import Muskat.Two.AngularInverse
+module
+
+public import Muskat.Two.AngularInverse
+
+@[expose] public section
 
 /-! # The angular stream-conjugate system for inverse eigenvectors -/
 
@@ -14,7 +18,7 @@ variable (μ ν : Measure I) [IsFiniteMeasure μ] [IsFiniteMeasure ν] [NullSing
   [NullSingletonClass ν] [ν.IsOpenPosMeasure] [μ.IsOpenPosMeasure]
 
 theorem primitive_zero (f : Space μ) : primitive μ f 0 = 0 := by
-  rw [primitive_apply,show Iic (0:I) = {0} by ext x; exact ⟨fun h => le_antisymm h unitInterval.nonneg',fun h => le_of_eq h⟩,
+  rw [primitive_apply,show Iic (0:I) = {0} by ext x; exact ⟨fun h => le_antisymm h unitInterval.nonneg',fun h => (Set.mem_singleton_iff.mp h).le⟩,
     Measure.restrict_singleton,measure_singleton,zero_smul,integral_zero_measure]
 
 theorem primitive_one (f : MeanZero μ) : primitive μ f 1 = 0 := by

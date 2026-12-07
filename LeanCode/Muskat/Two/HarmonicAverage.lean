@@ -1,4 +1,9 @@
-import Muskat.Definitions
+module
+
+public import Mathlib
+public import Muskat.Definitions
+
+@[expose] public section
 
 /-! A smooth, compactly supported radial test reproducing the value of an
 entire harmonic function at the center, at every dilation. -/
@@ -12,7 +17,7 @@ open scoped Topology ContDiff
 
 namespace Muskat.Two
 
-private def radialCutoff : ContDiffBump (0 : ℝ) := ⟨1/2,1,by norm_num,by norm_num⟩
+def radialCutoff : ContDiffBump (0 : ℝ) := ⟨1/2,1,by norm_num,by norm_num⟩
 
 def meanWeight (z : ℂ) : ℝ := radialCutoff (‖z‖^2)
 
@@ -47,7 +52,7 @@ theorem meanWeight_mass_pos : 0 < ∫ z, meanWeight z := by
     meanWeight_nonneg
   exact h0.trans_ne one_ne_zero
 
-private theorem angular_mean {h : ℂ → ℝ} (hh : HarmonicOnNhd h univ) (r : ℝ) :
+theorem angular_mean {h : ℂ → ℝ} (hh : HarmonicOnNhd h univ) (r : ℝ) :
     (∫ θ in Ioo (-Real.pi) Real.pi, h (circleMap 0 r θ)) = 2*Real.pi*h 0 := by
   have hc := HarmonicOnNhd.circleAverage_eq (hh.mono (subset_univ (Metric.closedBall 0 |r|)))
   rw [Real.circleAverage_eq_integral_add (-Real.pi)] at hc

@@ -1,5 +1,9 @@
-import Muskat.Two.WeightedLimit
-import Muskat.Two.HydraulicState
+module
+
+public import Muskat.Two.WeightedLimit
+public import Muskat.Two.HydraulicState
+
+@[expose] public section
 
 /-! Dissipation bounds yield spatially local estimates, uniform in time,
 for both components of the origin-normalized hydraulic coordinate. -/

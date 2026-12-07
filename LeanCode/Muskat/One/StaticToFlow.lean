@@ -1,8 +1,12 @@
-import Muskat.One.BarrierComparison
-import Muskat.One.ContactEstimate
-import Muskat.One.InteriorDistortion
-import Muskat.One.PinnedCap
-import Muskat.One.ScaledChartDomain
+module
+
+public import Muskat.One.BarrierComparison
+public import Muskat.One.ContactEstimate
+public import Muskat.One.InteriorDistortion
+public import Muskat.One.PinnedCap
+public import Muskat.One.ScaledChartDomain
+
+@[expose] public section
 
 /-! # From the normalized static estimate to the dynamical contact certificate -/
 

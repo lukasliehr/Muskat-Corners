@@ -1,4 +1,8 @@
-import Muskat.Two.FlatTransmission
+module
+
+public import Muskat.Two.FlatTransmission
+
+@[expose] public section
 
 /-! Linearity, local energy estimates, and uniqueness for normalized
 transmission solutions with the same affine part at infinity. -/
@@ -48,7 +52,7 @@ theorem ConductiveGradient.sub {m : ℂ → ℝ} {D E : ℂ → ℂ} (hD : Condu
   let K := tsupport φ
   have hK : IsCompact K := hφ.2.1
   have hi {G : ℂ → ℂ} (hg : MemLp G 2 (volume.restrict K)) : Integrable (fun z => m z*fderiv ℝ φ z (G z)) := by
-    have hg' : MemLp (fun z => m z • G z) 2 (volume.restrict K) := hg.smul (memLp_top_of_bound hm.aestronglyMeasurable M (.of_forall hb))
+    have hg' : MemLp (fun z => m z • G z) 2 (volume.restrict K) := (memLp_top_of_bound hm.aestronglyMeasurable M (.of_forall hb)).smul hg
     letI : IsFiniteMeasure (volume.restrict K) := isFiniteMeasure_restrict.mpr hK.measure_lt_top.ne
     obtain ⟨B,hB⟩ := hK.exists_bound_of_continuousOn (gradTest_continuous hφ).continuousOn
     have ht : MemLp (gradTest φ) 2 (volume.restrict K) := MemLp.of_bound (gradTest_continuous hφ).aestronglyMeasurable B

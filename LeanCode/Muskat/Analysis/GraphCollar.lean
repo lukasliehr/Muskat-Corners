@@ -1,5 +1,9 @@
-import Muskat.Analysis.Halfplane
-import Muskat.Analysis.Weak
+module
+
+public import Muskat.Analysis.Halfplane
+public import Muskat.Analysis.Weak
+
+@[expose] public section
 
 /-! # Harmonic comparison near a Lipschitz graph
 

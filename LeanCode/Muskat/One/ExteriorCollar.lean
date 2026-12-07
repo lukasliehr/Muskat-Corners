@@ -1,7 +1,11 @@
-import Muskat.One.AnnularCap
-import Muskat.Analysis.GreenIdentity
-import Muskat.Analysis.Comparison
-import Muskat.Analysis.WeakAlgebra
+module
+
+public import Muskat.One.AnnularCap
+public import Muskat.Analysis.GreenIdentity
+public import Muskat.Analysis.Comparison
+public import Muskat.Analysis.WeakAlgebra
+
+@[expose] public section
 
 /-! Quadratic nondegeneracy and localization of the exterior obstacle positivity set. -/
 

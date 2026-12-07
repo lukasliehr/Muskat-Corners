@@ -1,4 +1,8 @@
-import Muskat.One.PinHeight
+module
+
+public import Muskat.One.PinHeight
+
+@[expose] public section
 
 /-! # Gradient control independent of the pin radius -/
 

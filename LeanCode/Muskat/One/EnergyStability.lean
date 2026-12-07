@@ -1,4 +1,8 @@
-import Muskat.One.ObstacleSource
+module
+
+public import Muskat.One.ObstacleSource
+
+@[expose] public section
 
 /-! # Energy excess controls distance to the obstacle minimizer -/
 

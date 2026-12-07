@@ -1,4 +1,8 @@
-import Muskat.One.PinnedCap
+module
+
+public import Muskat.One.PinnedCap
+
+@[expose] public section
 
 /-! Classical phase equation of the pinned obstacle at positive exterior points. -/
 

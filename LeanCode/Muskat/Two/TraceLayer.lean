@@ -1,4 +1,8 @@
-import Muskat.Two.EqualSelection
+module
+
+public import Muskat.Two.EqualSelection
+
+@[expose] public section
 
 /-! Compact graph layers converge to the continuous trace, in horizontal
 graph coordinates. No surface-area factor occurs in this vertical flux. -/

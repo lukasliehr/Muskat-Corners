@@ -1,4 +1,9 @@
-import Muskat.Definitions
+module
+
+public import Mathlib
+public import Muskat.Definitions
+
+@[expose] public section
 
 /-! # Smooth domains exhausting a Lipschitz subgraph
 

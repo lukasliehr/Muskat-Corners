@@ -1,4 +1,8 @@
-import Muskat.Two.Conjugate
+module
+
+public import Muskat.Two.Conjugate
+
+@[expose] public section
 
 /-! Translation and dilation for the weak gradient and divergence-form
 transmission equations. -/
@@ -25,11 +29,11 @@ theorem compact_memLp_zoom {E : Type*} [NormedAddCommGroup E] {u : ℂ → E}
   let A := zoom c r '' K
   have hc : Continuous (zoom c r) := continuous_const.add ((continuous_const (y := r)).smul continuous_id)
   have hA : IsCompact A := hK.image hc
-  have hf := (memLp_indicator_iff_restrict hA.measurableSet).mpr (hu A hA)
+  have hf := (memLp_indicator_iff_restrict hA.measurableSet.nullMeasurableSet).mpr (hu A hA)
   let F := A.indicator u
   have hm : Measure.QuasiMeasurePreserving (zoom c r) (volume : Measure ℂ) volume :=
     (measurePreserving_add_left volume c).quasiMeasurePreserving.comp (Measure.quasiMeasurePreserving_smul volume hr.ne')
-  have hg : AEStronglyMeasurable (fun z => F (zoom c r z)) volume := hf.1.comp_quasiMeasurePreserving hm
+  have hg : AEStronglyMeasurable (fun z => F (zoom c r z)) volume := hf.aestronglyMeasurable.comp_quasiMeasurePreserving hm
   have hglobal : MemLp (fun z => F (zoom c r z)) 2 volume := by
     apply (memLp_two_iff_integrable_sq_norm hg).mpr
     exact (integrable_comp_smul_iff volume (fun z : ℂ => ‖F (c+z)‖^2) hr.ne').mpr
@@ -38,9 +42,9 @@ theorem compact_memLp_zoom {E : Type*} [NormedAddCommGroup E] {u : ℂ → E}
   filter_upwards [self_mem_ae_restrict (μ := (volume : Measure ℂ)) hK.measurableSet] with z hz
   exact indicator_of_mem (show zoom c r z ∈ A from mem_image_of_mem _ hz) _
 
-private def zoomTest (c : ℂ) (r : ℝ) (φ : ℂ → ℝ) (z : ℂ) := φ (r⁻¹ • (z-c))
+def zoomTest (c : ℂ) (r : ℝ) (φ : ℂ → ℝ) (z : ℂ) := φ (r⁻¹ • (z-c))
 
-private theorem zoomTest_laws (c : ℂ) {r : ℝ} (hr : 0 < r) {φ : ℂ → ℝ} (hφ : IsTestOn univ φ) :
+theorem zoomTest_laws (c : ℂ) {r : ℝ} (hr : 0 < r) {φ : ℂ → ℝ} (hφ : IsTestOn univ φ) :
     IsTestOn univ (zoomTest c r φ) ∧ (∀ z,zoomTest c r φ (zoom c r z) = φ z) ∧
     ∀ z e, fderiv ℝ (zoomTest c r φ) (zoom c r z) e = r⁻¹*fderiv ℝ φ z e := by
   let e := (Homeomorph.addRight (-c)).trans (Homeomorph.smul (Units.mk0 r⁻¹ (inv_ne_zero hr.ne')))
@@ -55,7 +59,7 @@ private theorem zoomTest_laws (c : ℂ) {r : ℝ} (hr : 0 < r) {φ : ℂ → ℝ
     rw [hh]
     simp [zoom,hr.ne']
 
-private theorem WeakSpatialGradient.zoom_only {u : ℂ → ℝ} {D : ℂ → ℂ}
+theorem WeakSpatialGradient.zoom_only {u : ℂ → ℝ} {D : ℂ → ℂ}
     (hw : WeakSpatialGradient u D) (c : ℂ) {r : ℝ} (hr : 0 < r) :
     WeakSpatialGradient (fun z => u (zoom c r z)) (fun z => r • D (zoom c r z)) := by
   refine ⟨fun K hK => ⟨compact_memLp_zoom (fun S h => (hw.1 S h).1) c hr hK,

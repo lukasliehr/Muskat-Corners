@@ -1,5 +1,9 @@
-import Muskat.Two.Annuli
-import Muskat.Two.Basic
+module
+
+public import Muskat.Two.Annuli
+public import Muskat.Two.Basic
+
+@[expose] public section
 
 /-! Static wedge blowup and the scale covariance of its renormalized stream. -/
 
@@ -62,7 +66,7 @@ theorem corner_wedge_blowup {g : ℝ → ℝ} {x : ℝ} {L : ℝ≥0}
     rw [wedge,if_neg hn,show r*(q*y) = q*(r*y) by ring]
     nlinarith [mul_le_mul_of_nonneg_left hy.2 (mul_nonneg hδ.le hr'.le),mul_lt_mul_of_pos_right he' hr']
 
-private theorem wedge_source_scale (p q : ℝ) {r : ℝ} (hr : 0 < r) (ζ : ℂ) :
+theorem wedge_source_scale (p q : ℝ) {r : ℝ} (hr : 0 < r) (ζ : ℂ) :
     stripSource (wedge p q) (r • ζ) = stripSource (wedge p q) ζ := by
   have h : (r • ζ).im < wedge p q (r • ζ).re ↔ ζ.im < wedge p q ζ.re := by
     simp [Complex.real_smul,wedge_scale _ _ _ hr,mul_lt_mul_iff_right₀ hr]

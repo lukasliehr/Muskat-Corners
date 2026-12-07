@@ -1,4 +1,8 @@
-import Muskat.Analysis.EnergySpace
+module
+
+public import Muskat.Analysis.EnergySpace
+
+@[expose] public section
 
 /-! # Distributional derivatives of elements of the closed energy space -/
 
@@ -9,16 +13,16 @@ open scoped ENNReal NNReal ContDiff Gradient Distributions Topology
 namespace Muskat.Proof
 
 /-- The two L² tests paired against a value and a gradient in the weak identity. -/
-private def derivativeTest {U : Opens ℂ} (φ : 𝓓(U, ℝ)) (e : ℂ) : Lp ℝ 2 (volume : Measure ℂ) :=
+def derivativeTest {U : Opens ℂ} (φ : 𝓓(U, ℝ)) (e : ℂ) : Lp ℝ 2 (volume : Measure ℂ) :=
   (((φ.contDiff.fderiv_right (m := 1) (by decide)).clm_apply contDiff_const).continuous.memLp_of_hasCompactSupport
     (φ.hasCompactSupport.fderiv_apply ℝ e)).toLp (fun z => fderiv ℝ (φ : ℂ → ℝ) z e)
 
-private def vectorTest {U : Opens ℂ} (φ : 𝓓(U, ℝ)) (e : ℂ) : Lp ℂ 2 (volume : Measure ℂ) :=
+def vectorTest {U : Opens ℂ} (φ : 𝓓(U, ℝ)) (e : ℂ) : Lp ℂ 2 (volume : Measure ℂ) :=
   ((φ.continuous.smul continuous_const).memLp_of_hasCompactSupport
     (φ.hasCompactSupport.comp_left (g := fun a : ℝ => a • e) (zero_smul _ _))).toLp
     (fun z => φ z • e)
 
-private theorem inner_derivativeTest {U : Opens ℂ} (φ : 𝓓(U, ℝ)) (e : ℂ)
+theorem inner_derivativeTest {U : Opens ℂ} (φ : 𝓓(U, ℝ)) (e : ℂ)
     (u : Lp ℝ 2 (volume : Measure ℂ)) :
     inner ℝ u (derivativeTest φ e) = ∫ z : ℂ, u z * fderiv ℝ (φ : ℂ → ℝ) z e := by
   rw [MeasureTheory.L2.inner_def]
@@ -31,7 +35,7 @@ private theorem inner_derivativeTest {U : Opens ℂ} (φ : 𝓓(U, ℝ)) (e : �
   rw [show derivativeTest φ e z = fderiv ℝ (φ : ℂ → ℝ) z e from hz]
   simp [mul_comm]
 
-private theorem inner_vectorTest {U : Opens ℂ} (φ : 𝓓(U, ℝ)) (e : ℂ)
+theorem inner_vectorTest {U : Opens ℂ} (φ : 𝓓(U, ℝ)) (e : ℂ)
     (v : Lp ℂ 2 (volume : Measure ℂ)) :
     inner ℝ v (vectorTest φ e) = ∫ z : ℂ, inner ℝ (v z) e * φ z := by
   rw [MeasureTheory.L2.inner_def]

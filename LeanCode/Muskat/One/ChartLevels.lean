@@ -1,4 +1,8 @@
-import Muskat.One.Chart
+module
+
+public import Muskat.One.Chart
+
+@[expose] public section
 
 /-! Positive pressure levels and the bijective interior pressure chart. -/
 
@@ -11,22 +15,22 @@ namespace Muskat.Proof.PressureConjugate
 
 variable {g : ℝ → ℝ} {p : ℂ → ℝ} {L : ℝ≥0} (C : PressureConjugate g p L)
 
-private theorem vertical_affine (x y : ℝ) :
+theorem vertical_affine (x y : ℝ) :
     (x : ℂ) + y • Complex.I = ⟨x,y⟩ := by
   apply Complex.ext <;> simp
 
-private theorem horizontal_affine (x d : ℝ) :
+theorem horizontal_affine (x d : ℝ) :
     (d : ℂ)*Complex.I + x • (1 : ℂ) = ⟨x,d⟩ := by
   apply Complex.ext <;> simp
 
-private theorem pressure_vertical_deriv (hg : Continuous g) {x y : ℝ} (hy : y < g x) :
+theorem pressure_vertical_deriv (hg : Continuous g) {x y : ℝ} (hy : y < g x) :
     HasDerivAt (fun s : ℝ => p ⟨x,s⟩) (-(deriv C.G ⟨x,y⟩).re) y := by
   have H := conjugate_line_pressure hg C.analytic C.im_eq x Complex.I y
     (by rw [vertical_affine]; exact hy)
   simp only [vertical_affine] at H
   simpa using H
 
-private theorem real_vertical_deriv {x y : ℝ} (hy : y < g x) :
+theorem real_vertical_deriv {x y : ℝ} (hy : y < g x) :
     HasDerivAt (fun s : ℝ => (C.G ⟨x,s⟩).re) (-(deriv C.G ⟨x,y⟩).im) y := by
   have H := Complex.reCLM.hasFDerivAt.comp_hasDerivAt y (hasDerivAt_on_complex_line
     (a := (x : ℂ)) (v := Complex.I) (t := y) (by

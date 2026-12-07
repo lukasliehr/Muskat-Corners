@@ -1,5 +1,9 @@
-import Muskat.Two.FlatCoordinate
-import Muskat.Two.DilatedEnergy
+module
+
+public import Muskat.Two.FlatCoordinate
+public import Muskat.Two.DilatedEnergy
+
+@[expose] public section
 
 /-! The normalized planar hydraulic coordinate has the flat, piecewise
 linear tangent at infinity for every supplied unequal-viscosity slice. -/
@@ -13,7 +17,7 @@ open scoped Topology ContDiff
 
 namespace Muskat.Two
 
-private theorem pair_bound_of_energy {l M : ℝ} (hl : 0 < l) (hM : 0 < M) {c : ℕ → ℂ → ℝ}
+theorem pair_bound_of_energy {l M : ℝ} (hl : 0 < l) (hM : 0 < M) {c : ℕ → ℂ → ℝ}
     (hm : ∀ n, Measurable (c n)) (he : ∀ n z, l ≤ c n z ∧ c n z ≤ M)
     {u v : ℕ → ℂ → ℝ} {D : ℕ → ℂ → ℂ} (hu : ∀ n, Continuous (u n)) (hv : ∀ n, Continuous (v n))
     (h0 : ∀ n, u n 0 = 0 ∧ v n 0 = 0) (hU : ∀ n, WeakSpatialGradient (u n) (D n))
@@ -108,7 +112,7 @@ theorem hydraulic_blowdown_subsequence {I : Set ℝ} {S : TwoFluid I} {t : I} (H
     · apply tendsto_nhds_unique ((hqlim.tendstoLocallyUniformlyOn (s := univ)).tendsto_at (mem_univ 0))
       simpa only [Function.comp_apply,(h0 _).2] using (tendsto_const_nhds : Tendsto (fun _ : ℕ => (0:ℝ)) atTop (𝓝 0))
   have eq := flatCoordinate_unique S.viscosities.1 S.viscosities.2 cw cq hG hqG hG₀ hzeros
-  have hcoord := Complex.equivRealProdCLM.symm.lipschitz.uniformContinuous.comp_tendstoLocallyUniformly (hwlim.prodMk hqlim)
+  have hcoord := Complex.equivRealProdCLM.symm.lipschitzWith.uniformContinuous.comp_tendstoLocallyUniformly (hwlim.prodMk hqlim)
   have heq (n z) : dilatedCoordinate H.point (r (s n)) z = (⟨u (s n) z,v (s n) z⟩ : ℂ) := by
     apply Complex.ext <;> simp only [dilatedCoordinate,HydraulicState.point,u,v,Complex.smul_re,Complex.smul_im,smul_eq_mul,inv_mul_eq_div]
   refine ⟨s,hs,?_⟩

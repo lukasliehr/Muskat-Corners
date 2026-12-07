@@ -1,4 +1,8 @@
-import Muskat.Analysis.EnergySpace
+module
+
+public import Muskat.Analysis.EnergySpace
+
+@[expose] public section
 
 /-! # Vanishing of zero-trace fields outside the energy domain -/
 

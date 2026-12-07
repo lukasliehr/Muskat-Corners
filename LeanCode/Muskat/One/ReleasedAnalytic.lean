@@ -1,6 +1,10 @@
-import Muskat.One.ChartHomeomorph
-import Muskat.One.FreeParameter
-import Muskat.One.Sector
+module
+
+public import Muskat.One.ChartHomeomorph
+public import Muskat.One.FreeParameter
+public import Muskat.One.Sector
+
+@[expose] public section
 
 /-! # Analyticity at released points and the fixed interval after immediate release -/
 

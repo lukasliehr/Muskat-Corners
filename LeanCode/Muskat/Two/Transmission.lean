@@ -1,4 +1,8 @@
-import Muskat.Two.VelocityEquation
+module
+
+public import Muskat.Two.VelocityEquation
+
+@[expose] public section
 
 /-! The two-phase hydraulic pressure in unequal viscosity. The shifted
 pressure is a global weak solution, with the reciprocal viscosity as scalar
@@ -57,7 +61,7 @@ conductivity m, on the whole plane. -/
 def ConductiveGradient (m : ℂ → ℝ) (G : ℂ → ℂ) : Prop :=
   ∀ φ : ℂ → ℝ, IsTestOn univ φ → ∫ z, m z * fderiv ℝ φ z (G z) = 0
 
-private theorem linear_height_pair {φ : ℂ → ℝ} (hφ : IsTestOn univ φ) (e : ℂ) :
+theorem linear_height_pair {φ : ℂ → ℝ} (hφ : IsTestOn univ φ) (e : ℂ) :
     (∫ z, z.im * spatialD e φ z) = -e.im * ∫ z, φ z := by
   have hd := spatialD_test hφ e
   have hi := hφ.1.continuous.integrable_of_hasCompactSupport (μ := volume) hφ.2.1
@@ -98,7 +102,7 @@ theorem hydraulicPressure {I : Set ℝ} (S : TwoFluid I) {t : ℝ} (ht : t ∈ I
       exact hM z hz
     have hv : MemLp (fun z => S.u t z+b • Complex.I) 2 (volume.restrict K) := hu.add (memLp_const _)
     have hD := (isOpen_below (hL _ ht).continuous).measurableSet
-    have hi := MemLp.piecewise hD ((hv.const_smul (-S.μLower)).restrict _) ((hv.const_smul (-S.μUpper)).restrict _)
+    have hi := MemLp.piecewise hD.nullMeasurableSet ((hv.const_smul (-S.μLower)).restrict _) ((hv.const_smul (-S.μUpper)).restrict _)
     refine ⟨hk.sub (him.const_mul _),?_⟩
     apply hi.ae_eq
     filter_upwards with z
@@ -159,7 +163,7 @@ theorem hydraulicPressure {I : Set ℝ} (S : TwoFluid I) {t : ℝ} (ht : t ∈ I
         obtain ⟨B,hB⟩ := (hφ.2.1.fderiv ℝ).exists_bound_of_continuous (hφ.1.continuous_fderiv (by simp))
         apply (hI.const_mul B).mono'
         · exact (continuous_fst.clm_apply continuous_snd).comp_aestronglyMeasurable
-            ((hφ.1.continuous_fderiv (by simp)).aestronglyMeasurable.prodMk (hK _ hφ.2.1).2.1)
+            ((hφ.1.continuous_fderiv (by simp)).aestronglyMeasurable.prodMk (hK _ hφ.2.1).2.aestronglyMeasurable)
         · exact .of_forall fun z => ((fderiv ℝ φ z).le_opNorm _).trans
             (mul_le_mul_of_nonneg_right (hB _) (norm_nonneg _))
       · intro z hz

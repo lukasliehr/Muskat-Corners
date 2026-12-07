@@ -1,4 +1,8 @@
-import Muskat.Two.Transmission
+module
+
+public import Muskat.Two.Transmission
+
+@[expose] public section
 
 /-! Local mean-normalized estimates on disks. -/
 
@@ -30,12 +34,12 @@ theorem finiteMeasure_cauchy {E : Type*} [MeasurableSpace E] {ν : Measure E}
   change total^2 ≤ M*(∫ x, f x^2 ∂ν)
   nlinarith [congrArg (fun y : ℝ => y^2) hx,congrArg (fun y : ℝ => y*total) hx]
 
-private def chord (x y : ℂ) (s : ℝ) : ℂ := (1-s) • x+s • y
+def chord (x y : ℂ) (s : ℝ) : ℂ := (1-s) • x+s • y
 
-private theorem chord_continuous : Continuous (fun p : (ℂ × ℂ) × ℝ => chord p.1.1 p.1.2 p.2) := by
+theorem chord_continuous : Continuous (fun p : (ℂ × ℂ) × ℝ => chord p.1.1 p.1.2 p.2) := by
   unfold chord; fun_prop
 
-private theorem energy_chord_bound {u : ℂ → ℝ} (hu : ContDiff ℝ 1 u) (x y : ℂ) :
+theorem energy_chord_bound {u : ℂ → ℝ} (hu : ContDiff ℝ 1 u) (x y : ℂ) :
     (u y-u x)^2 ≤ ‖y-x‖^2 * ∫ s in Icc (0:ℝ) 1, ‖fderiv ℝ u (chord x y s)‖^2 := by
   let F (s) := fderiv ℝ u (chord x y s) (y-x)
   have hc : Continuous (chord x y) := by unfold chord; fun_prop
@@ -73,7 +77,7 @@ private theorem energy_chord_bound {u : ℂ → ℝ} (hu : ContDiff ℝ 1 u) (x 
 /-- The map x ↦ (1-s)x+sy distorts area by at most four on the first half
 of a chord in a convex disk. The integrand need only be measurable and
 integrable on that disk. -/
-private theorem halfChord_energy {K : Set ℂ} (hconv : Convex ℝ K) (hm : MeasurableSet K)
+theorem halfChord_energy {K : Set ℂ} (hconv : Convex ℝ K) (hm : MeasurableSet K)
     {y : ℂ} {s : ℝ} (hy : y ∈ K) (hs : s ∈ Icc (0:ℝ) (1/2)) {h : ℂ → ℝ} (hi : IntegrableOn h K)
     (hn : ∀ z, 0 ≤ h z) :
     (∫ x in K, h (chord x y s)) ≤ 4 * ∫ z in K, h z := by

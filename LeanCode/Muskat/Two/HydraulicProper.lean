@@ -1,4 +1,8 @@
-import Muskat.Two.AsymptoticCoordinate
+module
+
+public import Muskat.Two.AsymptoticCoordinate
+
+@[expose] public section
 
 /-! Properness and nonconstancy in each open phase of the hydraulic
 coordinate. Both follow from the common flat tangent at infinity. -/
@@ -73,7 +77,7 @@ theorem isOpen_phase {g : ℝ → ℝ} (hg : Continuous g) (upper : Bool) : IsOp
   · exact isOpen_below hg
   · exact isOpen_lt (hg.comp Complex.continuous_re) Complex.continuous_im
 
-private def straighten (g : ℝ → ℝ) (hg : Continuous g) : ℂ ≃ₜ ℂ where
+def straighten (g : ℝ → ℝ) (hg : Continuous g) : ℂ ≃ₜ ℂ where
   toFun z := ⟨z.re,z.im-g z.re⟩
   invFun z := ⟨z.re,z.im+g z.re⟩
   left_inv _ := Complex.ext rfl (sub_add_cancel ..)

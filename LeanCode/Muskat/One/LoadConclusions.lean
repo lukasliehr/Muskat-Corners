@@ -1,5 +1,9 @@
-import Muskat.One.AccumulationLimit
-import Muskat.One.SmallSecants
+module
+
+public import Muskat.One.AccumulationLimit
+public import Muskat.One.SmallSecants
+
+@[expose] public section
 
 /-! # The pressure conclusions obtained from the scale-uniform contact test -/
 

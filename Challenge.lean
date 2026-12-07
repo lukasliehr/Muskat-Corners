@@ -1,11 +1,21 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Order.CompletePartialOrder
+
+@[expose] public section
 
 /-!
 # Waiting and smoothing of Muskat corners
 
 The statement numbers and the notation follow `Results/results.pdf`. We identify the Euclidean plane
 with `ℂ`, so `z.re` and `z.im` are the horizontal and vertical coordinates.
-Time is real. For one fluid, all evolution conditions concern times `t ≥ 0`.
+Time is real. For one fluid, all evolution conditions concern times `t ≥ 0`. The proofs are in
+`Solution.lean`.
 
 ## Statements
 
@@ -62,8 +72,10 @@ def HasIndicatorLaplacian (w : ℂ → ℝ) (A U : Set ℂ) : Prop :=
 
 /-! ## One fluid in the falling frame -/
 
+/-- The open region {(x,Y) : Y < g(x)} below the graph of g. -/
 def below (g : ℝ → ℝ) : Set ℂ := {z | z.im < g z.re}
 
+/-- The point (x₀, g(x₀)) of the graph of g. -/
 def apex (g : ℝ → ℝ) (x₀ : ℝ) : ℂ := ⟨x₀, g x₀⟩
 
 /-- Normalized pressure in a subgraph, extended by zero to the entire plane. -/

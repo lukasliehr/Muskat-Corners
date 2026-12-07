@@ -1,5 +1,9 @@
-import Muskat.Two.JacobianPositive
-import Muskat.Analysis.WindingIntegral
+module
+
+public import Muskat.Two.JacobianPositive
+public import Muskat.Analysis.WindingIntegral
+
+@[expose] public section
 
 /-! Degree one of each sufficiently large image circle about every
 prescribed target. A single round reference circle, scaled to dominate
@@ -14,7 +18,7 @@ open scoped Topology ContDiff
 
 namespace Muskat.Two
 
-private theorem diagonal_norm_le {p q C : ℝ} (hp : |p| ≤ C) (hq : |q| ≤ C) (z : ℂ) :
+theorem diagonal_norm_le {p q C : ℝ} (hp : |p| ≤ C) (hq : |q| ≤ C) (z : ℂ) :
     ‖(⟨p*z.re,q*z.im⟩ : ℂ)‖ ≤ C*‖z‖ := by
   have hc := (abs_nonneg p).trans hp
   apply (sq_le_sq₀ (norm_nonneg _) (mul_nonneg hc (norm_nonneg _))).mp
@@ -49,14 +53,14 @@ theorem flatCoordinate_round_comparison {b l h : ℝ} (hb : b ≠ 0) (hl : 0 < l
   rw [he,norm_smul,Real.norm_eq_abs]
   exact mul_le_mul_of_nonneg_left ((diagonal_norm_le (le_max_left ..) hk z).trans_eq (by rw [hn,mul_one])) (abs_nonneg _)
 
-private theorem shifted_unit_angle (s : ℝ) :
+theorem shifted_unit_angle (s : ℝ) :
     Complex.exp (((2*Real.pi*s-Real.pi:ℝ):ℂ)*Complex.I) = -Complex.exp (((2*Real.pi*s:ℝ):ℂ)*Complex.I) := by
   rw [Complex.ofReal_sub,sub_mul,Complex.exp_sub,Complex.exp_pi_mul_I,div_neg,div_one]
 
 def imageDiskBoundary (F : ℂ → ℂ) (hF : Continuous F) (z : ℂ) (r : ℝ) : C(unitInterval,ℂ) :=
   unitCurve (fun s : ℝ => F (circleMap z r (2*Real.pi*s-Real.pi))) (hF.comp (by unfold circleMap; fun_prop))
 
-private theorem winding_shifted (γ : C(unitInterval,ℂ)) (q : ℂ) :
+theorem winding_shifted (γ : C(unitInterval,ℂ)) (q : ℂ) :
     windingNumber (shiftedCurve γ q) 0 = windingNumber γ q := by
   have he : shiftedCurve (shiftedCurve γ q) 0 = shiftedCurve γ q := by ext; simp [shiftedCurve]
   classical

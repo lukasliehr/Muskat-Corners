@@ -1,4 +1,8 @@
-import Muskat.Two.Caccioppoli
+module
+
+public import Muskat.Two.Caccioppoli
+
+@[expose] public section
 
 /-! Scale-invariant annular Poincaré bounds. Angular and radial coordinates
 pull each annulus back onto one fixed compact convex rectangle. -/
@@ -23,37 +27,37 @@ theorem shell_compact (c : ℂ) (R : ℝ) : IsCompact (shell c R) := by
   intro z hz
   exact (mem_closedBall_iff_norm.mpr hz.2)
 
-private def polarBox := Complex.measurableEquivRealProd ⁻¹' (Icc (1:ℝ) 2 ×ˢ Icc (-Real.pi) Real.pi)
+def polarBox := Complex.measurableEquivRealProd ⁻¹' (Icc (1:ℝ) 2 ×ˢ Icc (-Real.pi) Real.pi)
 
-private def unitPolar (z : ℂ) : ℂ := circleMap 0 z.re z.im
+def unitPolar (z : ℂ) : ℂ := circleMap 0 z.re z.im
 
-private def polarPoint (c : ℂ) (R : ℝ) (z : ℂ) : ℂ := c + R • unitPolar z
+def polarPoint (c : ℂ) (R : ℝ) (z : ℂ) : ℂ := c + R • unitPolar z
 
-private theorem unitPolar_smooth : ContDiff ℝ ∞ unitPolar := by
+theorem unitPolar_smooth : ContDiff ℝ ∞ unitPolar := by
   have hre : ContDiff ℝ ∞ (fun z : ℂ => (z.re:ℂ)) := Complex.ofRealCLM.contDiff.comp Complex.reCLM.contDiff
   have him : ContDiff ℝ ∞ (fun z : ℂ => (z.im:ℂ)) := Complex.ofRealCLM.contDiff.comp Complex.imCLM.contDiff
   unfold unitPolar circleMap
   fun_prop
 
-private theorem polarBox_compact : IsCompact polarBox :=
+theorem polarBox_compact : IsCompact polarBox :=
   Complex.equivRealProdCLM.toHomeomorph.isCompact_preimage.mpr (isCompact_Icc.prod isCompact_Icc)
 
-private theorem polarBox_convex : Convex ℝ polarBox :=
+theorem polarBox_convex : Convex ℝ polarBox :=
   (convex_Icc 1 (2:ℝ)).prod (convex_Icc (-Real.pi) Real.pi) |>.linear_preimage Complex.equivRealProdCLM.toLinearMap
 
-private theorem polarBox_mass : volume.real polarBox = 2*Real.pi := by
+theorem polarBox_mass : volume.real polarBox = 2*Real.pi := by
   rw [measureReal_def,polarBox,Complex.volume_preserving_equiv_real_prod.measure_preimage
     (measurableSet_Icc.prod measurableSet_Icc).nullMeasurableSet,Measure.volume_eq_prod,Measure.prod_prod]
   simp [Real.volume_Icc,two_mul,Real.pi_pos.le]; norm_num
 
-private theorem polarBox_bounded : polarBox ⊆ closedBall (0 : ℂ) (2+Real.pi) := by
+theorem polarBox_bounded : polarBox ⊆ closedBall (0 : ℂ) (2+Real.pi) := by
   intro z hz
   obtain ⟨hx,hy⟩ : z.re ∈ Icc (1:ℝ) 2 ∧ z.im ∈ Icc (-Real.pi) Real.pi := hz
   apply mem_closedBall_zero_iff.mpr
   apply (Complex.norm_le_abs_re_add_abs_im _).trans
   exact add_le_add (by simpa only [abs_of_pos (zero_lt_one.trans_le hx.1)] using hx.2) (abs_le.mpr hy)
 
-private theorem unit_shell_integral (g : ℂ → ℝ) :
+theorem unit_shell_integral (g : ℂ → ℝ) :
     (∫ z in shell 0 1, g z) = ∫ p in polarBox, p.re*g (unitPolar p) := by
   let A := shell (0:ℂ) 1
   let P := Icc (1:ℝ) 2 ×ˢ Icc (-Real.pi) Real.pi
@@ -84,7 +88,7 @@ private theorem unit_shell_integral (g : ℂ → ℝ) :
   exact (hmap.integral_comp Complex.measurableEquivRealProd.measurableEmbedding F).symm
 
 /-- Polar substitution with 1 ≤ ρ ≤ 2 after recentering and dilation. -/
-private theorem shell_integral (g : ℂ → ℝ) (c : ℂ) {R : ℝ} (hR : 0 < R) :
+theorem shell_integral (g : ℂ → ℝ) (c : ℂ) {R : ℝ} (hR : 0 < R) :
     (∫ z in shell c R, g z) = R^2*∫ p in polarBox, p.re*g (polarPoint c R p) := by
   let A := shell c R
   let F := A.indicator g
@@ -112,7 +116,7 @@ private theorem shell_integral (g : ℂ → ℝ) (c : ℂ) {R : ℝ} (hR : 0 < R
   change (∫ z in A,g z) = R^2*∫ p in polarBox,p.re*G (unitPolar p)
   rw [ht,← mul_assoc,mul_inv_cancel₀ (pow_ne_zero _ hR.ne'),one_mul]
 
-private theorem mean_minimizes {K : Set ℂ} (hK : IsCompact K) (hp : 0 < volume.real K)
+theorem mean_minimizes {K : Set ℂ} (hK : IsCompact K) (hp : 0 < volume.real K)
     {f : ℂ → ℝ} (hf : MemLp f 2 (volume.restrict K)) (m : ℝ) :
     (∫ z in K, (f z-(∫ y in K,f y)/volume.real K)^2) ≤ ∫ z in K,(f z-m)^2 := by
   let μ := (volume : Measure ℂ).restrict K

@@ -1,5 +1,9 @@
-import Muskat.Analysis.GraphCollar
-import Muskat.One.HodographExtension
+module
+
+public import Muskat.Analysis.GraphCollar
+public import Muskat.One.HodographExtension
+
+@[expose] public section
 
 /-! # Uniform lower and upper derivative bounds in the swept part of a gap -/
 

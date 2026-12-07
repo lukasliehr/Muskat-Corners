@@ -1,4 +1,8 @@
-import Muskat.Two.AffineCorrection
+module
+
+public import Muskat.Two.AffineCorrection
+
+@[expose] public section
 
 /-! A horizontal reference interface contributes zero to the corrected stream. -/
 
@@ -11,13 +15,13 @@ open scoped Topology
 
 namespace Muskat.Two
 
-private theorem logKernel_slice (z : ℂ) (x y : ℝ) :
+theorem logKernel_slice (z : ℂ) (x y : ℝ) :
     logKernel (z-⟨x,y⟩) = (z.re-x)/((z.re-x)^2+(z.im-y)^2) := by
   simp [logKernel,Complex.inv_re,Complex.normSq_apply,pow_two]
 
 /-- The antiderivative of the difference of the two kernels has zero limit
 at both horizontal infinities. -/
-private theorem logRatio_limit (z : ℂ) (y : ℝ) {l : Filter ℝ}
+theorem logRatio_limit (z : ℂ) (y : ℝ) {l : Filter ℝ}
     (h : Tendsto (fun x : ℝ => x⁻¹) l (𝓝 0)) (hn : ∀ᶠ x in l, x ≠ 0) :
     Tendsto (fun x : ℝ =>
       Real.log ((x^2 + y^2) / ((z.re-x)^2 + (z.im-y)^2)) / 2) l (𝓝 0) := by
@@ -35,7 +39,7 @@ private theorem logRatio_limit (z : ℂ) (y : ℝ) {l : Filter ℝ}
     show 1+(y*x⁻¹)^2 = (x^2+y^2)*(x^2)⁻¹ by field_simp [hx]]
   exact mul_div_mul_right _ _ (inv_ne_zero (pow_ne_zero _ hx))
 
-private theorem flat_horizontal_integral (z : ℂ) {y : ℝ} (hy : y ≠ 0) (hb : y ≠ z.im) (d : ℝ)
+theorem flat_horizontal_integral (z : ℂ) {y : ℝ} (hy : y ≠ 0) (hb : y ≠ z.im) (d : ℝ)
     (hi : Integrable (fun x : ℝ => d * (logKernel (z-⟨x,y⟩)-logKernel (-⟨x,y⟩)))) :
     (∫ x : ℝ, d * (logKernel (z-⟨x,y⟩)-logKernel (-⟨x,y⟩))) = 0 := by
   let A (x : ℝ) := x^2+y^2

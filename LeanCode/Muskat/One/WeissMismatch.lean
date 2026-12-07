@@ -1,4 +1,8 @@
-import Muskat.One.Stationary
+module
+
+public import Muskat.One.Stationary
+
+@[expose] public section
 
 /-! # The initial-graph mismatch and uniform bounds for Weiss energies -/
 
@@ -10,21 +14,20 @@ open scoped ContDiff Laplacian Topology NNReal
 
 namespace Muskat.Proof
 
-private abbrev K : Set ℂ := closedBall 0 1
 
 /-- The error when the fixed reference cone differs from the current initial graph. -/
 def weissMismatch {L : ℝ≥0} (A : Set ℂ) (P : GraphObstacle L) : ℝ :=
   ∫ z in K, 2*diskWeight z*(density A z-density (below P.current \ below P.initial) z)*radialDefect P.u z
 
-private theorem ms {L : ℝ≥0} (P : GraphObstacle L) : MeasurableSet (below P.current \ below P.initial) :=
+theorem ms {L : ℝ≥0} (P : GraphObstacle L) : MeasurableSet (below P.current \ below P.initial) :=
   (isOpen_below P.current_lipschitz.continuous).measurableSet.diff (isOpen_below P.initial_lipschitz.continuous).measurableSet
 
-private theorem den_int {A : Set ℂ} (hA : MeasurableSet A) {f : ℂ → ℝ} (hf : Continuous f) :
+theorem den_int {A : Set ℂ} (hA : MeasurableSet A) {f : ℂ → ℝ} (hf : Continuous f) :
     IntegrableOn (fun z => density A z * f z) K := by
   simp only [density_mul]
   exact (hf.continuousOn.integrableOn_compact (isCompact_closedBall _ _)).indicator hA
 
-private theorem err_int {L : ℝ≥0} {A : Set ℂ} (hA : MeasurableSet A) (P : GraphObstacle L) :
+theorem err_int {L : ℝ≥0} {A : Set ℂ} (hA : MeasurableSet A) (P : GraphObstacle L) :
     IntegrableOn (fun z => 2*diskWeight z*(density A z-density (below P.current \ below P.initial) z)*radialDefect P.u z) K := by
   have hf : Continuous (fun z => 2*diskWeight z * radialDefect P.u z) :=
     (continuous_const.mul diskWeight_smooth.continuous).mul (radialDefect_continuous P.smooth)

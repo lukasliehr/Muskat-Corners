@@ -1,4 +1,8 @@
-import Muskat.One.BoundaryArcs
+module
+
+public import Muskat.One.BoundaryArcs
+
+@[expose] public section
 
 /-! Local Hölder control of angular boundary data on each smooth flank. -/
 

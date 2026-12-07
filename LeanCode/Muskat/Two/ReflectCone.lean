@@ -1,7 +1,11 @@
-import Muskat.Two.ReflectGradient
-import Muskat.Two.CornerLimit
-import Muskat.Two.AngularWedgeModes
-import Muskat.Two.ModeScale
+module
+
+public import Muskat.Two.ReflectGradient
+public import Muskat.Two.CornerLimit
+public import Muskat.Two.AngularWedgeModes
+public import Muskat.Two.ModeScale
+
+@[expose] public section
 
 /-! Reflection of both the physical and hydraulic planes reduces an
 upward cone to a downward cone. The two conjugations preserve the winding
@@ -21,7 +25,7 @@ def reflectMap (W : ℂ → ℂ) (z : ℂ) := conj (W (conj z))
 theorem reflectMap_cont {W : ℂ → ℂ} (h : Continuous W) : Continuous (reflectMap W) :=
   Complex.continuous_conj.comp (h.comp Complex.continuous_conj)
 
-private theorem loop_reflect (r : ℝ) (s : unitInterval) :
+theorem loop_reflect (r : ℝ) (s : unitInterval) :
     conj (circleMap 0 r (2*Real.pi*(s:ℝ)-Real.pi)) = circleMap 0 r (2*Real.pi*(unitInterval.symm s:ℝ)-Real.pi) := by
   simp only [circleMap,zero_add,map_mul,Complex.conj_ofReal,← Complex.exp_conj,Complex.conj_I,show (unitInterval.symm s:ℝ)=1-(s:ℝ) from rfl]
   congr 2
@@ -62,7 +66,7 @@ theorem winding_reflect {W : ℂ → ℂ} (cW : Continuous W) (hn : ∀ z ≠ 0,
     linarith
   exact_mod_cast hEq
 
-private theorem conj_real_smul (s : ℝ) (z : ℂ) : conj (s • z) = s • conj z := by simp [Complex.real_smul]
+theorem conj_real_smul (s : ℝ) (z : ℂ) : conj (s • z) = s • conj z := by simp [Complex.real_smul]
 
 def CornerModePair.reflected {q : ℝ} (P : CornerModePair (⟨1,-q⟩ : ℂ)) : CornerModePair (⟨1,q⟩ : ℂ) where
   lowDegree := P.lowDegree
@@ -84,10 +88,10 @@ theorem CornerModePair.mix_reflected {q : ℝ} (P : CornerModePair (⟨1,-q⟩ :
     reflectMap (P.mix a b) = P.reflected.mix a b := by
   funext z; simp [CornerModePair.mix,reflectMap,CornerModePair.reflected,Complex.real_smul]
 
-private theorem wedge_neg (p q : ℝ) : -wedge p q = wedge (-p) (-q) := by
+theorem wedge_neg (p q : ℝ) : -wedge p q = wedge (-p) (-q) := by
   funext x; by_cases hx : x < 0 <;> simp [wedge,hx]
 
-private theorem cone_outer_power {p q l h : ℝ} {W : ℂ → ℂ} (T : IsConeTangent p q l h W) :
+theorem cone_outer_power {p q l h : ℝ} {W : ℂ → ℂ} (T : IsConeTangent p q l h W) :
     ∃ C N : ℝ, ∀ z, 1 ≤ ‖z‖ → ‖W z‖ ≤ C*‖z‖^N := by
   obtain ⟨C,n,H⟩ := T.polynomial
   exact ⟨C,n,fun z hz => by simpa only [Real.rpow_natCast] using H z hz⟩

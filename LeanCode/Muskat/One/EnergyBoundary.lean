@@ -1,6 +1,10 @@
-import Muskat.One.WeakEnergyMaximum
-import Muskat.One.ObstacleEquation
-import Muskat.Analysis.WeakAlgebra
+module
+
+public import Muskat.One.WeakEnergyMaximum
+public import Muskat.One.ObstacleEquation
+public import Muskat.Analysis.WeakAlgebra
+
+@[expose] public section
 
 /-! # Harmonic comparison using only the Dirichlet lift on the boundary -/
 
@@ -10,11 +14,10 @@ open Set Filter MeasureTheory InnerProductSpace TopologicalSpace Metric
 open scoped ENNReal NNReal Topology Distributions ContDiff Laplacian Manifold
 namespace Muskat.Proof
 
-private abbrev GlobalTest := 𝓓((⊤ : Opens ℂ),ℝ)
 
 /-- Localize the difference of the boundary data and a smooth majorant.
 The strict boundary gap gives the positive part compact support in U. -/
-private theorem comparison_lift {U V : Set ℂ} (hU : IsOpen U) (hV : IsOpen V) (hK : IsCompact (closure U))
+theorem comparison_lift {U V : Set ℂ} (hU : IsOpen U) (hV : IsOpen V) (hK : IsCompact (closure U))
     (hUV : closure U ⊆ V) (l : GlobalTest) {B : ℂ → ℝ} (hB : ContDiffOn ℝ ∞ B V)
     (hbd : ∀ z ∈ frontier U, l z < B z) :
     ∃ k : GlobalTest, EqOn k ((l : ℂ → ℝ)-B) U ∧ tsupport (transitionPrimitive ∘ k) ⊆ U := by

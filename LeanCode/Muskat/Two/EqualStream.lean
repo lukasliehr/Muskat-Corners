@@ -1,4 +1,8 @@
-import Muskat.Analysis.Weak
+module
+
+public import Muskat.Analysis.Weak
+
+@[expose] public section
 
 /-! The renormalized logarithmic kernel for the equal-viscosity stream. -/
 
@@ -69,7 +73,7 @@ theorem locallyIntegrable_logKernel : LocallyIntegrable logKernel := by
     simpa only [logKernel,Real.norm_eq_abs, Real.rpow_neg_one,one_mul,norm_inv] using Complex.abs_re_le_norm ζ⁻¹
   · exact (by fun_prop : Measurable (fun ζ : ℂ => ζ⁻¹.re)).aestronglyMeasurable
 
-private theorem translated_kernel_locallyIntegrable (z : ℂ) :
+theorem translated_kernel_locallyIntegrable (z : ℂ) :
     LocallyIntegrable (fun ζ : ℂ => logKernel (z-ζ)) := by
   rw [locallyIntegrable_iff]
   intro K hK

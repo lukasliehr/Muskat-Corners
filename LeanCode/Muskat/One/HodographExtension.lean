@@ -1,4 +1,8 @@
-import Muskat.One.Curvature
+module
+
+public import Muskat.One.Curvature
+
+@[expose] public section
 
 /-! # The released hodograph through the free boundary -/
 

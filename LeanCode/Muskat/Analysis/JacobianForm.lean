@@ -1,4 +1,8 @@
-import Muskat.Analysis.GreenIdentity
+module
+
+public import Muskat.Analysis.GreenIdentity
+
+@[expose] public section
 
 /-! # The angular primitive for a smooth radial Jacobian test -/
 
@@ -57,7 +61,7 @@ def angularForm (A : ℝ → ℝ) (f g : ℂ → ℝ) (e z : ℂ) :=
 def mapJacobian (f g : ℂ → ℝ) (z : ℂ) :=
   spatialD 1 f z*spatialD I g z-spatialD I f z*spatialD 1 g z
 
-private theorem mixed_spatialD {f : ℂ → ℝ} (hf : ContDiff ℝ 2 f) (e d z : ℂ) :
+theorem mixed_spatialD {f : ℂ → ℝ} (hf : ContDiff ℝ 2 f) (e d z : ℂ) :
     spatialD d (spatialD e f) z = spatialD e (spatialD d f) z := by
   have h := (hf.fderiv_right (m := 1) (by decide)).differentiable (by decide) z
   change fderiv ℝ (fun x => fderiv ℝ f x e) z d = fderiv ℝ (fun x => fderiv ℝ f x d) z e

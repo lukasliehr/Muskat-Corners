@@ -1,4 +1,8 @@
-import Muskat.Analysis.CompactFields
+module
+
+public import Muskat.Analysis.CompactFields
+
+@[expose] public section
 
 /-! # Locally uniform recovery from almost-everywhere convergence -/
 

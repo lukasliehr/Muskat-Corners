@@ -1,5 +1,9 @@
-import Muskat.One.Flux
-import Muskat.One.ScaleIntegral
+module
+
+public import Muskat.One.Flux
+public import Muskat.One.ScaleIntegral
+
+@[expose] public section
 
 /-! Reciprocal growth of the pressure-ray load from the obstacle and shell flux. -/
 
@@ -9,7 +13,7 @@ open scoped Topology ContDiff NNReal ENNReal
 
 namespace Muskat.Proof
 
-private theorem close_flux_inequality {b K A D J R V q : ℝ} (hb : 0 < b) (hK : 0 < K)
+theorem close_flux_inequality {b K A D J R V q : ℝ} (hb : 0 < b) (hK : 0 < K)
     (hA : 0 < A) (hD : 0 < D) (hJ : 0 < J) (hR : 0 < R) (hV : 0 ≤ V) (hq : 0 < q)
     (hsize : R ≤ 20*q) (hflux : ∀ l > 0, b*R ≤ (K+l*D)*V + (A/l)*(J*q)) :
     (b/2/(20*K+2*D*A*J/b)) * (R^2/q) ≤ V := by
@@ -44,7 +48,7 @@ theorem rayTrace_bound {t : ℝ} (ht : 0 < t) : ∃ M, ∀ x, |rayTrace S C.F t 
   simpa only [rayTrace, (S.pressure 0 le_rfl).2.2.2.1 _ hout,mul_zero,sub_zero,
     abs_of_nonneg (witness_nonneg S t _)] using (hM (C.F x)).2
 
-private theorem shellMoment_difference {t y s : ℝ} (ht : 0 < t) (hF : IsPressureCoordinate S x₀ C.F)
+theorem shellMoment_difference {t y s : ℝ} (ht : 0 < t) (hF : IsPressureCoordinate S x₀ C.F)
     (hy : 0 < y) (hs : 0 < s) :
     (C.shellMoment (witness S t) y s - C.shellMoment (witness S t) y 0)/s =
       fluxMass*t + (∫ x, fluxTest y x*(halfPoisson (rayTrace S C.F t) ⟨x,-s⟩ - rayTrace S C.F t x))/s := by

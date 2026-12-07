@@ -1,4 +1,8 @@
-import Muskat.Two.AngularInverse
+module
+
+public import Muskat.Two.AngularInverse
+
+@[expose] public section
 
 /-! # The angular Hilbert basis and spectral truncation -/
 
@@ -14,7 +18,7 @@ variable (μ ν : Measure I) [IsFiniteMeasure μ] [IsFiniteMeasure ν] [NullSing
 
 abbrev eig (v : ℝ) := Module.End.eigenspace (inverse μ ν).toLinearMap v
 
-private instance finiteEig (v : ℝ) : FiniteDimensional ℝ (eig μ ν v) := by
+instance finiteEig (v : ℝ) : FiniteDimensional ℝ (eig μ ν v) := by
   rcases eq_or_ne v 0 with rfl|h
   · have H : eig μ ν 0 = ⊥ := Module.End.eigenspace_zero _ |>.trans
       (LinearMap.ker_eq_bot.mpr (inverse_injective μ ν))

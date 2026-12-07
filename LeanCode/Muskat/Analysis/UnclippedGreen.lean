@@ -1,6 +1,10 @@
-import Muskat.Analysis.ClippedFlux
-import Muskat.Analysis.SectionEnergy
-import Muskat.Analysis.RectangleSlices
+module
+
+public import Muskat.Analysis.ClippedFlux
+public import Muskat.Analysis.SectionEnergy
+public import Muskat.Analysis.RectangleSlices
+
+@[expose] public section
 
 /-! # Removing the positive-phase cutoff from the rectangular Green identity -/
 
@@ -22,19 +26,19 @@ def greenError (F : ℂ → ℂ) (V q : ℂ → ℝ) (z : ℂ) :=
 def greenBottom (F : ℂ → ℂ) (V q : ℂ → ℝ) (t x : ℝ) :=
   q ⟨x,t⟩^2*V (F ⟨x,t⟩)*fluxY F V ⟨x,t⟩
 
-private def clipRatio (τ v : ℝ) := phaseClip τ v/v
+def clipRatio (τ v : ℝ) := phaseClip τ v/v
 
-private theorem clipRatio_le_one {τ v : ℝ} (ht : 0 < τ) (hv : 0 ≤ v) : clipRatio τ v ∈ Icc 0 1 := by
+theorem clipRatio_le_one {τ v : ℝ} (ht : 0 < τ) (hv : 0 ≤ v) : clipRatio τ v ∈ Icc 0 1 := by
   by_cases h : v=0
   · simp [clipRatio,h]
   · have H := phaseClip_bounds ht hv
     exact ⟨div_nonneg H.1 hv,(div_le_one (lt_of_le_of_ne hv (Ne.symm h))).mpr
       (H.2.trans (mul_le_of_le_one_right hv (smoothTransition.le_one _)))⟩
 
-private theorem clipRatio_limit {v : ℝ} (hv : 0 < v) : Tendsto (fun τ => clipRatio τ v) (𝓝[>] 0) (𝓝 1) := by
+theorem clipRatio_limit {v : ℝ} (hv : 0 < v) : Tendsto (fun τ => clipRatio τ v) (𝓝[>] 0) (𝓝 1) := by
   simpa only [clipRatio,div_self hv.ne'] using (phaseClip_limit hv.le).div_const v
 
-private theorem clip_derivative_limit {v : ℝ} (hv : 0 < v) :
+theorem clip_derivative_limit {v : ℝ} (hv : 0 < v) :
     Tendsto (fun τ => smoothTransition (v/τ-1)) (𝓝[>] 0) (𝓝 1) := by
   apply tendsto_const_nhds.congr'
   filter_upwards [self_mem_nhdsWithin (a := (0:ℝ)) (s := Ioi 0),
@@ -44,7 +48,7 @@ private theorem clip_derivative_limit {v : ℝ} (hv : 0 < v) :
   have H := (le_div_iff₀ (show 0<τ from ht)).mpr (by linarith [show τ < v/2 from ht'] : 2*τ ≤ v)
   linarith
 
-private theorem multiply_clip_limit {X : Type*} [MeasurableSpace X] {μ : Measure X} {v A : X → ℝ}
+theorem multiply_clip_limit {X : Type*} [MeasurableSpace X] {μ : Measure X} {v A : X → ℝ}
     (hm : Measurable v) (hn : ∀ x, 0 ≤ v x) (hi : Integrable A μ) (hz : ∀ x, v x=0 → A x=0)
     (k : ℝ → ℝ → ℝ) (hk : ∀ τ > 0, Measurable (k τ))
     (hbound : ∀ τ > 0, ∀ v ≥ 0, k τ v ∈ Icc 0 1)

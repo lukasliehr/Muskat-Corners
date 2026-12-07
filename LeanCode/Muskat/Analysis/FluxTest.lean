@@ -1,4 +1,8 @@
-import Muskat.Analysis.PoissonRatio
+module
+
+public import Muskat.Analysis.PoissonRatio
+
+@[expose] public section
 
 /-! Compact tests for the finite normal difference quotients of the Poisson extension. -/
 
@@ -133,7 +137,7 @@ theorem poisson_fluxBump_deficit {s : ℝ} (hs : 0 < s) (x : ℝ) :
   field_simp [Real.pi_ne_zero,hs.ne'] at HI ⊢
   linarith
 
-private theorem poisson_fluxBump_far {s x : ℝ} (hs : 0 < s) (hs' : s ≤ 1) (hx : 3 < |x|) :
+theorem poisson_fluxBump_far {s x : ℝ} (hs : 0 < s) (hs' : s ≤ 1) (hx : 3 < |x|) :
     fluxMass/(10*π)/(x^2+1) ≤ (halfPoisson fluxBump ⟨x,-s⟩ - fluxBump x)/s := by
   have hx0 : fluxBump x = 0 := fluxBump_zero (fun h => by
     rw [abs_of_pos (lt_of_lt_of_le zero_lt_one h.1)] at hx; linarith [h.2])

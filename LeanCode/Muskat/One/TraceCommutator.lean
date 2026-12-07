@@ -1,4 +1,8 @@
-import Muskat.One.TracePoisson
+module
+
+public import Muskat.One.TracePoisson
+
+@[expose] public section
 
 /-! # The cutoff error in the weighted trace pairing
 
@@ -31,14 +35,14 @@ theorem lipschitz_mul_of_compact {f g : ℝ → ℝ} {K L : ℝ≥0} (hf : Lipsc
   dsimp [c]
   exact H.trans ((add_le_add h₁ h₂).trans_eq (by ring))
 
-private theorem commutator_algebra (f χ : ℝ → ℝ) (u v : ℝ) :
+theorem commutator_algebra (f χ : ℝ → ℝ) (u v : ℝ) :
     traceKernel (χ*f) (fun u => (χ*f) u / u^2) (u,v) -
     traceKernel f (fun u => χ u*((χ*f) u/u^2)) (u,v) =
     f u*f v*((χ u-χ v)*(χ u/u^2-χ v/v^2)/(u-v)^2) := by
   simp only [traceKernel,Pi.mul_apply]
   ring
 
-private theorem commutator_core {a s : ℝ} (ha : 0 < a) (hs : 0 ≤ s)
+theorem commutator_core {a s : ℝ} (ha : 0 < a) (hs : 0 ≤ s)
     {f χ E : ℝ → ℝ} (hf : ∀ u, f u ∈ Icc 0 s) (hχ : ∀ u, χ u ∈ Icc 0 1)
     (hc : ∀ u, |u| < 2*a → χ u=1) (hE : ∀ u, |E u| ≤ χ u/u^2)
     (hEz : ∀ u, a ≤ |u| → E u = 0)

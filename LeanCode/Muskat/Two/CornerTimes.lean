@@ -1,4 +1,8 @@
-import Muskat.Two.CornerSelection
+module
+
+public import Muskat.Two.CornerSelection
+
+@[expose] public section
 
 /-! # Corner times for unequal viscosities -/
 

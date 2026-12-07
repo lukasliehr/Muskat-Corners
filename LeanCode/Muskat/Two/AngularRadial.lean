@@ -1,4 +1,8 @@
-import Muskat.Two.AngularModes
+module
+
+public import Muskat.Two.AngularModes
+
+@[expose] public section
 
 /-! # Exact radial evolution of angular projections in logarithmic coordinates
 
@@ -34,7 +38,7 @@ theorem integrand_continuous {f : ℂ → ℂ} (hf : Continuous f) (m k : ℝ) (
   exact ((continuous_const.mul (Complex.continuous_exp.comp (continuous_const.mul continuous_id))).mul
     ((stretch_continuous _).comp hf))
 
-private theorem radial_factor (k t θ : ℝ) :
+theorem radial_factor (k t θ : ℝ) :
     Complex.exp (-(k:ℂ)*logPoint t θ) =
       (Real.exp (-k*t):ℂ) * starRingEnd ℂ (unitPhase (k*θ)) := by
   rw [Complex.ofReal_exp]

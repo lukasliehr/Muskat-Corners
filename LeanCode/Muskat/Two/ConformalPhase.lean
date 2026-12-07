@@ -1,4 +1,8 @@
-import Muskat.Two.Conjugate
+module
+
+public import Muskat.Two.Conjugate
+
+@[expose] public section
 
 /-! Complex analyticity in constant-conductivity phases from weak conjugacy. -/
 
@@ -11,7 +15,7 @@ open scoped Topology ContDiff Convolution
 
 namespace Muskat.Two
 
-private theorem mollifierRadius_tendsto : Tendsto (fun n => (smoothingBump n).rOut) atTop (𝓝 0) :=
+theorem mollifierRadius_tendsto : Tendsto (fun n => (smoothingBump n).rOut) atTop (𝓝 0) :=
   tendsto_const_nhds.div_atTop (tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds)
 
 theorem smoothed_joint {f : ℂ → ℝ} (hf : Continuous f) (z : ℂ) :

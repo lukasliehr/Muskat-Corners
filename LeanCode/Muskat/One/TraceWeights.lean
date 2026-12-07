@@ -1,6 +1,10 @@
-import Muskat.One.FlankTrace
-import Muskat.One.ScaleIntegral
-import Muskat.One.InteriorDistortion
+module
+
+public import Muskat.One.FlankTrace
+public import Muskat.One.ScaleIntegral
+public import Muskat.One.InteriorDistortion
+
+@[expose] public section
 
 /-! Scale-uniform bounds for the trace coefficient B and for the radial supremum. -/
 

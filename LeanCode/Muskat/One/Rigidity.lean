@@ -1,7 +1,11 @@
-import Muskat.One.TerminalFlanks
-import Muskat.One.TerminalNonzero
-import Muskat.One.WaitingAngle
-import Muskat.One.SmallSecants
+module
+
+public import Muskat.One.TerminalFlanks
+public import Muskat.One.TerminalNonzero
+public import Muskat.One.WaitingAngle
+public import Muskat.One.SmallSecants
+
+@[expose] public section
 
 /-! # Tangent rigidity up to and at release -/
 
@@ -13,7 +17,7 @@ open scoped ENNReal NNReal Topology
 
 namespace Muskat.Proof
 
-private theorem small_of_same_tangent (S : Muskat.OneFluid) {t x : ℝ} (hpin : S.f t x = S.f 0 x)
+theorem small_of_same_tangent (S : Muskat.OneFluid) {t x : ℝ} (hpin : S.f t x = S.f 0 x)
     {g : ℝ → ℝ} (hi : TendstoLocallyUniformly (fun r => rescaleGraph (S.f 0) (apex (S.f 0) x) r) g (𝓝[>] 0))
     (hc : TendstoLocallyUniformly (fun r => rescaleGraph (S.f t) (apex (S.f 0) x) r) g (𝓝[>] 0)) :
     SmallDisplacement S x {t} := by
@@ -42,7 +46,7 @@ private theorem small_of_same_tangent (S : Muskat.OneFluid) {t x : ℝ} (hpin : 
   · apply bound 1 _ h.1
     dsimp [r]; rw [abs_of_pos (sub_pos.mpr hpos)]; ring
 
-private theorem initial_limit_filter {g : ℝ → ℝ} {x s t : ℝ} (cg : Continuous g) (hs : InitialSides g x s t) :
+theorem initial_limit_filter {g : ℝ → ℝ} {x s t : ℝ} (cg : Continuous g) (hs : InitialSides g x s t) :
     TendstoLocallyUniformly (fun r => rescaleGraph g (apex g x) r) (tangentGraph s t) (𝓝[>] 0) := by
   let r (y : ℝ) := if 0 < y then y else 1
   have he : r =ᶠ[𝓝[>] 0] id := by filter_upwards [self_mem_nhdsWithin] with y hy using if_pos (show 0 < y from hy)

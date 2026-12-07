@@ -1,4 +1,8 @@
-import Muskat.One.RayFormula
+module
+
+public import Muskat.One.RayFormula
+
+@[expose] public section
 
 /-! # The short-ray limit and continuity from earlier loads -/
 

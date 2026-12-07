@@ -1,5 +1,9 @@
-import Muskat.Analysis.ConformalDomains
-import Muskat.One.Flow
+module
+
+public import Muskat.Analysis.ConformalDomains
+public import Muskat.One.Flow
+
+@[expose] public section
 
 /-! Harmonic conjugates and the conformal coordinate associated to a normalized pressure. -/
 

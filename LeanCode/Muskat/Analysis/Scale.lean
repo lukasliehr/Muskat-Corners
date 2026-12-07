@@ -1,4 +1,8 @@
-import Muskat.One.Spatial
+module
+
+public import Muskat.One.Spatial
+
+@[expose] public section
 
 /-! # Quadratic spatial rescaling of the weak obstacle equation -/
 
@@ -26,7 +30,7 @@ theorem below_rescaleGraph {g : ℝ → ℝ} (c : ℂ) {r : ℝ} (hr : 0 < r) (z
   simp only [scalePoint,below,mem_setOf_eq,Complex.add_im,Complex.add_re,Complex.real_smul,Complex.mul_re,Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero,add_zero]
   constructor <;> intro h <;> linarith
 
-private theorem spatialD_scale {φ : ℂ → ℝ} (hφ : Differentiable ℝ φ) (v : ℂ) (r : ℝ) :
+theorem spatialD_scale {φ : ℂ → ℝ} (hφ : Differentiable ℝ φ) (v : ℂ) (r : ℝ) :
     spatialD v (fun z : ℂ => φ (r • z)) = fun z => r * spatialD v φ (r • z) := by
   funext z
   have hd := (hφ (r • z)).hasFDerivAt.comp (f := fun z : ℂ => r • z) z ((hasFDerivAt_id z).const_smul r)

@@ -1,5 +1,9 @@
-import Muskat.One.Necessity
-import Muskat.One.DetectorLimits
+module
+
+public import Muskat.One.Necessity
+public import Muskat.One.DetectorLimits
+
+@[expose] public section
 
 /-! # Consequences of the local barrier comparison -/
 

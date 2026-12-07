@@ -1,7 +1,11 @@
-import Muskat.One.ExteriorArea
-import Muskat.One.PinnedFlux
-import Muskat.Analysis.RectangleSlices
-import Muskat.Analysis.SectionEnergy
+module
+
+public import Muskat.One.ExteriorArea
+public import Muskat.One.PinnedFlux
+public import Muskat.Analysis.RectangleSlices
+public import Muskat.Analysis.SectionEnergy
+
+@[expose] public section
 
 /-! # Letting the bottom of the reflected rectangle reach the diameter -/
 

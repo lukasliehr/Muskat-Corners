@@ -1,4 +1,8 @@
-import Muskat.Two.AngularLeading
+module
+
+public import Muskat.Two.AngularLeading
+
+@[expose] public section
 
 /-! # Two-mode selection from degree-one winding -/
 

@@ -1,4 +1,8 @@
-import Muskat.One.PinGradient
+module
+
+public import Muskat.One.PinGradient
+
+@[expose] public section
 
 /-! # A Lipschitz bound that also crosses the circular pin -/
 

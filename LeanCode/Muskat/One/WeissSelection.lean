@@ -1,5 +1,9 @@
-import Muskat.One.StationaryEnergy
-import Muskat.Analysis.StationaryLimit
+module
+
+public import Muskat.One.StationaryEnergy
+public import Muskat.Analysis.StationaryLimit
+
+@[expose] public section
 
 /-! # Selection of a stationary energy at small or large scales -/
 
@@ -11,7 +15,6 @@ open scoped ContDiff Laplacian Topology NNReal
 
 namespace Muskat.Proof
 
-private abbrev K : Set ℂ := closedBall 0 1
 
 /-- The energy on the unit scale is bounded uniformly in every centered flow. -/
 theorem centered_energy_bound (L : ℝ≥0) : ∃ M : ℝ, ∀ P : GraphObstacle L, P.current 0 = 0 →
@@ -56,10 +59,10 @@ theorem stationarySpectrum_finite (L : ℝ≥0) (s t : ℝ) : (stationarySpectru
 
 def logProfile {L : ℝ≥0} (P : GraphObstacle L) (e s : ℝ) := P.rescale 0 (Real.exp_pos (e*s))
 
-private theorem current_zero {L : ℝ≥0} {P : GraphObstacle L} (hp : P.current 0 = 0) (e s : ℝ) :
+theorem current_zero {L : ℝ≥0} {P : GraphObstacle L} (hp : P.current 0 = 0) (e s : ℝ) :
     (logProfile P e s).current 0 = 0 := by simp [logProfile,GraphObstacle.rescale,rescaleGraph,hp]
 
-private theorem eval_limit {E F : Type*} [TopologicalSpace E] [PseudoMetricSpace F] {f : ℕ → E → F} {g : E → F}
+theorem eval_limit {E F : Type*} [TopologicalSpace E] [PseudoMetricSpace F] {f : ℕ → E → F} {g : E → F}
     (h : TendstoLocallyUniformly f g atTop) (x : E) : Tendsto (fun n => f n x) atTop (𝓝 (g x)) :=
   (tendstoLocallyUniformlyOn_univ.mpr h).tendsto_at (mem_univ x)
 

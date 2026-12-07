@@ -1,4 +1,8 @@
-import Muskat.One.ShellWeights
+module
+
+public import Muskat.One.ShellWeights
+
+@[expose] public section
 
 /-! Scale-uniform distortion of arcs of the actual boundary parametrization. -/
 
@@ -9,12 +13,12 @@ open scoped Topology ContDiff NNReal
 
 namespace Muskat.Proof
 
-private theorem integral_const_Icc_real {a b : ℝ} (hab : a ≤ b) (t : ℝ) :
+theorem integral_const_Icc_real {a b : ℝ} (hab : a ≤ b) (t : ℝ) :
     (∫ _ : ℝ in Icc a b, t) = (b-a)*t := by
   rw [setIntegral_const,measureReal_def,Real.volume_Icc,ENNReal.toReal_ofReal (sub_nonneg.mpr hab),
     smul_eq_mul]
 
-private theorem sq_integral_Icc_le {a b : ℝ} (hab : a < b) {f : ℝ → ℝ} (hf : Continuous f) :
+theorem sq_integral_Icc_le {a b : ℝ} (hab : a < b) {f : ℝ → ℝ} (hf : Continuous f) :
     (∫ x in Icc a b, f x)^2 ≤ (b-a)*(∫ x in Icc a b, f x^2) := by
   let J := Icc a b
   let m := (∫ x in J, f x)/(b-a)

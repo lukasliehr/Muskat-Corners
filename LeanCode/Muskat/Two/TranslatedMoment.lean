@@ -1,5 +1,9 @@
-import Muskat.Two.TimeMoments
-import Muskat.Two.MovingCenter
+module
+
+public import Muskat.Two.TimeMoments
+public import Muskat.Two.MovingCenter
+
+@[expose] public section
 
 /-! The two partial derivatives of a horizontally translated height moment.
 This is the chain rule used for the moving-frame trace law. -/
@@ -24,7 +28,7 @@ theorem translatedMoment_integral_add (F : ℝ → ℝ → ℝ) (η : ℝ → �
   rw [translatedMoment,← integral_add_left_eq_self (fun y => η (y-x)*F t y) x]
   simp only [add_sub_cancel_left]
 
-private theorem continuous_translatedMoment {F : ℝ → ℝ → ℝ} (hF : Continuous (Function.uncurry F))
+theorem continuous_translatedMoment {F : ℝ → ℝ → ℝ} (hF : Continuous (Function.uncurry F))
     {η : ℝ → ℝ} (hη : IsTestOn univ η) : Continuous (Function.uncurry (translatedMoment F η)) := by
   let G (p : ℝ × ℝ) (y : ℝ) := η y*F p.1 (p.2+y)
   have hc : Continuous (Function.uncurry G) :=
@@ -40,7 +44,7 @@ theorem translated_test {η : ℝ → ℝ} (hη : IsTestOn univ η) (v : ℝ) :
     IsTestOn univ (fun y => η (y-v)) :=
   ⟨hη.1.comp (contDiff_id.sub contDiff_const),hη.2.1.comp_homeomorph (Homeomorph.addRight (-v)),subset_univ _⟩
 
-private theorem translatedMoment_space {F : ℝ → ℝ → ℝ} {t : ℝ} (hF : Continuous (F t))
+theorem translatedMoment_space {F : ℝ → ℝ → ℝ} {t : ℝ} (hF : Continuous (F t))
     {η : ℝ → ℝ} (hη : IsTestOn univ η) (v : ℝ) :
     HasDerivAt (translatedMoment F η t) (-translatedMoment F (deriv η) t v) v := by
   let β (x : ℝ) := η (-x)

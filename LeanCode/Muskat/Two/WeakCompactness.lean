@@ -1,4 +1,8 @@
-import Muskat.Two.WeakEnergy
+module
+
+public import Muskat.Two.WeakEnergy
+
+@[expose] public section
 
 /-! Simultaneous weak sequential compactness on a countable family of
 Hilbert spaces. Only the closed spans of the sequences must be separable. -/

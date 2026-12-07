@@ -1,4 +1,8 @@
-import Muskat.One.WeissSelection
+module
+
+public import Muskat.One.WeissSelection
+
+@[expose] public section
 
 /-! # Every blow-up at a waiting corner is homogeneous and uniquely selected -/
 
@@ -10,21 +14,21 @@ open scoped ContDiff Laplacian Topology NNReal
 
 namespace Muskat.Proof
 
-private theorem loc_scale {u : ℕ → ℂ → ℝ} {v : ℂ → ℝ} (h : TendstoLocallyUniformly u v atTop) (r : ℝ) :
+theorem loc_scale {u : ℕ → ℂ → ℝ} {v : ℂ → ℝ} (h : TendstoLocallyUniformly u v atTop) (r : ℝ) :
     TendstoLocallyUniformly (fun n => rescaleField (u n) 0 r) (rescaleField v 0 r) atTop :=
   (uniformContinuous_div_const' (r^2)).comp_tendstoLocallyUniformly
     (h.comp (scalePoint 0 r) (continuous_const.add (continuous_id.const_smul r)))
 
-private theorem rescale_twice (u : ℂ → ℝ) (r s : ℝ) :
+theorem rescale_twice (u : ℂ → ℝ) (r s : ℝ) :
     rescaleField (rescaleField u 0 r) 0 s = rescaleField u 0 (r*s) := by
   funext z; simp only [rescaleField,scalePoint,zero_add,smul_smul,mul_pow,div_div]
 
-private theorem tangent_rescale (s t : ℝ) {r : ℝ} (hr : 0 < r) :
+theorem tangent_rescale (s t : ℝ) {r : ℝ} (hr : 0 < r) :
     rescaleGraph (tangentGraph s t) 0 r = tangentGraph s t := by
   funext x
   simp [rescaleGraph,tangentGraph_mul_pos s t x hr,hr.ne']
 
-private theorem mismatch_self {L : ℝ≥0} (P : GraphObstacle L) : weissMismatch (below P.initial)ᶜ P = 0 := by
+theorem mismatch_self {L : ℝ≥0} (P : GraphObstacle L) : weissMismatch (below P.initial)ᶜ P = 0 := by
   unfold weissMismatch
   apply setIntegral_eq_zero_of_forall_eq_zero
   intro z _
@@ -38,7 +42,7 @@ private theorem mismatch_self {L : ℝ≥0} (P : GraphObstacle L) : weissMismatc
       have hm : IsLocalMin P.u z := Eventually.of_forall (fun w => hh ▸ P.nonneg w)
       simp [radialDefect,hh,hm.fderiv_eq_zero]
 
-private theorem homogeneous_of_euler {u : ℂ → ℝ} (cu : ContDiff ℝ 1 u) (h : ∀ z, radialDefect u z = 0) : HomogeneousQuadratic u := by
+theorem homogeneous_of_euler {u : ℂ → ℝ} (cu : ContDiff ℝ 1 u) (h : ∀ z, radialDefect u z = 0) : HomogeneousQuadratic u := by
   intro r hr z
   let f (s : ℝ) := rescaleField u 0 s z
   have hd (s : ℝ) (hs : 0 < s) : HasDerivAt f 0 s := by

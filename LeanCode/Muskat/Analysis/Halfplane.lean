@@ -1,4 +1,9 @@
-import Muskat.Definitions
+module
+
+public import Mathlib
+public import Muskat.Definitions
+
+@[expose] public section
 
 /-! # Maximum principles in bounded sets and below a line -/
 

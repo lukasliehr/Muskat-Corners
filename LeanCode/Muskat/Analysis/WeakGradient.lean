@@ -1,5 +1,9 @@
-import Muskat.Analysis.GreenIdentity
-import Muskat.Analysis.WeakAlgebra
+module
+
+public import Muskat.Analysis.GreenIdentity
+public import Muskat.Analysis.WeakAlgebra
+
+@[expose] public section
 
 /-! # The Dirichlet form on compactly supported C¹ tests -/
 
@@ -16,7 +20,7 @@ namespace Muskat.Proof
 def gradientPair (u v : ℂ → ℝ) (z : ℂ) : ℝ :=
   spatialD 1 u z * spatialD 1 v z + spatialD Complex.I u z * spatialD Complex.I v z
 
-private theorem smooth_dirichlet_identity {u g : ℂ → ℝ} (cu : ContDiff ℝ 1 u) (hu : WeakLap univ u g)
+theorem smooth_dirichlet_identity {u g : ℂ → ℝ} (cu : ContDiff ℝ 1 u) (hu : WeakLap univ u g)
     {φ : ℂ → ℝ} (hf : IsTestOn univ φ) : (∫ z, gradientPair u φ z) = -(∫ z, g z * φ z) := by
   have h := hu φ hf
   simp only [setIntegral_univ] at h

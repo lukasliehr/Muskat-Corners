@@ -1,5 +1,9 @@
-import Muskat.Analysis.UnclippedGreen
-import Muskat.One.ExteriorCross
+module
+
+public import Muskat.Analysis.UnclippedGreen
+public import Muskat.One.ExteriorCross
+
+@[expose] public section
 
 /-! # Absorbing the mixed term in the exterior energy -/
 

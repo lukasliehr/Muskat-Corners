@@ -1,5 +1,9 @@
-import Muskat.One.RadialScale
-import Muskat.Analysis.PoissonShell
+module
+
+public import Muskat.One.RadialScale
+public import Muskat.Analysis.PoissonShell
+
+@[expose] public section
 
 /-! Scale-uniform shell estimates above the pressure boundary. -/
 
@@ -94,7 +98,7 @@ def shell (y : ℝ) : Set ℝ := Icc (-(2*y)) (2*y) ∩ {x | y ≤ |x|}
 theorem shell_measurable (y : ℝ) : MeasurableSet (shell y) :=
   measurableSet_Icc.inter (isClosed_le continuous_const continuous_abs).measurableSet
 
-private theorem logCorrection_re_general (b : ℝ) (z : ℂ) :
+theorem logCorrection_re_general (b : ℝ) (z : ℂ) :
     (C.logCorrection b z).re = Real.log ‖deriv C.F z‖ - b*Real.log ‖z‖ := by
   simp [logCorrection,Complex.mul_re,Complex.log_re]
 

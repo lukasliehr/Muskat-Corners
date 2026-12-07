@@ -1,5 +1,9 @@
-import Muskat.Analysis.RectangleSlices
-import Muskat.One.BottomFlux
+module
+
+public import Muskat.Analysis.RectangleSlices
+public import Muskat.One.BottomFlux
+
+@[expose] public section
 
 /-! Integrated thin-sector Poincaré inequality in the actual normalized exterior chart. -/
 
@@ -30,7 +34,7 @@ namespace CornerChart
 
 variable {g : ℝ → ℝ} {x₀ : ℝ} (C : CornerChart g x₀)
 
-private theorem local_pinned_lipschitz {e s δ : ℝ} (he : e ∈ Ioo (0:ℝ) (1/64))
+theorem local_pinned_lipschitz {e s δ : ℝ} (he : e ∈ Ioo (0:ℝ) (1/64))
     (hδ : δ ≤ 1) {b : RealField} (V : DiskObstacle e s b) (hb : ∀ᵐ z ∂(volume : Measure ℂ), b z ≤ 1)
     (H : ∀ z, e < ‖z‖ → ‖z‖ < 1/16 → V.value z ≤ δ*‖z‖^2) {p : ℂ} (hp : ‖p‖ < 1/64) :
     ∃ K : ℝ≥0, ∃ U ∈ 𝓝 p, LipschitzOnWith K V.value U := by
@@ -51,7 +55,7 @@ private theorem local_pinned_lipschitz {e s δ : ℝ} (he : e ∈ Ioo (0:ℝ) (1
   change |V.value x-V.value y| ≤ (1280*‖p‖)*dist x y
   simpa only [mul_one] using hl x hx y hy
 
-private theorem pinned_lipschitz_reflected_rectangle {y a t e s δ : ℝ} (hy : 0 < y)
+theorem pinned_lipschitz_reflected_rectangle {y a t e s δ : ℝ} (hy : 0 < y)
     (ht : 0 < t) (he : e ∈ Ioo (0:ℝ) (1/64)) (hδ : δ ≤ 1) {L : ℝ≥0} (hg : LipschitzWith L g)
     {b : RealField} (V : DiskObstacle e s b) (hb : ∀ᵐ z ∂(volume : Measure ℂ), b z ≤ 1)
     (H : ∀ z, e < ‖z‖ → ‖z‖ < 1/16 → V.value z ≤ δ*‖z‖^2)

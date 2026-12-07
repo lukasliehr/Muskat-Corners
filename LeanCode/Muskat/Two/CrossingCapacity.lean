@@ -1,5 +1,9 @@
-import Muskat.Two.CircleCapacity
-import Muskat.Two.DilatedEnergy
+module
+
+public import Muskat.Two.CircleCapacity
+public import Muskat.Two.DilatedEnergy
+
+@[expose] public section
 
 /-! # A normalized energy lower bound from two crossing continua -/
 

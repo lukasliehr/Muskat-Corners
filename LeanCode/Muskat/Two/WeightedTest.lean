@@ -1,4 +1,8 @@
-import Muskat.Two.WeakEnergy
+module
+
+public import Muskat.Two.WeakEnergy
+
+@[expose] public section
 
 /-! Compact energy tests for a scalar divergence-form equation. -/
 
@@ -41,11 +45,11 @@ theorem SquareLimit.bdd_mul {μ : Measure ℂ} {f : ℕ → ℂ → ℝ} {F k : 
     (hf : SquareLimit μ f F) (hm : AEStronglyMeasurable k μ) {C : ℝ} (hb : ∀ᵐ z ∂μ, |k z| ≤ C) :
     SquareLimit μ (fun n z => k z*f n z) (fun z => k z*F z) := by
   have hK := memLp_top_of_bound hm C hb
-  refine ⟨fun n => (hf.seq_mem n).mul' hK,hf.lim_mem.mul' hK,?_⟩
+  refine ⟨fun n => hK.fun_mul (hf.seq_mem n),hK.fun_mul hf.lim_mem,?_⟩
   apply squeeze_zero' (.of_forall fun _ => integral_nonneg (fun _ => sq_nonneg _))
     (.of_forall fun n => ?_) (by simpa only [mul_zero] using hf.tendsto.const_mul (C^2))
   rw [← integral_const_mul]
-  have hi : Integrable (fun z => (k z*f n z-k z*F z)^2) μ := (((hf.seq_mem n).mul' hK).sub (hf.lim_mem.mul' hK)).integrable_sq
+  have hi : Integrable (fun z => (k z*f n z-k z*F z)^2) μ := ((hK.fun_mul (hf.seq_mem n)).sub (hK.fun_mul hf.lim_mem)).integrable_sq
   have hi' : Integrable (fun z => (f n z-F z)^2) μ := ((hf.seq_mem n).sub hf.lim_mem).integrable_sq
   apply integral_mono_ae hi (hi'.const_mul _)
   filter_upwards [hb] with z hz
@@ -64,7 +68,7 @@ theorem mollifier_SquareLimit {w : ℂ → ℝ} (hw : ∀ K : Set ℂ, IsCompact
   ⟨fun n => compact_memLp_of_continuous (smoothed_smooth (locallyIntegrable_of_compact_memLp hw) n).continuous hK,
     hw _ hK,mollifier_local_square hw hK⟩
 
-private theorem diff_components (A : ℂ →L[ℝ] ℝ) (z : ℂ) :
+theorem diff_components (A : ℂ →L[ℝ] ℝ) (z : ℂ) :
     A z = z.re*A 1+z.im*A Complex.I := by
   have hh : z.re • (1:ℂ)+ z.im • Complex.I = z := by simp [Complex.real_smul]
   calc
@@ -93,7 +97,7 @@ theorem conductive_cutoff_identity {w : ℂ → ℝ} {D : ℂ → ℂ} {c : ℂ 
   let G (e : ℂ) (A : ℂ →L[ℝ] ℝ) (z : ℂ) :=
     η z^2*A (D z) + 2*η z*spatialD e η z*(w z-m)
   have hc' : MemLp c ⊤ μ := memLp_top_of_bound hcm.aestronglyMeasurable C (.of_forall hC)
-  have hA (A : ℂ →L[ℝ] ℝ) : MemLp (fun z => c z*A (D z)) 2 μ := (hD A K hη.2.1).mul' hc'
+  have hA (A : ℂ →L[ℝ] ℝ) : MemLp (fun z => c z*A (D z)) 2 μ := hc'.fun_mul (hD A K hη.2.1)
   have hsq (e : ℂ) (A : ℂ →L[ℝ] ℝ) (he : ∀ n, spatialD e (f n) = smoothed (fun z => A (D z)) n) :
       SquareLimit μ (F e) (G e A) := by
     have hu := (mollifier_SquareLimit hW hη.2.1).sub_const m
@@ -132,15 +136,15 @@ theorem conductive_cutoff_identity {w : ℂ → ℝ} {D : ℂ → ℂ} {c : ℂ 
       rw [setIntegral_eq_integral_of_forall_compl_eq_zero (fun z hz => by
         rw [fderiv_of_notMem_tsupport ℝ (fun hh => hz (hsupp n hh)),zero_apply,mul_zero]),h]
     simp_rw [eq] at H
-    rw [← integral_add (((hx.seq_mem n).mul' (hA Complex.reCLM) : MemLp _ 1 μ).integrable (by norm_num))
-      (((hy.seq_mem n).mul' (hA Complex.imCLM) : MemLp _ 1 μ).integrable (by norm_num))]
+    rw [← integral_add (((hA Complex.reCLM).fun_mul (hx.seq_mem n) : MemLp _ 1 μ).integrable (by norm_num))
+      (((hA Complex.imCLM).fun_mul (hy.seq_mem n) : MemLp _ 1 μ).integrable (by norm_num))]
     exact H
   have ht := (hlim _ _ hx).add (hlim _ _ hy)
   have hzero := tendsto_nhds_unique ht (tendsto_const_nhds (x := (0:ℝ)) |>.congr (fun n => (he n).symm))
   change (∫ z, (c z*Complex.reCLM (D z))*G 1 Complex.reCLM z +
     (c z*Complex.imCLM (D z))*G Complex.I Complex.imCLM z ∂μ) = 0
-  rw [integral_add ((hx.lim_mem.mul' (hA Complex.reCLM) : MemLp _ 1 μ).integrable (by norm_num))
-      ((hy.lim_mem.mul' (hA Complex.imCLM) : MemLp _ 1 μ).integrable (by norm_num))]
+  rw [integral_add (((hA Complex.reCLM).fun_mul hx.lim_mem : MemLp _ 1 μ).integrable (by norm_num))
+      (((hA Complex.imCLM).fun_mul hy.lim_mem : MemLp _ 1 μ).integrable (by norm_num))]
   exact hzero
 
 end Muskat.Two

@@ -1,5 +1,9 @@
-import Muskat.Analysis.Comparison
-import Muskat.Analysis.PoissonDisk
+module
+
+public import Muskat.Analysis.Comparison
+public import Muskat.Analysis.PoissonDisk
+
+@[expose] public section
 
 /-! The submean inequality and the Weyl lemma for continuous weakly harmonic functions. -/
 

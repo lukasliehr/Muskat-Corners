@@ -1,6 +1,10 @@
-import Muskat.One.ChartCollar
-import Muskat.One.FlankTrace
-import Muskat.One.PinGradient
+module
+
+public import Muskat.One.ChartCollar
+public import Muskat.One.FlankTrace
+public import Muskat.One.PinGradient
+
+@[expose] public section
 
 /-! # The inward derivative of the rescaled pressure chart -/
 

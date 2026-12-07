@@ -1,5 +1,9 @@
-import Muskat.Analysis.HalfplanePoisson
-import Muskat.One.ObstacleComparison
+module
+
+public import Muskat.Analysis.HalfplanePoisson
+public import Muskat.One.ObstacleComparison
+
+@[expose] public section
 
 /-! # A harmonic polynomial majorant in a boundary half-disk -/
 
@@ -9,16 +13,16 @@ open Set Filter MeasureTheory InnerProductSpace Metric Real
 open scoped Topology ContDiff Laplacian
 namespace Muskat.Proof
 
-private def halfDiskPoly (x d s : ℝ) (z : ℂ) :=
+def halfDiskPoly (x d s : ℝ) (z : ℂ) :=
   s/d^2 * ((z-(x:ℂ))^2).re - (2*s/d)*z.im
 
-private theorem halfDiskPoly_harmonic (x d s : ℝ) : HarmonicOnNhd (halfDiskPoly x d s) univ := by
+theorem halfDiskPoly_harmonic (x d s : ℝ) : HarmonicOnNhd (halfDiskPoly x d s) univ := by
   intro z _
   have hc : AnalyticAt ℂ (fun w : ℂ => (w-(x:ℂ))^2) z := by fun_prop
   exact (hc.harmonicAt_re.const_smul (c := s/d^2)).sub
     ((analyticAt_id (𝕜 := ℂ) (z := z)).harmonicAt_im.const_smul (c := 2*s/d))
 
-private theorem polynomial_identity (x d s : ℝ) (z : ℂ) (hd : 0 < d) :
+theorem polynomial_identity (x d s : ℝ) (z : ℂ) (hd : 0 < d) :
     halfDiskPoly x d s z * d^2 =
       s*(‖z-(x:ℂ)‖^2 - 2*z.im^2 - 2*d*z.im) := by
   rw [Complex.sq_norm,Complex.normSq_apply]

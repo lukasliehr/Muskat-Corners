@@ -1,4 +1,8 @@
-import Muskat.Two.TranslatedMoment
+module
+
+public import Muskat.Two.TranslatedMoment
+
+@[expose] public section
 
 /-! The exact flux law in the moving frame. -/
 
@@ -73,7 +77,7 @@ theorem nonlinearTrace_continuous {g : ℝ → ℝ} (hg : Continuous g) (c : ℝ
     Continuous (nonlinearTrace c g) :=
   (renormalizedStream_continuous hg c).comp (Complex.equivRealProdCLM.symm.continuous.comp (continuous_id.prodMk hg))
 
-private theorem frameMoment_repr {I : Set ℝ} (S : TwoFluid I) {t : ℝ} (ht : t ∈ I)
+theorem frameMoment_repr {I : Set ℝ} (S : TwoFluid I) {t : ℝ} (ht : t ∈ I)
     (γ : ℝ → ℂ) {r : ℝ} (hr : 0 < r) {η : ℝ → ℝ} (hη : IsTestOn univ η) :
     (∫ x, η x * scaledHeight S.f γ r t x) =
       (translatedMoment S.f (fun x => η (x/r)) t (γ t).re - r*(γ t).im*(∫ x, η x))/r^2 := by
@@ -86,7 +90,7 @@ private theorem frameMoment_repr {I : Set ℝ} (S : TwoFluid I) {t : ℝ} (ht : 
     integral_sub h₁ h₂,integral_mul_const,shiftScale_integral η (S.f t) _ hr]
   field_simp [hr.ne']
 
-private theorem translatedMoment_scaled_deriv {η : ℝ → ℝ} (hη : IsTestOn univ η)
+theorem translatedMoment_scaled_deriv {η : ℝ → ℝ} (hη : IsTestOn univ η)
     (F : ℝ → ℝ → ℝ) (t v : ℝ) {r : ℝ} (hr : 0 < r) :
     translatedMoment F (deriv (fun x => η (x/r))) t v = ∫ x, deriv η x*F t (v+r*x) := by
   simp only [translatedMoment,scale_test_deriv hη,div_mul_eq_mul_div,integral_div,shiftScale_integral _ _ _ hr,

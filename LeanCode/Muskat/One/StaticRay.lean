@@ -1,7 +1,11 @@
-import Muskat.One.StaticToFlow
-import Muskat.One.ScalePrimitive
-import Muskat.One.PinQuadraticBarrier
-import Muskat.One.PinnedFlux
+module
+
+public import Muskat.One.StaticToFlow
+public import Muskat.One.ScalePrimitive
+public import Muskat.One.PinQuadraticBarrier
+public import Muskat.One.PinnedFlux
+
+@[expose] public section
 
 /-! # From the pin-uniform trace moment to static contact -/
 

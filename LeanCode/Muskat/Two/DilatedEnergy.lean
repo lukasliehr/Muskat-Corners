@@ -1,4 +1,8 @@
-import Muskat.Two.HydraulicEstimates
+module
+
+public import Muskat.Two.HydraulicEstimates
+
+@[expose] public section
 
 /-! Quadratic energy of the deviation from a constant field after a
 planar blowdown, and identification of weak limits with zero residual. -/

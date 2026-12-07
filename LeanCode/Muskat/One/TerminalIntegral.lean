@@ -1,4 +1,8 @@
-import Muskat.One.LogDivergence
+module
+
+public import Muskat.One.LogDivergence
+
+@[expose] public section
 
 /-! # The terminal potential has infinite vertical accumulation -/
 

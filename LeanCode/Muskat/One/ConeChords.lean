@@ -1,4 +1,8 @@
-import Muskat.One.Homogeneous
+module
+
+public import Muskat.One.Homogeneous
+
+@[expose] public section
 
 /-! # Gradient matching for a homogeneous released cone -/
 
@@ -13,7 +17,7 @@ namespace Muskat.Proof
 /-- The complex parameter `1/(1+im)` of a line of real slope `m`. -/
 def slopeParameter (m : ℝ) : ℂ := (1 + (m : ℂ)*Complex.I)⁻¹
 
-private theorem line_ne_zero (m : ℝ) : (1+(m : ℂ)*Complex.I) ≠ 0 := by
+theorem line_ne_zero (m : ℝ) : (1+(m : ℂ)*Complex.I) ≠ 0 := by
   intro h; have H := congrArg Complex.re h; norm_num [Complex.mul_re] at H
 
 /-- Two distinct original slopes and matching translated parameters force the

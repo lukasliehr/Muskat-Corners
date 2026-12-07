@@ -1,4 +1,8 @@
-import Muskat.Two.SelectorBand
+module
+
+public import Muskat.Two.SelectorBand
+
+@[expose] public section
 
 /-! No continuous family of centers can satisfy the flux and finite-secant tests on an interval. -/
 

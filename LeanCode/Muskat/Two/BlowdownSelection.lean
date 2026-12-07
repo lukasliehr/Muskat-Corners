@@ -1,4 +1,8 @@
-import Muskat.Two.HolderRepresentative
+module
+
+public import Muskat.Two.HolderRepresentative
+
+@[expose] public section
 
 /-! Selection of large scales with simultaneous control on every larger
 disk. This allows extraction of a single entire, sublinearly growing limit. -/

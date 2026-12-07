@@ -1,0 +1,117 @@
+version: "v0.4"
+
+project:
+  name: "Waiting and smoothing of Muskat corners"
+  description: >-
+    A Lean 4 formalization of the main results of the paper "Waiting and
+    smoothing of Muskat corners" by K. Buck, J. Gómez-Serrano, L. Liehr,
+    B. Pineau and M. Taylor on corners of the fluid interface in the
+    two-dimensional Muskat problem for bounded Lipschitz graphs. For one fluid
+    below vacuum, a point of the initial interface with finite one-sided slope
+    limits waits for a positive time if the pressure accumulation of the
+    initial pressure at this point is finite. Otherwise the point is released
+    immediately and the interface is analytic near it at every positive time.
+    The release time is the infimum of a quotient of two Dirichlet solutions
+    over all test regions. At a waiting corner, the pressure below the corner
+    is controlled by a load factor that is finite before the release time and
+    diverges at the release time. The side slopes of the corner persist before
+    the release time, at the release time the corner has the supplementary
+    opening and the same bisector, and afterwards the interface is analytic at
+    the former corner. For two fluids in the stable regime with subquadratic
+    growth of the dissipation, the set of times at which the interface has a
+    corner is meagre, and for equal viscosities the corners form a countable
+    subset of spacetime. The one-fluid results are proved for every flow with
+    the obstacle characterization of Definition 1.1 in Results/results.pdf, and
+    the two-fluid result is proved for every flow of Definition 2.1. The
+    existence of such flows is not part of the formalization.
+  authors:
+    - "Kevin Buck"
+    - "Javier Gómez-Serrano"
+    - "Lukas Liehr"
+    - "Ben Pineau"
+    - "Mitchell Taylor"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Lukas Liehr"
+
+classification:
+  arxiv: ["math.AP"]
+  msc2020: ["35R35", "76S05", "35Q35", "76D27"]
+
+sources:
+  - title: "Waiting and smoothing of Muskat corners"
+    authors:
+      - "Kevin Buck"
+      - "Javier Gómez-Serrano"
+      - "Lukas Liehr"
+      - "Ben Pineau"
+      - "Mitchell Taylor"
+    type: "paper"
+    relationship: "formalizes"
+    note: "In preparation."
+  - title: "The Hele-Shaw semi-flow"
+    authors:
+      - "T. Alazard"
+      - "H. Koch"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      arXiv:2312.13678. This paper constructs the one-fluid evolution. Its
+      characterization by an obstacle problem is the content of Definition 1.1
+      in Results/results.pdf, which the formalization takes as the definition
+      of a one-fluid flow.
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4/pull/33505"
+    relationship: "adapts"
+    note: >-
+      The proof of the Riemann mapping theorem in
+      LeanCode/Muskat/Analysis/RiemannMapping.lean and
+      LeanCode/Muskat/Analysis/DiscShift.lean is adapted from this pull request
+      by Yury Kudryashov.
+  - id: "https://github.com/will1491/no-wandering-domains"
+    relationship: "adapts"
+    note: >-
+      The winding number construction in LeanCode/Muskat/Analysis/Winding.lean
+      is adapted from NoWanderingDomains/Analysis/Winding/Basic.lean by
+      Will (Ziang) Li.
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2 Astra"]
+      framework: "Codex"
+      tool_setup: >-
+        The agent wrote the Lean proofs, which form the library
+        LeanCode/Muskat, and the first version of the definitions and
+        statements.
+    - method: "agent"
+      models: ["Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        December 2026. Following the instructions of the authors, the agent
+        compared the definitions and statements with the paper and revised the
+        statements of Challenge.lean. It replaced the statement of Theorem 2.2
+        by an equivalent shorter one, stated the analyticity in Theorem 1.1 for
+        the height in the falling frame, added Corollary 1.2 and Lemma 1.4,
+        which it derived from results of the library, and wrote the docstrings.
+        It wrote Results/results.pdf. It ported all files to the module system
+        and from Lean v4.32.0 to Lean v4.35.0, which needed small repairs of
+        proofs and did not affect the statements of Challenge.lean. It prepared
+        Solution.lean, comparator.json and a draft of this file.
+  notes: >-
+    The Lean code was written by the AI agents listed above, which worked as
+    coding agents under the direction of the authors. The authors decided
+    which statements are formalized and checked the statements of
+    Challenge.lean, see review.notes.
+
+review:
+  status: "author-verified"
+  notes: >-
+    The authors, who are also the authors of the paper, compared the
+    definitions and the theorem statements of Challenge.lean with the paper.
+    They did not read the Lean proofs line by line. The correctness of the
+    proofs rests on the Lean kernel: the project contains no sorry outside
+    Challenge.lean, and Comparator accepts Solution.lean against
+    Challenge.lean with the axioms propext, Classical.choice and Quot.sound
+    only. No review by anyone outside the author team took place.

@@ -1,5 +1,9 @@
-import Muskat.Two.JacobianLimit
-import Muskat.Two.HydraulicProper
+module
+
+public import Muskat.Two.JacobianLimit
+public import Muskat.Two.HydraulicProper
+
+@[expose] public section
 
 /-! # The radial winding identity for the weak hydraulic coordinates -/
 

@@ -1,4 +1,8 @@
-import Muskat.One.ContactEstimate
+module
+
+public import Muskat.One.ContactEstimate
+
+@[expose] public section
 
 /-! # Propagation of finite loads up to the open release endpoint -/
 

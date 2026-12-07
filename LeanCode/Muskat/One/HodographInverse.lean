@@ -1,5 +1,9 @@
-import Muskat.Analysis.CompactInverse
-import Muskat.One.HodographCollar
+module
+
+public import Muskat.Analysis.CompactInverse
+public import Muskat.One.HodographCollar
+
+@[expose] public section
 
 /-! # A uniformly sized inverse disk for the boundary coordinate -/
 
@@ -12,7 +16,7 @@ open scoped ContDiff Laplacian Topology NNReal
 
 namespace Muskat.Proof
 
-private theorem dist_apex_le {g : ℝ → ℝ} {L : ℝ≥0} (hg : LipschitzWith L g) (y x : ℝ) :
+theorem dist_apex_le {g : ℝ → ℝ} {L : ℝ≥0} (hg : LipschitzWith L g) (y x : ℝ) :
     dist (apex g y) (apex g x) ≤ (L+1:ℝ)*|y-x| := by
   have h := Complex.norm_le_abs_re_add_abs_im (apex g y - apex g x)
   rw [← dist_eq_norm, Complex.sub_re,Complex.sub_im] at h
@@ -24,7 +28,7 @@ private theorem dist_apex_le {g : ℝ → ℝ} {L : ℝ≥0} (hg : LipschitzWith
 
 /-- Along each vertical segment, the imaginary coordinate descends at speed at
 least `m` while horizontal drift is controlled by `M`. -/
-private theorem vertical_hodograph_bounds {g : ℝ → ℝ} {H : ℂ → ℂ} {m M : ℝ}
+theorem vertical_hodograph_bounds {g : ℝ → ℝ} {H : ℂ → ℂ} {m M : ℝ}
     (hc : Continuous H) (htrace : ∀ x : ℝ, H (apex g x) = (x : ℂ))
     (z : ℂ) (hz : z.im ≤ g z.re)
     (hseg : ∀ y ∈ Ioo z.im (g z.re), let w := vertical z.re y

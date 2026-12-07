@@ -1,5 +1,9 @@
-import Muskat.One.RecoveryGeometry
-import Muskat.One.ScaledReflection
+module
+
+public import Muskat.One.RecoveryGeometry
+public import Muskat.One.ScaledReflection
+
+@[expose] public section
 
 /-! Scale control of the inverse chart on vertical fibres above the graph. -/
 

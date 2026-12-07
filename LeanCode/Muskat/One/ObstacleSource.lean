@@ -1,4 +1,8 @@
-import Muskat.One.ObstacleVariation
+module
+
+public import Muskat.One.ObstacleVariation
+
+@[expose] public section
 
 /-! # The source of a relaxed obstacle minimizer
 
@@ -12,9 +16,9 @@ open Set Filter MeasureTheory InnerProductSpace TopologicalSpace
 open scoped ENNReal NNReal Topology Distributions ContDiff
 namespace Muskat.Proof
 
-private def penalty (b u : RealField) : ℝ := inner ℝ b (Lp.posPart u)
+def penalty (b u : RealField) : ℝ := inner ℝ b (Lp.posPart u)
 
-private theorem posPart_smul {r : ℝ} (hr : 0 ≤ r) (u : RealField) :
+theorem posPart_smul {r : ℝ} (hr : 0 ≤ r) (u : RealField) :
     Lp.posPart (r • u) = r • Lp.posPart u := by
   apply Lp.ext
   filter_upwards [Lp.coeFn_posPart (r • u), Lp.coeFn_smul r u, Lp.coeFn_smul r (Lp.posPart u),
@@ -22,12 +26,12 @@ private theorem posPart_smul {r : ℝ} (hr : 0 ≤ r) (u : RealField) :
   simp only [Pi.smul_apply,smul_eq_mul] at *
   rw [h₁,h₂,h₃,h₄,mul_max_of_nonneg _ _ hr,mul_zero]
 
-private theorem posPart_of_nonneg {u : RealField} (hu : 0 ≤ u) : Lp.posPart u = u := by
+theorem posPart_of_nonneg {u : RealField} (hu : 0 ≤ u) : Lp.posPart u = u := by
   apply Lp.ext
   filter_upwards [Lp.coeFn_posPart u,(Lp.coeFn_nonneg _).mpr hu] with z h₁ h₂
   exact h₁.trans (max_eq_left h₂)
 
-private theorem posPart_of_nonpos {u : RealField} (hu : u ≤ 0) : Lp.posPart u = 0 := by
+theorem posPart_of_nonpos {u : RealField} (hu : u ≤ 0) : Lp.posPart u = 0 := by
   apply Lp.ext
   filter_upwards [Lp.coeFn_posPart u,(Lp.coeFn_le _ _).mpr hu,Lp.coeFn_zero ℝ 2 (volume : Measure ℂ)]
     with z h₁ h₂ h₃
@@ -36,24 +40,24 @@ private theorem posPart_of_nonpos {u : RealField} (hu : u ≤ 0) : Lp.posPart u 
   rw [h₃] at h₂
   exact (h₁.trans (max_eq_right h₂)).trans h₃.symm
 
-private theorem penalty_smul (b : RealField) {r : ℝ} (hr : 0 ≤ r) (u : RealField) :
+theorem penalty_smul (b : RealField) {r : ℝ} (hr : 0 ≤ r) (u : RealField) :
     penalty b (r • u) = r * penalty b u := by
   simp only [penalty,posPart_smul hr,real_inner_smul_right]
 
-private theorem penalty_add {b : RealField} (hb : 0 ≤ b) (u w : RealField) :
+theorem penalty_add {b : RealField} (hb : 0 ≤ b) (u w : RealField) :
     penalty b (u+w) ≤ penalty b u + penalty b w := by
   have H := lp_posPart_convex u w (a := 1) (b := 1) zero_le_one zero_le_one
   simp only [one_smul] at H
   exact (lp_inner_mono hb H).trans_eq (inner_add_right ..)
 
-private theorem penalty_norm_bound (b u : RealField) : penalty b u ≤ ‖b‖ * ‖u‖ := by
+theorem penalty_norm_bound (b u : RealField) : penalty b u ≤ ‖b‖ * ‖u‖ := by
   apply (real_inner_le_norm b (Lp.posPart u)).trans
   apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
   simpa [Lp.posPart] using Lp.lipschitzWith_pos_part.norm_compLp_le (max_eq_right le_rfl) u
 
 /-- Convexity estimates the energy along the chord to any second point
 of the affine Dirichlet class. -/
-private theorem variational_chord {U : Opens ℂ} {l v d : EnergyPair} {b : RealField}
+theorem variational_chord {U : Opens ℂ} {l v d : EnergyPair} {b : RealField}
     (hb : 0 ≤ b) (hv : v ∈ affineEnergy U l)
     (hmin : IsMinOn (relaxedObstacleEnergy b) (affineEnergy U l) v)
     (hd : d ∈ dirichletSpace U) :
@@ -87,7 +91,7 @@ private theorem variational_chord {U : Opens ℂ} {l v d : EnergyPair} {b : Real
   dsimp [A] at hA
   linarith
 
-private theorem support_chord {U : Opens ℂ} {l v : EnergyPair} {b : RealField}
+theorem support_chord {U : Opens ℂ} {l v : EnergyPair} {b : RealField}
     (hb : 0 ≤ b) (hv : v ∈ affineEnergy U l)
     (hmin : IsMinOn (relaxedObstacleEnergy b) (affineEnergy U l) v)
     (a : ℝ) (d : EnergyPair) (hd : d ∈ dirichletSpace U) :
@@ -106,7 +110,7 @@ private theorem support_chord {U : Opens ℂ} {l v : EnergyPair} {b : RealField}
     field_simp [ha'.ne'] at H ⊢
     linarith
 
-private theorem nonneg_of_dual_cone {w : RealField}
+theorem nonneg_of_dual_cone {w : RealField}
     (h : ∀ q : RealField, 0 ≤ q → 0 ≤ inner ℝ w q) : 0 ≤ w := by
   let q := Lp.negPart w
   have hn := h q (lp_posPart_nonneg (-w))
@@ -132,7 +136,7 @@ private theorem nonneg_of_dual_cone {w : RealField}
   rw [h₀] at hz
   linarith [le_max_left (-w z) 0]
 
-private abbrev SourceSpace := ℝ × EnergyPair
+abbrev SourceSpace := ℝ × EnergyPair
 
 set_option maxHeartbeats 800000 in
 /-- The subgradient is represented by an L² density in the order interval

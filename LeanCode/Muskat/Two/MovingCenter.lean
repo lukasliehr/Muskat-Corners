@@ -1,5 +1,9 @@
-import Muskat.Two.Annuli
-import Muskat.Two.CenterLipschitz
+module
+
+public import Muskat.Two.Annuli
+public import Muskat.Two.CenterLipschitz
+
+@[expose] public section
 
 /-! Global-in-time moving frames for the explicit logarithmic stream. -/
 
@@ -12,7 +16,7 @@ open scoped Topology NNReal
 
 namespace Muskat.Two
 
-private theorem affineDrift_const_bound (c H : ℝ) :
+theorem affineDrift_const_bound (c H : ℝ) :
     ‖affineDrift c (fun _ => H)‖ ≤ |c| * (4*Real.pi) := by
   have hb (h : ℝ) (hh : |h| ≤ 2) : ‖affineDrift c (fun _ => h)‖ ≤ |c| * (4*Real.pi) := by
     have hzero : affineDrift c (fun _ => 0) = 0 := by
@@ -138,7 +142,7 @@ theorem movingCenter {a b : ℝ} (S : TwoFluid (Icc a b)) (t₀ : Icc a b) (z₀
       exact max_le (by linarith [t₀.2.1]) (by linarith [t₀.2.2])
   exact hp.exists_eq_forall_mem_Icc_hasDerivWithinAt₀
 
-private theorem gronwallBound_one_le {K ε : ℝ} (hK : 0 ≤ K) (hε : 0 ≤ ε) :
+theorem gronwallBound_one_le {K ε : ℝ} (hK : 0 ≤ K) (hε : 0 ≤ ε) :
     gronwallBound 0 K ε 1 ≤ ε * Real.exp K := by
   by_cases hk : K = 0
   · simp [gronwallBound,hk]

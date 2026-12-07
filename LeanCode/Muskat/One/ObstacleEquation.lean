@@ -1,5 +1,9 @@
-import Muskat.One.ObstacleSource
-import Muskat.Analysis.GreenIdentity
+module
+
+public import Muskat.One.ObstacleSource
+public import Muskat.Analysis.GreenIdentity
+
+@[expose] public section
 
 /-! # The distributional obstacle equation of the affine energy minimizer -/
 
@@ -15,7 +19,7 @@ theorem dirichletSpace_mono {U V : Opens ℂ} (h : U ≤ V) : dirichletSpace U �
   let ψ : 𝓓(V,ℝ) := ⟨φ,φ.contDiff,φ.hasCompactSupport,φ.tsupport_subset.trans h⟩
   exact ⟨ψ,rfl⟩
 
-private theorem lp_inner_eq_integral (u v : RealField) :
+theorem lp_inner_eq_integral (u v : RealField) :
     inner ℝ u v = ∫ z : ℂ, u z * v z := by
   simp only [MeasureTheory.L2.inner_def,Real.inner_apply]
 
@@ -54,7 +58,7 @@ theorem source_phases {h b v : RealField} (hn : 0 ≤ h) (hb : h ≤ b)
     rw [max_eq_right hv.le,mul_zero,zero_sub,neg_eq_zero] at hz
     exact (mul_eq_zero.mp hz).resolve_right hv.ne
 
-private theorem integrable_scalar_test (w : RealField) {U : Set ℂ} {f : ℂ → ℝ}
+theorem integrable_scalar_test (w : RealField) {U : Set ℂ} {f : ℂ → ℝ}
     (hf : IsTestOn U f) : Integrable (fun z => w z * f z) :=
   (Lp.memLp w).integrable_mul (hf.1.continuous.memLp_of_hasCompactSupport hf.2.1 (p := 2))
 

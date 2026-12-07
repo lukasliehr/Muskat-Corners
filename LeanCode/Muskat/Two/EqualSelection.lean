@@ -1,4 +1,8 @@
-import Muskat.Two.MomentGrowth
+module
+
+public import Muskat.Two.MomentGrowth
+
+@[expose] public section
 
 /-! Identification of the explicit continuous stream with the supplied
 velocity in equal viscosity. -/

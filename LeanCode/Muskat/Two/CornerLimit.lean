@@ -1,7 +1,11 @@
-import Muskat.Two.CornerGrowth
-import Muskat.Two.LocalWinding
-import Muskat.Two.RoundDistortion
-import Muskat.Two.Wedge
+module
+
+public import Muskat.Two.CornerGrowth
+public import Muskat.Two.LocalWinding
+public import Muskat.Two.RoundDistortion
+public import Muskat.Two.Wedge
+
+@[expose] public section
 
 /-! Compactness at graph corners. Normalized subsequences solve the actual
 two-phase cone system, grow polynomially, and have winding one on every
@@ -36,7 +40,7 @@ theorem wedge_blowup_at_point {g : ℝ → ℝ} {x p q : ℝ}
     change (g (x+r n*y)-g x)/(r n*y)*y = _
     field_simp [hy.ne',(hr n).ne']
 
-private theorem cone_viscosity_tendsto {g : ℝ → ℝ} {x p q l h : ℝ} {r : ℕ → ℝ} (hr : ∀ n, 0 < r n)
+theorem cone_viscosity_tendsto {g : ℝ → ℝ} {x p q l h : ℝ} {r : ℕ → ℝ} (hr : ∀ n, 0 < r n)
     (hlim : ∀ y, Tendsto (fun n => (g (x+r n*y)-g x)/r n) atTop (𝓝 (wedge p q y))) :
     ∀ᵐ z : ℂ, Tendsto (fun n => phaseValue g l h (zoom (apex g x) (r n) z)) atTop (𝓝 (phaseValue (wedge p q) l h z)) := by
   let f (n : ℕ) (y : ℝ) := (g (x+r n*y)-g x)/r n
@@ -59,7 +63,7 @@ structure IsConeTangent (p q l h : ℝ) (W : ℂ → ℂ) : Prop where
     WeakSpatialGradient (fun z => (W z).im) (conjugateGradient (phaseValue (wedge p q) l h) G)
   winding : ∀ R > 0, windingNumber (diskBoundaryCurve W continuous 0 R) 0 = 1
 
-private theorem circle_closed (F : ℂ → ℂ) (hF : Continuous F) (c : ℂ) (R : ℝ) :
+theorem circle_closed (F : ℂ → ℂ) (hF : Continuous F) (c : ℂ) (R : ℝ) :
     diskBoundaryCurve F hF c R 0 = diskBoundaryCurve F hF c R 1 := by
   change F (circleMap c _ (2*Real.pi*(0:ℝ)-Real.pi)) = F (circleMap c _ (2*Real.pi*(1:ℝ)-Real.pi))
   congr 1
@@ -120,7 +124,7 @@ theorem coordinateLimit {I : Set ℝ} {S : TwoFluid I} {t : I} (H : HydraulicSta
     (fun n z => phase_range _ _ _ _) hphase hB
   let W (z : ℂ) : ℂ := ⟨w z,q' z⟩
   have cW : Continuous W := Complex.equivRealProdCLM.symm.continuous.comp (cw.prodMk cq)
-  have hcoord := Complex.equivRealProdCLM.symm.lipschitz.uniformContinuous.comp_tendstoLocallyUniformly (hwlim.prodMk hqlim)
+  have hcoord := Complex.equivRealProdCLM.symm.lipschitzWith.uniformContinuous.comp_tendstoLocallyUniformly (hwlim.prodMk hqlim)
   have hc : TendstoLocallyUniformly (F ∘ s) W atTop := by
     change TendstoLocallyUniformly (fun n z => (⟨u (s n) z,v (s n) z⟩ : ℂ)) W atTop at hcoord
     exact (show F ∘ s = (fun n z => (⟨u (s n) z,v (s n) z⟩ : ℂ)) from funext fun n => funext (hf (s n))) ▸ hcoord

@@ -1,4 +1,8 @@
-import Muskat.Two.SelectorAsymptotic
+module
+
+public import Muskat.Two.SelectorAsymptotic
+
+@[expose] public section
 
 /-! Tracking a continuous center with two localized height moments. -/
 

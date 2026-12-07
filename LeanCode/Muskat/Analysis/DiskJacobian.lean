@@ -1,7 +1,11 @@
-import Muskat.Analysis.DiskPolar
-import Muskat.Analysis.JacobianForm
-import Muskat.Analysis.PlanarFlux
-import Muskat.Analysis.RadialDegree
+module
+
+public import Muskat.Analysis.DiskPolar
+public import Muskat.Analysis.JacobianForm
+public import Muskat.Analysis.PlanarFlux
+public import Muskat.Analysis.RadialDegree
+
+@[expose] public section
 
 /-! # Pullback of a radial Jacobian test to the normalized polar rectangle -/
 

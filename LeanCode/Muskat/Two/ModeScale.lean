@@ -1,5 +1,9 @@
-import Muskat.Two.ModePair
-import Muskat.Two.NormalizedCornerMap
+module
+
+public import Muskat.Two.ModePair
+public import Muskat.Two.NormalizedCornerMap
+
+@[expose] public section
 
 /-! Scale dynamics of the two evaluational cone coefficients. -/
 

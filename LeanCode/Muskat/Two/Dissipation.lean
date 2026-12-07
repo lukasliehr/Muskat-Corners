@@ -1,4 +1,8 @@
-import Muskat.Two.Darcy
+module
+
+public import Muskat.Two.Darcy
+
+@[expose] public section
 
 /-! Dissipation gives subquadratic growth of the spatial L¹ mass. -/
 

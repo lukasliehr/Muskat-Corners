@@ -1,5 +1,9 @@
-import Muskat.One.EnergyStability
-import Muskat.Analysis.SmoothClip
+module
+
+public import Muskat.One.EnergyStability
+public import Muskat.Analysis.SmoothClip
+
+@[expose] public section
 
 /-! # The uniform height bounds for the pinned minimizer
 
@@ -16,11 +20,11 @@ namespace Muskat.Proof
 def extendTest {U : Opens ℂ} (φ : 𝓓(U,ℝ)) : 𝓓((⊤ : Opens ℂ),ℝ) :=
   ⟨φ,φ.contDiff,φ.hasCompactSupport,subset_univ _⟩
 
-private def composeTest (s : ℝ) (hs : 0 ≤ s) (φ : 𝓓((⊤ : Opens ℂ),ℝ)) : 𝓓((⊤ : Opens ℂ),ℝ) :=
+def composeTest (s : ℝ) (hs : 0 ≤ s) (φ : 𝓓((⊤ : Opens ℂ),ℝ)) : 𝓓((⊤ : Opens ℂ),ℝ) :=
   ⟨smoothClip s ∘ φ,(smoothClip_contDiff s).comp φ.contDiff,
     φ.hasCompactSupport.comp_left ((smoothClip_fixed hs 0).mpr ⟨le_rfl,hs⟩),subset_univ _⟩
 
-private theorem contract_energy {b : RealField} (hb : 0 ≤ b) {s : ℝ} (hs : 0 ≤ s) (φ : 𝓓((⊤ : Opens ℂ),ℝ)) :
+theorem contract_energy {b : RealField} (hb : 0 ≤ b) {s : ℝ} (hs : 0 ≤ s) (φ : 𝓓((⊤ : Opens ℂ),ℝ)) :
     relaxedObstacleEnergy b (testJet ⊤ (composeTest s hs φ)) ≤ relaxedObstacleEnergy b (testJet ⊤ φ) := by
   let ψ := composeTest s hs φ
   have gradBound : ‖(testJet ⊤ ψ).2‖ ≤ ‖(testJet ⊤ φ).2‖ := by
@@ -49,7 +53,7 @@ private theorem contract_energy {b : RealField} (hb : 0 ≤ b) {s : ℝ} (hs : 0
   exact add_le_add (by nlinarith [sq_le_sq₀ (norm_nonneg _) (norm_nonneg _) |>.mpr gradBound])
     (lp_inner_mono hb hn)
 
-private theorem clipped_mem {U : Opens ℂ} {s : ℝ} (hs : 0 ≤ s) (l : 𝓓((⊤ : Opens ℂ),ℝ))
+theorem clipped_mem {U : Opens ℂ} {s : ℝ} (hs : 0 ≤ s) (l : 𝓓((⊤ : Opens ℂ),ℝ))
     (hl : ∀ z, l z ∈ Icc 0 s) (φ : 𝓓(U,ℝ)) :
     testJet ⊤ (composeTest s hs (l+extendTest φ)) ∈ affineEnergy U (testJet ⊤ l) := by
   let ψ := composeTest s hs (l+extendTest φ)-l

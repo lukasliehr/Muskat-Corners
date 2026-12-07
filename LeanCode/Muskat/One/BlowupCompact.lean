@@ -1,5 +1,9 @@
-import Muskat.Analysis.CompactFields
-import Muskat.One.BlowupData
+module
+
+public import Muskat.Analysis.CompactFields
+public import Muskat.One.BlowupData
+
+@[expose] public section
 
 /-! # Actual blow-up compactness, including first derivatives and the source equation -/
 
@@ -11,7 +15,7 @@ open scoped ContDiff Laplacian Topology NNReal
 
 namespace Muskat.Proof
 
-private theorem loc_reindex {E F : Type*} [TopologicalSpace E] [PseudoMetricSpace F] {f : ℕ → E → F} {g : E → F}
+theorem loc_reindex {E F : Type*} [TopologicalSpace E] [PseudoMetricSpace F] {f : ℕ → E → F} {g : E → F}
     (h : TendstoLocallyUniformly f g atTop) {σ : ℕ → ℕ} (hσ : StrictMono σ) :
     TendstoLocallyUniformly (f ∘ σ) g atTop := by
   apply Metric.tendstoLocallyUniformly_iff.mpr
@@ -19,11 +23,11 @@ private theorem loc_reindex {E F : Type*} [TopologicalSpace E] [PseudoMetricSpac
   obtain ⟨O,hO,H⟩ := Metric.tendstoLocallyUniformly_iff.mp h ε hε x
   exact ⟨O,hO,hσ.tendsto_atTop H⟩
 
-private theorem loc_eval {E F : Type*} [TopologicalSpace E] [PseudoMetricSpace F] {f : ℕ → E → F} {g : E → F}
+theorem loc_eval {E F : Type*} [TopologicalSpace E] [PseudoMetricSpace F] {f : ℕ → E → F} {g : E → F}
     (h : TendstoLocallyUniformly f g atTop) (x : E) : Tendsto (fun n => f n x) atTop (𝓝 (g x)) :=
   (tendstoLocallyUniformlyOn_univ.mpr h).tendsto_at (mem_univ x)
 
-private theorem graph_value_bound {g : ℝ → ℝ} {L : ℝ≥0} (hg : LipschitzWith L g)
+theorem graph_value_bound {g : ℝ → ℝ} {L : ℝ≥0} (hg : LipschitzWith L g)
     {M : ℝ} (hb : |g 0| ≤ M) (x : ℝ) : |g x| ≤ M + L*|x| := by
   have h := abs_sub_le (g x) (g 0) 0
   simp only [sub_zero] at h
@@ -31,7 +35,7 @@ private theorem graph_value_bound {g : ℝ → ℝ} {L : ℝ≥0} (hg : Lipschit
   rw [Real.dist_eq,Real.dist_eq,sub_zero] at H
   linarith
 
-private theorem obstacle_bound_ball {L : ℝ≥0} (P : GraphObstacle L) {M : ℝ} (hM : |P.current 0| ≤ M)
+theorem obstacle_bound_ball {L : ℝ≥0} (P : GraphObstacle L) {M : ℝ} (hM : |P.current 0| ≤ M)
     {R : ℝ} (hR : 0 ≤ R) {z : ℂ} (hz : ‖z‖ ≤ R) : |P.u z| ≤ 16*(M+((L:ℝ)+1)*R)^2 := by
   have h := graph_value_bound P.current_lipschitz hM z.re
   have hr := z.abs_re_le_norm.trans hz
@@ -44,7 +48,7 @@ private theorem obstacle_bound_ball {L : ℝ≥0} (P : GraphObstacle L) {M : ℝ
   apply (P.bounds z).2.trans
   exact mul_le_mul_of_nonneg_left ((sq_le_sq₀ (le_max_left _ _) (by positivity)).mpr H₁) (by norm_num)
 
-private theorem obstacle_equicontinuous {L : ℝ≥0} {P : ℕ → GraphObstacle L} {M : ℝ}
+theorem obstacle_equicontinuous {L : ℝ≥0} {P : ℕ → GraphObstacle L} {M : ℝ}
     (hM : ∀ n, |(P n).current 0| ≤ M) : Equicontinuous (fun n => (P n).u) := by
   obtain ⟨C,hC,H⟩ := obstacle_gradient_bound
   intro x
@@ -125,7 +129,7 @@ theorem weakLap_graph_limit {u : ℕ → ℂ → ℝ} {g h : ℕ → ℝ → ℝ
   filter_upwards with n
   simpa only [V,A,setIntegral_univ,he] using (H n φ hφ).symm
 
-private theorem graph_subseq {L : ℝ≥0} {g : ℕ → ℝ → ℝ} (hg : ∀ n, LipschitzWith L (g n))
+theorem graph_subseq {L : ℝ≥0} {g : ℕ → ℝ → ℝ} (hg : ∀ n, LipschitzWith L (g n))
     {M : ℝ} (hb : ∀ n, |g n 0| ≤ M) :
     ∃ (q : ℝ → ℝ) (σ : ℕ → ℕ), StrictMono σ ∧ TendstoLocallyUniformly (g ∘ σ) q atTop := by
   apply locally_uniform_subsequence _ (fun x => ⟨M+L*|x|,fun n => graph_value_bound (hg n) (hb n) x⟩)

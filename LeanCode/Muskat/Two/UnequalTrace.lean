@@ -1,5 +1,9 @@
-import Muskat.Two.EnergyTime
-import Muskat.Two.TimeMoments
+module
+
+public import Muskat.Two.EnergyTime
+public import Muskat.Two.TimeMoments
+
+@[expose] public section
 
 /-! The physical graph law on arbitrary compact bounded-energy time
 subintervals of an unequal-viscosity flow, including one-sided endpoints. -/

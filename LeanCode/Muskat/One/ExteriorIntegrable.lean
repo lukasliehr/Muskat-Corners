@@ -1,7 +1,11 @@
-import Muskat.One.ExteriorPoincare
-import Muskat.One.ExteriorCross
-import Muskat.Analysis.UnclippedGreen
-import Muskat.Analysis.BoundedTest
+module
+
+public import Muskat.One.ExteriorPoincare
+public import Muskat.One.ExteriorCross
+public import Muskat.Analysis.UnclippedGreen
+public import Muskat.Analysis.BoundedTest
+
+@[expose] public section
 
 /-! Fixed-pin integrability of the reflected weighted energy, the Green error and the bottom trace. -/
 

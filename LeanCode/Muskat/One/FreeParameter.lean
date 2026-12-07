@@ -1,6 +1,10 @@
-import Muskat.Analysis.SchwarzReflection
-import Muskat.Analysis.BoundaryDerivative
-import Muskat.One.ReleasedGraph
+module
+
+public import Muskat.Analysis.SchwarzReflection
+public import Muskat.Analysis.BoundaryDerivative
+public import Muskat.One.ReleasedGraph
+
+@[expose] public section
 
 /-! # Analyticity of the free graph from a boundary parametrization -/
 

@@ -1,5 +1,9 @@
-import Muskat.One.ArcSizes
-import Muskat.One.SampleComparison
+module
+
+public import Muskat.One.ArcSizes
+public import Muskat.One.SampleComparison
+
+@[expose] public section
 
 /-! Scale-relative distortion throughout a closed parameter half-disk. -/
 
@@ -12,7 +16,7 @@ namespace Muskat.Proof.CornerChart
 
 variable {g : ℝ → ℝ} {x₀ : ℝ} (C : CornerChart g x₀)
 
-private theorem half_power_bounds (p : ℝ) :
+theorem half_power_bounds (p : ℝ) :
     ∃ k > 0, ∃ K > 0, ∀ t ∈ Icc (1/2 : ℝ) 1, k ≤ t^p ∧ t^p ≤ K := by
   let I := Icc (1/2 : ℝ) 1
   have hc : ContinuousOn (fun t : ℝ => t^p) I :=

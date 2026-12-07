@@ -1,4 +1,8 @@
-import Muskat.Two.GraphMoment
+module
+
+public import Muskat.Two.GraphMoment
+
+@[expose] public section
 
 /-! Integration of the weak graph law, including both endpoints of the
 time interval. -/
@@ -12,14 +16,14 @@ open scoped Topology ContDiff
 
 namespace Muskat.Two
 
-private def timeWindow (s u N t : ℝ) :=
+def timeWindow (s u N t : ℝ) :=
   Real.smoothTransition (N*(t-s)) - Real.smoothTransition (N*(t-u))
 
-private theorem timeWindow_smooth (s u N : ℝ) : ContDiff ℝ ∞ (timeWindow s u N) :=
+theorem timeWindow_smooth (s u N : ℝ) : ContDiff ℝ ∞ (timeWindow s u N) :=
   (Real.smoothTransition.contDiff.comp (contDiff_const.mul (contDiff_id.sub contDiff_const))).sub
     (Real.smoothTransition.contDiff.comp (contDiff_const.mul (contDiff_id.sub contDiff_const)))
 
-private theorem timeWindow_deriv (s u N t : ℝ) :
+theorem timeWindow_deriv (s u N t : ℝ) :
     deriv (timeWindow s u N) t =
       N*transitionDensity (N*(t-s)) - N*transitionDensity (N*(t-u)) := by
   have hd (a : ℝ) : HasDerivAt (fun v => Real.smoothTransition (N*(v-a))) (N*transitionDensity (N*(t-a))) t := by
@@ -28,7 +32,7 @@ private theorem timeWindow_deriv (s u N t : ℝ) :
     simpa only [id,Function.comp_def,mul_one,transitionDensity,mul_comm (deriv _ _)] using hh
   exact ((hd s).sub (hd u)).deriv
 
-private theorem timeWindow_support {s u N : ℝ} (hsu : s ≤ u) (hN : 0 < N) :
+theorem timeWindow_support {s u N : ℝ} (hsu : s ≤ u) (hN : 0 < N) :
     tsupport (timeWindow s u N) ⊆ Icc s (u+1/N) := by
   apply closure_minimal _ isClosed_Icc
   intro t ht
@@ -44,7 +48,7 @@ private theorem timeWindow_support {s u N : ℝ} (hsu : s ≤ u) (hN : 0 < N) :
     have h₂ : 1 ≤ N*(t-s) := by nlinarith
     exact ht (by simp [timeWindow,Real.smoothTransition.one_of_one_le h₁,Real.smoothTransition.one_of_one_le h₂])
 
-private theorem shiftedDensity_tendsto {F : ℝ → ℝ} (hF : Continuous F)
+theorem shiftedDensity_tendsto {F : ℝ → ℝ} (hF : Continuous F)
     {C : ℝ} (hC : ∀ t, ‖F t‖ ≤ C) (s : ℝ) :
     Tendsto (fun n : ℕ => ∫ t : ℝ, ((n+1:ℝ)*transitionDensity ((n+1:ℝ)*(t-s)))*F t) atTop (𝓝 (F s)) := by
   let R (n : ℕ) : ℝ := n+1
@@ -79,7 +83,7 @@ private theorem shiftedDensity_tendsto {F : ℝ → ℝ} (hF : Continuous F)
   simp_rw [he]
   simpa only [integral_mul_const,transitionDensity_integral,one_mul] using ht
 
-private theorem window_tendsto_indicator (s u t : ℝ) (hsu : s ≤ u) :
+theorem window_tendsto_indicator (s u t : ℝ) (hsu : s ≤ u) :
     Tendsto (fun n : ℕ => timeWindow s u (n+1) t) atTop (𝓝 ((Ioc s u).indicator (fun _ => (1:ℝ)) t)) := by
   have hh (v : ℝ) : ∀ᶠ n : ℕ in atTop, Real.smoothTransition ((n+1 : ℝ)*(t-v)) =
       (if v < t then 1 else 0) := by
@@ -100,7 +104,7 @@ private theorem window_tendsto_indicator (s u t : ℝ) (hsu : s ≤ u) :
 
 /-- A continuous height moment with the weak derivative −G has the
 integrated flux law throughout the open interval. -/
-private theorem window_integral_law {a b : ℝ} {F G : ℝ → ℝ}
+theorem window_integral_law {a b : ℝ} {F G : ℝ → ℝ}
     (hF : Continuous F) (hG : Continuous G) {C : ℝ} (hC : ∀ t, ‖F t‖ ≤ C)
     (hweak : ∀ τ : ℝ → ℝ, IsTestOn (interior (Icc a b)) τ →
       (∫ t, deriv τ t *F t) = ∫ t, τ t *G t)

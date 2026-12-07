@@ -1,6 +1,10 @@
-import Muskat.One.ExteriorCollar
-import Muskat.One.PinRemoval
-import Muskat.Analysis.Submean
+module
+
+public import Muskat.One.ExteriorCollar
+public import Muskat.One.PinRemoval
+public import Muskat.Analysis.Submean
+
+@[expose] public section
 
 /-! The fixed cap and the exterior collar for the actual variational disk obstacle. -/
 

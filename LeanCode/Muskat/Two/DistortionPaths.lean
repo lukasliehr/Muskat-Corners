@@ -1,4 +1,8 @@
-import Muskat.Analysis.RadialDegree
+module
+
+public import Muskat.Analysis.RadialDegree
+
+@[expose] public section
 
 /-! # The two crossing continua in the weak quasisymmetry estimate -/
 

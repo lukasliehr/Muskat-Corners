@@ -1,4 +1,8 @@
-import Muskat.One.BlowupCompact
+module
+
+public import Muskat.One.BlowupCompact
+
+@[expose] public section
 
 /-! # The initial cone and contact blow-up subsequences -/
 

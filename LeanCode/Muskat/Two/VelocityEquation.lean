@@ -1,5 +1,9 @@
-import Muskat.Two.Darcy
-import Muskat.Analysis.GreenIdentity
+module
+
+public import Muskat.Two.Darcy
+public import Muskat.Analysis.GreenIdentity
+
+@[expose] public section
 
 /-! The div-curl system and the component Poisson equations for the given
 velocity in equal viscosity. All derivatives are paired against global tests. -/
@@ -97,7 +101,7 @@ theorem mixedPartials {φ : ℂ → ℝ} (hφ : IsTestOn univ φ) (v w : ℂ) :
   change fderiv ℝ (fun y => fderiv ℝ φ y w) z v = fderiv ℝ (fun y => fderiv ℝ φ y v) z w
   simp only [fderiv_clm_apply hd (differentiableAt_const _)]
   simp
-  exact hφ.1.contDiffAt.isSymmSndFDerivAt (by simp; decide) _ _
+  exact hφ.1.contDiffAt.isSymmSndFDerivAt (by simp) _ _
 
 /-- Elimination of the divergence and curl gives the two component Poisson
 equations of the supplied equal-viscosity velocity. -/

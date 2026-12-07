@@ -1,4 +1,8 @@
-import Muskat.Two.AngularRadial
+module
+
+public import Muskat.Two.AngularRadial
+
+@[expose] public section
 
 /-! # Elimination of singular modes and high-degree modes by growth -/
 

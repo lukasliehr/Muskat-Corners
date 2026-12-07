@@ -1,5 +1,9 @@
-import Muskat.Analysis.Weak
-import Muskat.Analysis.Halfplane
+module
+
+public import Muskat.Analysis.Weak
+public import Muskat.Analysis.Halfplane
+
+@[expose] public section
 
 /-! Mollification of weak subsolutions and the maximum principle. -/
 
@@ -46,17 +50,17 @@ theorem laplacian_nonpos_at_localMax {u : ℂ → ℝ} {a : ℂ} (hu : ContDiffA
   simpa [laplacian_eq_iteratedFDeriv_complexPlane, iteratedFDeriv_two_apply] using
     add_nonpos (hessian_nonpos_at_localMax hu hm 1) (hessian_nonpos_at_localMax hu hm Complex.I)
 
-private def directional (v : ℂ) (k : ℂ → ℝ) (x : ℂ) := fderiv ℝ k x v
+def directional (v : ℂ) (k : ℂ → ℝ) (x : ℂ) := fderiv ℝ k x v
 
-private theorem directional_contDiff {k : ℂ → ℝ} (hk : ContDiff ℝ 2 k) (v : ℂ) :
+theorem directional_contDiff {k : ℂ → ℝ} (hk : ContDiff ℝ 2 k) (v : ℂ) :
     ContDiff ℝ 1 (directional v k) :=
   (ContinuousLinearMap.apply ℝ ℝ v).contDiff.comp (hk.fderiv_right (by norm_num))
 
-private theorem directional_support {k : ℂ → ℝ} (hc : HasCompactSupport k) (v : ℂ) :
+theorem directional_support {k : ℂ → ℝ} (hc : HasCompactSupport k) (v : ℂ) :
     HasCompactSupport (directional v k) :=
   (hc.fderiv ℝ).comp_left (g := ContinuousLinearMap.apply ℝ ℝ v) (map_zero _)
 
-private theorem directional_convolution {u k : ℂ → ℝ} (hu : LocallyIntegrable u)
+theorem directional_convolution {u k : ℂ → ℝ} (hu : LocallyIntegrable u)
     (hk : ContDiff ℝ 1 k) (hc : HasCompactSupport k) (v : ℂ) :
     directional v (u ⋆[lsmul ℝ ℝ] k) = u ⋆[lsmul ℝ ℝ] directional v k := by
   let L := lsmul ℝ ℝ (E := ℝ)
@@ -66,14 +70,14 @@ private theorem directional_convolution {u k : ℂ → ℝ} (hu : LocallyIntegra
     (hk.continuous_fderiv one_ne_zero) x
   exact ContinuousLinearMap.integral_apply hi v
 
-private theorem directional_two {k : ℂ → ℝ} (hk : ContDiffAt ℝ 2 k x) (v : ℂ) :
+theorem directional_two {k : ℂ → ℝ} (hk : ContDiffAt ℝ 2 k x) (v : ℂ) :
     directional v (directional v k) x = fderiv ℝ (fderiv ℝ k) x v v := by
   have hd := (hk.fderiv_right (m := 1) (by norm_num)).differentiableAt one_ne_zero
   have H := ((ContinuousLinearMap.apply ℝ ℝ v).hasFDerivAt.comp x hd.hasFDerivAt).fderiv
   have Hv := congrArg (fun A : ℂ →L[ℝ] ℝ => A v) H
   exact Hv
 
-private theorem laplacian_directional {k : ℂ → ℝ} (hk : ContDiffAt ℝ 2 k x) :
+theorem laplacian_directional {k : ℂ → ℝ} (hk : ContDiffAt ℝ 2 k x) :
     (Δ k) x = directional 1 (directional 1 k) x +
       directional Complex.I (directional Complex.I k) x := by
   simp [laplacian_eq_iteratedFDeriv_complexPlane, iteratedFDeriv_two_apply, directional_two hk]

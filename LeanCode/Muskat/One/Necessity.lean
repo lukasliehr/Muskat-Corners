@@ -1,5 +1,9 @@
-import Muskat.One.Reciprocal
-import Muskat.One.ReleasedAnalytic
+module
+
+public import Muskat.One.Reciprocal
+public import Muskat.One.ReleasedAnalytic
+
+@[expose] public section
 
 /-! Positive-time contact forces the initial pressure accumulation to be finite. -/
 

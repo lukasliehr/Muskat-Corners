@@ -1,5 +1,9 @@
-import Muskat.One.PinDomain
-import Muskat.One.EnergyBoundary
+module
+
+public import Muskat.One.PinDomain
+public import Muskat.One.EnergyBoundary
+
+@[expose] public section
 
 /-! # Boundary barriers on the punctured disk -/
 
@@ -27,9 +31,9 @@ theorem weakSubharmonic_of_ordered_sources {U : Set ℂ} (hU : IsOpen U) {f g h 
 theorem weakLap_neg {U : Set ℂ} {u h : ℂ → ℝ} (hu : WeakLap U u h) : WeakLap U (-u) (-h) := by
   simpa only [neg_one_smul] using hu.smul (-1)
 
-private def logRise (e s : ℝ) (z : ℂ) := s/(Real.log (5/2)-Real.log e)*(Real.log ‖z‖-Real.log e)
+def logRise (e s : ℝ) (z : ℂ) := s/(Real.log (5/2)-Real.log e)*(Real.log ‖z‖-Real.log e)
 
-private theorem logRise_harmonic (e s : ℝ) : HarmonicOnNhd (logRise e s) ({0}ᶜ : Set ℂ) := by
+theorem logRise_harmonic (e s : ℝ) : HarmonicOnNhd (logRise e s) ({0}ᶜ : Set ℂ) := by
   intro z hz
   exact (((AnalyticAt.harmonicAt_log_norm (f := fun z : ℂ => z) analyticAt_id hz).sub (harmonicAt_const _)).const_smul
     (c := s/(Real.log (5/2)-Real.log e)))

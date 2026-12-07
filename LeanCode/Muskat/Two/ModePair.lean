@@ -1,4 +1,8 @@
-import Muskat.Two.ModeFraction
+module
+
+public import Muskat.Two.ModeFraction
+
+@[expose] public section
 
 /-! Extracting the two possible cone coefficients by two evaluations on the right ray. -/
 

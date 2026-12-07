@@ -1,4 +1,8 @@
-import Muskat.One.Increments
+module
+
+public import Muskat.One.Increments
+
+@[expose] public section
 
 /-! # Spatial cone monotonicity and the preserved Lipschitz bound -/
 

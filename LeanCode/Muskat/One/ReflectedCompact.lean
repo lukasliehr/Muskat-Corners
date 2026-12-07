@@ -1,5 +1,9 @@
-import Muskat.One.ExteriorArea
-import Muskat.One.PinnedSections
+module
+
+public import Muskat.One.ExteriorArea
+public import Muskat.One.PinnedSections
+
+@[expose] public section
 
 /-! Compact controls for a fixed pin, used in the two Green limit passages. -/
 

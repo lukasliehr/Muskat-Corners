@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! # A smooth contraction whose fixed set is a closed interval -/
 
@@ -66,7 +70,7 @@ theorem smoothClip_fixed {s : ℝ} (hs : 0 ≤ s) (x : ℝ) : smoothClip s x = x
     rw [transitionPrimitive_zero (sub_nonpos.mpr hy),transitionPrimitive_zero (neg_nonpos.mpr hx)]
     ring
 
-private theorem smoothClip_deriv (s x : ℝ) : HasDerivAt (smoothClip s)
+theorem smoothClip_deriv (s x : ℝ) : HasDerivAt (smoothClip s)
     (1-smoothTransition (x-s)-smoothTransition (-x)) x := by
   have H := ((hasDerivAt_id x).sub ((transitionPrimitive_deriv (x-s)).comp x ((hasDerivAt_id x).sub_const s))).add
     ((transitionPrimitive_deriv (-x)).comp x (hasDerivAt_id x).neg)

@@ -1,4 +1,8 @@
-import Muskat.Analysis.Halfplane
+module
+
+public import Muskat.Analysis.Halfplane
+
+@[expose] public section
 
 /-! A scale-independent completion and a uniform lower bound on the comparison circle. -/
 

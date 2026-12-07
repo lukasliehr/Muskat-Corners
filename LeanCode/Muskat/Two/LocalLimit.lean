@@ -1,4 +1,8 @@
-import Muskat.Two.LocalMollifier
+module
+
+public import Muskat.Two.LocalMollifier
+
+@[expose] public section
 
 /-! Reconstruction of a single representative from a sequence Cauchy in L²
 on every closed disk. -/

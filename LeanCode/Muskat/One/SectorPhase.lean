@@ -1,4 +1,8 @@
-import Muskat.One.ChartPhase
+module
+
+public import Muskat.One.ChartPhase
+
+@[expose] public section
 
 /-! Uniform angular control for the images of entire parameter rays. -/
 

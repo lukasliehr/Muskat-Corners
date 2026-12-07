@@ -1,6 +1,10 @@
-import Muskat.One.ExteriorArea
-import Muskat.One.PinnedSections
-import Muskat.One.BlowupData
+module
+
+public import Muskat.One.ExteriorArea
+public import Muskat.One.PinnedSections
+public import Muskat.One.BlowupData
+
+@[expose] public section
 
 /-! The weighted exterior area controls the actual edge stretching cost on the inner diameter. -/
 
@@ -11,20 +15,20 @@ open scoped Topology ContDiff NNReal ENNReal ComplexConjugate
 
 namespace Muskat.Proof.CornerChart
 
-private def physicalWeight {g : ℝ → ℝ} {x₀ : ℝ} (D : CornerChart g x₀) (hg : Continuous g)
+def physicalWeight {g : ℝ → ℝ} {x₀ : ℝ} (D : CornerChart g x₀) (hg : Continuous g)
     {a : ℝ} (ha : 0 < a) (V : ℂ → ℝ) (p : ℂ) : ℝ≥0∞ :=
   let E := D.reflectedEquiv hg
   (E '' exteriorRect a).indicator (fun z => ENNReal.ofReal ((exteriorWeight ha (E.symm z))^2 *
     (gradientPair V V z + V z))) p
 
-private theorem physicalWeight_measurable {g : ℝ → ℝ} {x₀ : ℝ} (D : CornerChart g x₀) (hg : Continuous g)
+theorem physicalWeight_measurable {g : ℝ → ℝ} {x₀ : ℝ} (D : CornerChart g x₀) (hg : Continuous g)
     {a : ℝ} (ha : 0 < a) {V : ℂ → ℝ} (hv : Measurable V) : Measurable (physicalWeight D hg ha V) := by
   let E := D.reflectedEquiv hg
   exact (((((exteriorWeight_measurable ha).comp E.symm.continuous.measurable).pow_const 2).mul
     ((gradientPair_measurable V).add hv)).ennreal_ofReal).indicator
     (E.toMeasurableEquiv.measurableEmbedding.measurableSet_image.mpr (measurableSet_exteriorRect a))
 
-private theorem physicalWeight_on_chart {g : ℝ → ℝ} {x₀ : ℝ} (D : CornerChart g x₀) (hg : Continuous g)
+theorem physicalWeight_on_chart {g : ℝ → ℝ} {x₀ : ℝ} (D : CornerChart g x₀) (hg : Continuous g)
     {a : ℝ} (ha : 0 < a) (V : ℂ → ℝ) {w : ℂ} (hw : w ∈ exteriorRect a) :
     physicalWeight D hg ha V (D.reflectedMap w) =
       ENNReal.ofReal ((exteriorWeight ha w)^2 * (gradientPair V V (D.reflectedMap w) + V (D.reflectedMap w))) := by
@@ -32,7 +36,7 @@ private theorem physicalWeight_on_chart {g : ℝ → ℝ} {x₀ : ℝ} (D : Corn
   change (E '' exteriorRect a).indicator (fun z => ENNReal.ofReal ((exteriorWeight ha (E.symm z))^2*(gradientPair V V z+V z))) (E w) = _
   rw [indicator_of_mem (mem_image_of_mem E hw),E.symm_apply_apply]; rfl
 
-private theorem area_eq_physicalWeight {g : ℝ → ℝ} {x₀ : ℝ} (C : CornerChart g x₀) {y a : ℝ}
+theorem area_eq_physicalWeight {g : ℝ → ℝ} {x₀ : ℝ} (C : CornerChart g x₀) {y a : ℝ}
     (hy : 0 < y) (ha : 0 < a) {L : ℝ≥0} (hg : LipschitzWith L g) (V : ℂ → ℝ) :
     let G := rescaleGraph g (C.F 0) (C.rayRadius y)
     let hG : LipschitzWith L G := rescale_lipschitz hg _ (C.rayRadius_positive hy)

@@ -1,5 +1,9 @@
-import Muskat.Two.Basic
-import Muskat.Two.Darcy
+module
+
+public import Muskat.Two.Basic
+public import Muskat.Two.Darcy
+
+@[expose] public section
 
 /-! Compact, separated classes of approximate corners on a fixed scale. -/
 

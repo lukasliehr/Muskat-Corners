@@ -1,4 +1,8 @@
-import Muskat.Two.AngularPolynomial
+module
+
+public import Muskat.Two.AngularPolynomial
+
+@[expose] public section
 
 /-! # Recovery of the conjugate and the full finite homogeneous expansion -/
 
@@ -29,21 +33,21 @@ theorem theta_range : Set.range (fun x : I => C.theta x) = Icc (-C.lowerAngle) (
 namespace LogSolution
 variable {C} (S : C.LogSolution)
 
-private theorem analytic_term (d c : ℝ) (A : ℂ) : Differentiable ℂ (fun z : ℂ => (c:ℂ)*A*Complex.exp ((d:ℂ)*z)) := by
+theorem analytic_term (d c : ℝ) (A : ℂ) : Differentiable ℂ (fun z : ℂ => (c:ℂ)*A*Complex.exp ((d:ℂ)*z)) := by
   fun_prop
 
-private theorem exp_split (d t θ : ℝ) :
+theorem exp_split (d t θ : ℝ) :
     Complex.exp ((d:ℂ)*logPoint t θ) = (Real.exp (d*t):ℂ)*unitPhase (d*θ) := by
   rw [Complex.ofReal_exp,unitPhase,← Complex.exp_add]
   congr 1;simp [logPoint];ring
 
-private theorem analytic_term_at (m c k t θ : ℝ) (A : ℂ) :
+theorem analytic_term_at (m c k t θ : ℝ) (A : ℂ) :
     stretch m ((c:ℂ)*A*Complex.exp ((k:ℂ)*logPoint t θ)) =
       (Real.exp (k*t)*c) • arc m k A θ := by
   rw [exp_split,arc,← stretch_real_smul];congr 1
   simp [Complex.real_smul];ring
 
-private theorem on_closed_strip (l r : ℝ) (hlr : l<r) (m : ℝ) (hm : m ≠ 0) (A : C.Index → ℂ)
+theorem on_closed_strip (l r : ℝ) (hlr : l<r) (m : ℝ) (hm : m ≠ 0) (A : C.Index → ℂ)
     (hd : DifferentiableOn ℂ (fun z => stretch m⁻¹ (S.value z)) {z|z.im ∈ Ioo l r})
     (hl : Icc l r ⊆ Icc (-C.lowerAngle) (2*π-C.lowerAngle))
     (hval : ∀ i θ, θ ∈ Icc l r → (C.transfer i).value θ=arc m (C.frequency i) (A i) θ)

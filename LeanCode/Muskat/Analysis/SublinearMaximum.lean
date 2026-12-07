@@ -1,4 +1,8 @@
-import Muskat.Analysis.Comparison
+module
+
+public import Muskat.Analysis.Comparison
+
+@[expose] public section
 
 /-! # Maximum principle in a sublinear graph envelope
 
@@ -15,19 +19,19 @@ open scoped ContDiff Laplacian Topology
 
 namespace Muskat.Proof
 
-private def cap (v : ℂ) : ℝ := 4/4096 - 2*v.im + (v^2).re
+def cap (v : ℂ) : ℝ := 4/4096 - 2*v.im + (v^2).re
 
-private theorem cap_formula (v : ℂ) : cap v = 4/4096-2*v.im+v.re^2-v.im^2 := by
+theorem cap_formula (v : ℂ) : cap v = 4/4096-2*v.im+v.re^2-v.im^2 := by
   simp [cap,pow_two,Complex.mul_re]; ring
 
-private theorem cap_nonneg {v : ℂ} (hv : ‖v‖ ≤ 1) (hi : v.im ≤ 1/4096) : 0 ≤ cap v := by
+theorem cap_nonneg {v : ℂ} (hv : ‖v‖ ≤ 1) (hi : v.im ≤ 1/4096) : 0 ≤ cap v := by
   have him := (abs_le.mp (v.abs_im_le_norm.trans hv)).1
   rw [cap_formula]
   rcases le_or_gt v.im 0 with h | h
   · nlinarith [mul_nonpos_of_nonneg_of_nonpos (show 0 ≤ v.im+1 by linarith) h,sq_nonneg v.re]
   · nlinarith [mul_nonneg h.le (show 0 ≤ 1-v.im by linarith),sq_nonneg v.re]
 
-private theorem cap_outer {v : ℂ} (hv : ‖v‖ = 1) (hi : v.im ≤ 1/4096) : 1 ≤ cap v := by
+theorem cap_outer {v : ℂ} (hv : ‖v‖ = 1) (hi : v.im ≤ 1/4096) : 1 ≤ cap v := by
   have he := Complex.sq_norm v
   rw [hv,Complex.normSq_apply] at he
   have him := (abs_le.mp (v.abs_im_le_norm.trans hv.le)).1
@@ -36,7 +40,7 @@ private theorem cap_outer {v : ℂ} (hv : ‖v‖ = 1) (hi : v.im ≤ 1/4096) : 
   · nlinarith [mul_nonpos_of_nonneg_of_nonpos (show 0 ≤ v.im+1 by linarith) h]
   · nlinarith [mul_nonneg h.le (show 0 ≤ 1-v.im by linarith)]
 
-private theorem cap_inner {v : ℂ} (hv : ‖v‖ ≤ 1/4096) : cap v ≤ 1/512 := by
+theorem cap_inner {v : ℂ} (hv : ‖v‖ ≤ 1/4096) : cap v ≤ 1/512 := by
   have h := (abs_le.mp (v.abs_im_le_norm.trans hv)).1
   have he := sq_le_sq.mpr (by simpa using v.abs_re_le_norm.trans hv : |v.re| ≤ |(1/4096:ℝ)|)
   rw [cap_formula]

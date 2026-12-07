@@ -1,5 +1,9 @@
-import Muskat.One.TracePoisson
-import Muskat.Analysis.HalfDiskBarrier
+module
+
+public import Muskat.One.TracePoisson
+public import Muskat.Analysis.HalfDiskBarrier
+
+@[expose] public section
 
 /-! # Poisson recovery from the nearby trace and its weighted far tail -/
 

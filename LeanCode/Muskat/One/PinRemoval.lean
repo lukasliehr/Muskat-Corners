@@ -1,4 +1,8 @@
-import Muskat.One.ObstacleComparison
+module
+
+public import Muskat.One.ObstacleComparison
+
+@[expose] public section
 
 /-! # Removal of the central pin by a logarithmic comparison -/
 
@@ -11,7 +15,7 @@ namespace Muskat.Proof
 /-- The area load of the completed domain. Only the part in the outer disk
 is used by the variational problem. -/
 def capSource (D : Set ℂ) (hD : MeasurableSet D) : RealField :=
-  (memLp_indicator_const (μ := volume) 2 (measurableSet_ball.diff hD) (1:ℝ)
+  (memLp_indicator_const (μ := volume) 2 (measurableSet_ball.diff hD).nullMeasurableSet (1:ℝ)
     (Or.inr (measure_ne_top_of_subset (s := ball (0:ℂ) (5/2)) sdiff_subset
       (measure_ball_lt_top.ne)))).toLp ((ball 0 (5/2) \ D).indicator fun _ => 1)
 

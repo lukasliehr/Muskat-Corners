@@ -1,5 +1,9 @@
-import Muskat.One.PinRemoval
-import Muskat.Analysis.HalfDiskBarrier
+module
+
+public import Muskat.One.PinRemoval
+public import Muskat.Analysis.HalfDiskBarrier
+
+@[expose] public section
 
 /-! # Local gradient control for pinned obstacles with a bounded source -/
 

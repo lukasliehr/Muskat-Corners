@@ -1,4 +1,8 @@
-import Muskat.Analysis.HalfplanePoisson
+module
+
+public import Muskat.Analysis.HalfplanePoisson
+
+@[expose] public section
 
 /-! A local estimate of the boundary integral of a positive harmonic function. -/
 

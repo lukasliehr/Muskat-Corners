@@ -1,18 +1,14 @@
-import Muskat.One.ExteriorAssembly
-import Muskat.One.Criterion
-import Muskat.One.LoadConclusions
-import Muskat.One.Rigidity
-import Muskat.One.ReleaseTests
-import Muskat.One.WaitingAngle
-import Muskat.One.ChartHomeomorph
-import Muskat.Two.CornerTimes
-import Muskat.Two.EqualEvents
+module
+
+public import Muskat
+
+@[expose] public section
 
 /-! # Waiting and smoothing of Muskat corners
 
-The statements of `Showcase.lean` are proved in the order of `Results/results.pdf`. Their hypotheses
-use the definitions in `Muskat.Definitions`, reproduced in the standalone
-`Showcase.lean`. The proof of each statement uses the results in `LeanCode/Muskat`.
+The statements of `Challenge.lean` are proved in the order of `Results/results.pdf`. Their
+hypotheses use the definitions in `Muskat.Definitions`, which are those of `Challenge.lean`.
+The proof of each statement uses the results in `LeanCode/Muskat`.
 -/
 
 set_option autoImplicit false
@@ -21,7 +17,7 @@ open Set Filter MeasureTheory InnerProductSpace
 open scoped ENNReal NNReal Topology ContDiff Laplacian
 namespace Muskat
 
-private theorem exists_chart_and_estimate (S : OneFluid) {x₀ mL mR : ℝ}
+theorem exists_chart_and_estimate (S : OneFluid) {x₀ mL mR : ℝ}
     (hs : InitialSides (S.f 0) x₀ mL mR) :
     ∃ C : Proof.CornerChart (S.f 0) x₀, IsPressureCoordinate S x₀ C.F ∧ Nonempty (Proof.ContactEstimate S x₀ C.F) := by
   obtain ⟨C,hC⟩ := Proof.exists_normalized_cornerChart S x₀

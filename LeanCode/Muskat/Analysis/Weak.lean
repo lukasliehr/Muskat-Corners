@@ -1,4 +1,9 @@
-import Muskat.Definitions
+module
+
+public import Mathlib
+public import Muskat.Definitions
+
+@[expose] public section
 
 /-! Compact tests, weak Laplacians and the planar measure of a graph. -/
 
@@ -129,8 +134,11 @@ theorem tendsto_eLpNorm_indicator_below {f : ℕ → ℝ → ℝ} {g : ℝ → �
       simp [hn, ENNReal.zero_rpow_of_pos ht])
   · simp only [lintegral_zero] at hlim
     have H := (ENNReal.continuous_rpow_const (y := 1 / p.toReal)).continuousAt.tendsto.comp hlim
-    simpa [eLpNorm_eq_lintegral_rpow_enorm_toReal hp hpt, F, Function.comp_def,
-      ENNReal.zero_rpow_of_pos (inv_pos.mpr ht)] using H
+    have e (n : ℕ) := eLpNorm_eq_lintegral_rpow_enorm_toReal hp hpt
+      (hm n).aestronglyMeasurable (μ := volume.restrict K)
+    change Tendsto (fun n => eLpNorm (F n) p (volume.restrict K)) atTop (𝓝 0)
+    simp only [e]
+    simpa [F, Function.comp_def, ENNReal.zero_rpow_of_pos (inv_pos.mpr ht)] using H
   · filter_upwards with z
     by_cases hn : z ∈ below (f n) <;> by_cases hz : z ∈ below g <;> simp [F, hn, hz, ENNReal.zero_rpow_of_pos ht]
 

@@ -1,0 +1,22 @@
+Waiting and smoothing of Muskat corners
+
+This repository is licensed under the Apache License, Version 2.0. A copy of
+the license is in the file LICENSE.
+
+Three files are adapted from works by other authors, which are licensed under
+the Apache License, Version 2.0, as well.
+
+1. LeanCode/Muskat/Analysis/RiemannMapping.lean
+   LeanCode/Muskat/Analysis/DiscShift.lean
+
+   Copyright (c) 2025, 2026 Yury Kudryashov. All rights reserved.
+   Adapted from mathlib4 pull request 33505,
+   commit d43061d911b1aeae0788591da437a3b115098962.
+   https://github.com/leanprover-community/mathlib4/pull/33505
+
+2. LeanCode/Muskat/Analysis/Winding.lean
+
+   Copyright (c) 2026 Will (Ziang) Li. All rights reserved.
+   Adapted from NoWanderingDomains/Analysis/Winding/Basic.lean,
+   commit 0a6497b0cc9ed39a6a705bf013449635894b56d0.
+   https://github.com/will1491/no-wandering-domains

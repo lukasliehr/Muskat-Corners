@@ -1,5 +1,11 @@
-import Muskat.One.BlowupData
-import Muskat.One.Chart
+module
+
+public import Muskat.One.BlowupData
+public import Muskat.One.Chart
+
+import all Mathlib.Analysis.Complex.Poisson
+
+@[expose] public section
 
 /-! # Sublinear graph growth for an entire flat-initial profile
 
@@ -16,7 +22,7 @@ open scoped ContDiff Laplacian Topology NNReal
 
 namespace Muskat.Proof
 
-private theorem harmonic_disk_upper {u : ℂ → ℝ} {c z : ℂ} {R : ℝ} (hR : 0 < R)
+theorem harmonic_disk_upper {u : ℂ → ℝ} {c z : ℂ} {R : ℝ} (hR : 0 < R)
     (hu : HarmonicOnNhd u (closedBall c R)) (hn : ∀ w ∈ sphere c R, 0 ≤ u w)
     (hz : z ∈ ball c R) : u z ≤ (R+dist z c)/(R-dist z c)*u c := by
   let r := dist z c
@@ -106,7 +112,7 @@ theorem lower_halfplane_harnack {u : ℂ → ℝ} (hu : HarmonicOnNhd u {w | w.i
 the signed vertical difference from the line. -/
 def flatCoordinate (s a : ℝ) (z : ℂ) : ℂ := (1-(s:ℂ)*I)*(z-(a:ℂ)*I)
 
-private theorem flatCoordinate_ne (s : ℝ) : (1-(s:ℂ)*I) ≠ 0 := by
+theorem flatCoordinate_ne (s : ℝ) : (1-(s:ℂ)*I) ≠ 0 := by
   intro h; have H := congrArg Complex.re h; norm_num [Complex.mul_re] at H
 
 @[simp] theorem flatCoordinate_im (s a : ℝ) (z : ℂ) : (flatCoordinate s a z).im = z.im-a-s*z.re := by

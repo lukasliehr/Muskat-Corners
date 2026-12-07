@@ -1,4 +1,8 @@
-import Muskat.One.WeissDerivative
+module
+
+public import Muskat.One.WeissDerivative
+
+@[expose] public section
 
 /-! # Continuity and stationary values of the weighted Weiss energy -/
 
@@ -28,7 +32,7 @@ theorem compact_limit_bound {E F : Type*} [NormedAddCommGroup E] [ProperSpace E]
   rw [dist_eq_norm,norm_sub_rev] at H
   linarith [norm_le_norm_sub_add (f n x) (g x),hC x hx, le_abs_self C]
 
-private theorem loc_eval' {E F : Type*} [TopologicalSpace E] [PseudoMetricSpace F] {f : ℕ → E → F} {g : E → F}
+theorem loc_eval' {E F : Type*} [TopologicalSpace E] [PseudoMetricSpace F] {f : ℕ → E → F} {g : E → F}
     (h : TendstoLocallyUniformly f g atTop) (x : E) : Tendsto (fun n => f n x) atTop (𝓝 (g x)) :=
   (tendstoLocallyUniformlyOn_univ.mpr h).tendsto_at (mem_univ x)
 

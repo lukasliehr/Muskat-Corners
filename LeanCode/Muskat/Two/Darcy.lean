@@ -1,4 +1,8 @@
-import Muskat.Analysis.Weak
+module
+
+public import Muskat.Analysis.Weak
+
+@[expose] public section
 
 /-! Spatial Darcy and spacetime transport laws for the public two-fluid class. -/
 
@@ -32,10 +36,14 @@ theorem phaseValue_mul_memLp {g : ℝ → ℝ} (hg : Continuous g) (l u : ℝ)
     MemLp (fun z => phaseValue g l u z * v z) 2 ν := by
   classical
   have hm := (Proof.isOpen_below hg).measurableSet
-  have h := MemLp.piecewise hm ((hv.const_mul l).restrict _) ((hv.const_mul u).restrict _)
+  have h := MemLp.piecewise hm.nullMeasurableSet ((hv.const_mul l).restrict _) ((hv.const_mul u).restrict _)
   convert h using 1
   funext z
-  by_cases hz : z ∈ below g <;> simp_all [Set.piecewise, phaseValue, below]
+  by_cases hz : z ∈ below g
+  · have hz' : z.im < g z.re := hz
+    simp [Set.piecewise, phaseValue, hz, hz']
+  · have hz' : ¬ z.im < g z.re := hz
+    simp [Set.piecewise, phaseValue, hz, hz']
 
 /-- At each time there is one pressure with locally square integrable Darcy
 components. The three integral identities give its two weak derivatives and
@@ -92,7 +100,7 @@ theorem darcyCurl {I : Set ℝ} (S : TwoFluid I) {t : ℝ} (ht : t ∈ I)
   congr 1
   simp only [fderiv_clm_apply (hd.differentiable (by simp) z) (differentiableAt_const _)]
   simp
-  exact hφ.1.contDiffAt.isSymmSndFDerivAt (by simp; exact ENat.natCast_le_of_coe_top_le_withTop le_rfl 2) _ _
+  exact hφ.1.contDiffAt.isSymmSndFDerivAt (by simp) _ _
 
 /-- Each contribution to the spacetime transport test is an integrable function.
 Consequently the subgraph identity can be split into time and spatial moments. -/

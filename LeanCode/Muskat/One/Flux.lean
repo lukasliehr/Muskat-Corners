@@ -1,7 +1,11 @@
-import Muskat.Analysis.FluxMoment
-import Muskat.One.ShellWeights
-import Muskat.One.Gradient
-import Muskat.One.RayFormula
+module
+
+public import Muskat.Analysis.FluxMoment
+public import Muskat.One.ShellWeights
+public import Muskat.One.Gradient
+public import Muskat.One.RayFormula
+
+@[expose] public section
 
 /-! Compact pressure-shell flux bounds. -/
 
@@ -12,7 +16,7 @@ open scoped Topology ContDiff NNReal ENNReal
 
 namespace Muskat.Proof
 
-private theorem young_flux {a b w A l y : ℝ} (hA : 0 < A) (hl : 0 < l) (hy : 0 < y)
+theorem young_flux {a b w A l y : ℝ} (hA : 0 < A) (hl : 0 < l) (hy : 0 < y)
     (hh : a^2 ≤ A*w) :
     (1/y)*(a*b) ≤ (l/y^2)*w + (A/l)*b^2 := by
   field_simp
@@ -24,12 +28,12 @@ namespace CornerChart
 
 variable {g : ℝ → ℝ} {x₀ : ℝ} (C : CornerChart g x₀)
 
-private def inset (s x : ℝ) : ℂ := ⟨x,-s⟩
+def inset (s x : ℝ) : ℂ := ⟨x,-s⟩
 
-private theorem continuous_inset : Continuous (uncurry inset) :=
+theorem continuous_inset : Continuous (uncurry inset) :=
   Complex.equivRealProdCLM.symm.continuous.comp (continuous_snd.prodMk continuous_fst.neg)
 
-private theorem line_deriv {s : ℝ} (hs : 0 < s) (x : ℝ) :
+theorem line_deriv {s : ℝ} (hs : 0 < s) (x : ℝ) :
     HasDerivAt (fun t : ℝ => C.F (inset t x)) (-Complex.I*deriv C.F (inset s x)) s := by
   have he (t : ℝ) : inset t x = (x : ℂ) - (t : ℂ)*Complex.I := by apply Complex.ext <;> simp [inset]
   have hl : HasDerivAt (fun t : ℝ => inset t x) (-Complex.I) s := by
@@ -41,14 +45,14 @@ private theorem line_deriv {s : ℝ} (hs : 0 < s) (x : ℝ) :
 
 def shellMoment (W : ℂ → ℝ) (y s : ℝ) := ∫ x in Icc y (2*y), fluxTest y x * W (C.F (inset s x))
 
-private def fluxDensity (W : ℂ → ℝ) (y s x : ℝ) :=
+def fluxDensity (W : ℂ → ℝ) (y s x : ℝ) :=
   fluxTest y x * fderiv ℝ W (C.F (inset s x)) (-Complex.I*deriv C.F (inset s x))
 
-private theorem shellMoment_continuous {W : ℂ → ℝ} (hW : Continuous W) (y : ℝ) :
+theorem shellMoment_continuous {W : ℂ → ℝ} (hW : Continuous W) (y : ℝ) :
     Continuous (C.shellMoment W y) := continuous_parametric_integral_of_continuous
       ((fluxTest_continuous y).comp continuous_snd |>.mul (hW.comp (C.F.continuous.comp continuous_inset))) isCompact_Icc
 
-private theorem fluxDensity_continuous {W : ℂ → ℝ} (hW : ContDiff ℝ 1 W) (y : ℝ) :
+theorem fluxDensity_continuous {W : ℂ → ℝ} (hW : ContDiff ℝ 1 W) (y : ℝ) :
     ContinuousOn (uncurry (C.fluxDensity W y)) (Ioi 0 ×ˢ (univ : Set ℝ)) := by
   intro z hz
   have hci := continuous_inset.continuousAt (x := z)
@@ -57,7 +61,7 @@ private theorem fluxDensity_continuous {W : ℂ → ℝ} (hW : ContDiff ℝ 1 W)
   have hh := hf.clm_apply ((continuousAt_const (y := -Complex.I)).mul (hd.comp (f := uncurry inset) hci))
   exact (((fluxTest_continuous y).continuousAt.comp continuous_snd.continuousAt).mul hh).continuousWithinAt
 
-private theorem shellMoment_hasDerivAt {W : ℂ → ℝ} (hW : ContDiff ℝ 1 W) (y : ℝ) {s : ℝ} (hs : 0 < s) :
+theorem shellMoment_hasDerivAt {W : ℂ → ℝ} (hW : ContDiff ℝ 1 W) (y : ℝ) {s : ℝ} (hs : 0 < s) :
     HasDerivAt (C.shellMoment W y) (∫ x in Icc y (2*y), C.fluxDensity W y s x) s := by
   apply hasDerivAt_integral_compact_strip (f := fun s x => fluxTest y x * W (C.F (inset s x)))
     ((fluxTest_continuous y).comp continuous_snd |>.mul (hW.continuous.comp (C.F.continuous.comp continuous_inset)))
@@ -66,7 +70,7 @@ private theorem shellMoment_hasDerivAt {W : ℂ → ℝ} (hW : ContDiff ℝ 1 W)
   exact (((hW.differentiable one_ne_zero _).hasFDerivAt).comp_hasDerivAt t (C.line_deriv ht x)).const_mul _
 
 set_option maxHeartbeats 850000 in
-private theorem fluxDensity_upper {W : ℂ → ℝ} (hW : ContDiff ℝ 1 W) {A : ℝ} (hA : 0 < A)
+theorem fluxDensity_upper {W : ℂ → ℝ} (hW : ContDiff ℝ 1 W) {A : ℝ} (hA : 0 < A)
     (hgrad : ∀ z, ‖fderiv ℝ W z‖^2 ≤ A*W z) {y s l : ℝ} (hy : 0 < y) (hs : 0 < s) (hl : 0 < l) :
     (∫ x in Icc y (2*y), C.fluxDensity W y s x) ≤
       (l/y^2)*(∫ x in Icc y (2*y), W (C.F (inset s x))) +

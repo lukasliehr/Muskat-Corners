@@ -1,6 +1,10 @@
-import Muskat.Two.NoSelectorInterval
-import Muskat.Two.CoordinateAmplitude
-import Muskat.Two.Candidates
+module
+
+public import Muskat.Two.NoSelectorInterval
+public import Muskat.Two.CoordinateAmplitude
+public import Muskat.Two.Candidates
+
+@[expose] public section
 
 /-! Scale-normalized trace profiles and their closed flux classes. -/
 

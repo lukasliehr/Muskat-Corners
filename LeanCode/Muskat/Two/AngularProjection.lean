@@ -1,6 +1,10 @@
-import Muskat.Two.AngularRadialGrowth
-import Muskat.Two.AngularODE
-import Muskat.Two.AngularBasis
+module
+
+public import Muskat.Two.AngularRadialGrowth
+public import Muskat.Two.AngularODE
+public import Muskat.Two.AngularBasis
+
+@[expose] public section
 
 /-! # Scalar projections and their realization as weighted inner products -/
 

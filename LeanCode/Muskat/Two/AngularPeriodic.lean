@@ -1,5 +1,9 @@
-import Muskat.Two.AngularODE
-import Muskat.Two.AngularRadialGrowth
+module
+
+public import Muskat.Two.AngularODE
+public import Muskat.Two.AngularRadialGrowth
+
+@[expose] public section
 
 /-! # The real vector space of periodic two-arc transfer states -/
 

@@ -1,4 +1,8 @@
-import Muskat.One.ObstacleBounds
+module
+
+public import Muskat.One.ObstacleBounds
+
+@[expose] public section
 
 /-! # A weak maximum principle with a Dirichlet lift
 
@@ -13,9 +17,9 @@ open Set Filter MeasureTheory InnerProductSpace TopologicalSpace
 open scoped ENNReal NNReal Topology Distributions ContDiff Gradient
 namespace Muskat.Proof
 
-private abbrev GlobalTest := 𝓓((⊤ : Opens ℂ),ℝ)
+abbrev GlobalTest := 𝓓((⊤ : Opens ℂ),ℝ)
 
-private def positiveDirection {U : Opens ℂ} (l : GlobalTest)
+def positiveDirection {U : Opens ℂ} (l : GlobalTest)
     (hl : tsupport (transitionPrimitive ∘ l) ⊆ U) (φ : 𝓓(U,ℝ)) : 𝓓(U,ℝ) := by
   let f := l + extendTest φ
   have hc : HasCompactSupport (transitionPrimitive ∘ f) :=
@@ -32,7 +36,7 @@ private def positiveDirection {U : Opens ℂ} (l : GlobalTest)
   exact ⟨transitionPrimitive ∘ f,transitionPrimitive_smooth.comp f.contDiff,hc,
     hsup.trans (union_subset hl φ.tsupport_subset)⟩
 
-private theorem gradient_positiveDirection {U : Opens ℂ} (l : GlobalTest) (hl) (φ : 𝓓(U,ℝ)) (z : ℂ) :
+theorem gradient_positiveDirection {U : Opens ℂ} (l : GlobalTest) (hl) (φ : 𝓓(U,ℝ)) (z : ℂ) :
     ∇ (positiveDirection l hl φ : ℂ → ℝ) z =
       Real.smoothTransition ((l+extendTest φ) z) • ∇ (l+extendTest φ : GlobalTest) z := by
   let f := l+extendTest φ

@@ -1,6 +1,10 @@
-import Muskat.One.TraceHolder
-import Muskat.One.ScaledWeights
-import Muskat.One.PinFunctionals
+module
+
+public import Muskat.One.TraceHolder
+public import Muskat.One.ScaledWeights
+public import Muskat.One.PinFunctionals
+
+@[expose] public section
 
 /-! # The real scalar trace-cost inequality -/
 

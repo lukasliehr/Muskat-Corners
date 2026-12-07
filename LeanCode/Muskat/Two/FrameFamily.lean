@@ -1,4 +1,8 @@
-import Muskat.Two.FrameLaw
+module
+
+public import Muskat.Two.FrameLaw
+
+@[expose] public section
 
 /-! Scale-indexed moving centers and continuity of their rescaled graphs
 and flux moments, with the original relative time topology. -/

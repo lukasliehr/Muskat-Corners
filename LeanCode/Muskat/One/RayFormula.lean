@@ -1,7 +1,11 @@
-import Muskat.Analysis.PoissonRatio
-import Muskat.Analysis.Submean
-import Muskat.One.ChartHomeomorph
-import Muskat.One.Amplification
+module
+
+public import Muskat.Analysis.PoissonRatio
+public import Muskat.Analysis.Submean
+public import Muskat.One.ChartHomeomorph
+public import Muskat.One.Amplification
+
+@[expose] public section
 
 /-! # The Poisson formula along the canonical pressure ray -/
 

@@ -1,5 +1,9 @@
-import Muskat.One.GraphReflection
-import Muskat.Analysis.PlanarFlux
+module
+
+public import Muskat.One.GraphReflection
+public import Muskat.Analysis.PlanarFlux
+
+@[expose] public section
 
 /-! Classical pullback identities for the graph reflection, at smooth flank points. -/
 

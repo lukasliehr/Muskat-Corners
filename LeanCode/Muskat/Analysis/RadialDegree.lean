@@ -1,4 +1,8 @@
-import Muskat.Analysis.WindingIntegral
+module
+
+public import Muskat.Analysis.WindingIntegral
+
+@[expose] public section
 
 /-! # The radial area identity with prescribed boundary winding -/
 

@@ -1,5 +1,9 @@
-import Muskat.One.RadialScale
-import Muskat.One.Growth
+module
+
+public import Muskat.One.RadialScale
+public import Muskat.One.Growth
+
+@[expose] public section
 
 /-! # Waiting forces a right or acute initial opening -/
 

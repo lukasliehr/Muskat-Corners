@@ -1,4 +1,8 @@
-import Muskat.Two.CoordinateAmplitude
+module
+
+public import Muskat.Two.CoordinateAmplitude
+
+@[expose] public section
 
 /-! # Scale iteration for a weakly quasisymmetric plane homeomorphism -/
 

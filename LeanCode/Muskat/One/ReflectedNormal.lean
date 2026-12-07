@@ -1,6 +1,10 @@
-import Muskat.One.ExteriorArea
-import Muskat.One.PinnedSections
-import Muskat.One.PinnedFlux
+module
+
+public import Muskat.One.ExteriorArea
+public import Muskat.One.PinnedSections
+public import Muskat.One.PinnedFlux
+
+@[expose] public section
 
 /-! Identification of the reflected cofactor flux with the inward pressure-chart normal. -/
 

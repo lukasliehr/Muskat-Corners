@@ -1,5 +1,11 @@
-import Muskat.Analysis.Submean
-import Muskat.One.Spatial
+module
+
+public import Muskat.Analysis.Submean
+public import Muskat.One.Spatial
+
+import all Mathlib.Analysis.Complex.Poisson
+
+@[expose] public section
 
 /-! # Quadratic growth from contact and the local pressure-growth obstruction -/
 

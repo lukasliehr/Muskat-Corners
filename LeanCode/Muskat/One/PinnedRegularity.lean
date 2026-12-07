@@ -1,6 +1,10 @@
-import Muskat.One.ObstacleBounds
-import Muskat.One.ObstacleEquation
-import Muskat.Analysis.PoissonRegularity
+module
+
+public import Muskat.One.ObstacleBounds
+public import Muskat.One.ObstacleEquation
+public import Muskat.Analysis.PoissonRegularity
+
+@[expose] public section
 
 /-! # Regularity of the pinned and unpinned Poisson obstacles -/
 

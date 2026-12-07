@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 Yury Kudryashov. All rights reserved.
-Released under Apache 2.0, see THIRD_PARTY_LICENSE.txt.
+Released under Apache 2.0, see LICENSE and NOTICE.
 Authors: Yury Kudryashov
 Adapted from mathlib4 PR 33505, commit d43061d911b1aeae0788591da437a3b115098962.
 -/

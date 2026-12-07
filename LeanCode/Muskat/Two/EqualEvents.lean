@@ -1,5 +1,9 @@
-import Muskat.Two.SecondDifference
-import Muskat.Two.WedgeBend
+module
+
+public import Muskat.Two.SecondDifference
+public import Muskat.Two.WedgeBend
+
+@[expose] public section
 
 /-! Spacetime isolation of equal-viscosity finite-secant corners. -/
 
@@ -12,7 +16,7 @@ open scoped Topology ContDiff NNReal
 
 namespace Muskat.Two
 
-private theorem close_center_fit {a b : ℝ} {S : TwoFluid (Icc a b)} {t₀ : Icc a b} {x₀ : ℝ}
+theorem close_center_fit {a b : ℝ} {S : TwoFluid (Icc a b)} {t₀ : Icc a b} {x₀ : ℝ}
     (F : FrameFamily S t₀ x₀) {t y L ε ρ p q r : ℝ} (hr : 0 < r)
     (hf : FlankFits (S.f t) y L ε ρ p q) (he : 0 ≤ ε)
     (hd : |y-(F.center r t).re| < r/4) (hρ : 3*r ≤ ρ) :

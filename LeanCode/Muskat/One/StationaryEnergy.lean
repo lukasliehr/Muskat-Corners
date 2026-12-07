@@ -1,4 +1,8 @@
-import Muskat.One.WeissMismatch
+module
+
+public import Muskat.One.WeissMismatch
+
+@[expose] public section
 
 /-! # The finite stationary spectrum for corner blow-ups -/
 
@@ -10,7 +14,6 @@ open scoped ContDiff Laplacian Topology NNReal
 
 namespace Muskat.Proof
 
-private abbrev K : Set ℂ := closedBall 0 1
 
 theorem weissEnergy_zero (A : Set ℂ) : weissEnergy A 0 = 0 := by
   simp [weissEnergy,weissDensity,gradientPair,spatialD,Pi.zero_def]

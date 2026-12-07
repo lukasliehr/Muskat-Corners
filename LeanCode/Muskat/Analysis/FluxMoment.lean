@@ -1,4 +1,8 @@
-import Muskat.Analysis.FluxPairing
+module
+
+public import Muskat.Analysis.FluxPairing
+
+@[expose] public section
 
 /-! Local differentiation of the compact boundary moments used in shell comparison. -/
 

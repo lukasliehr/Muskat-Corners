@@ -1,5 +1,9 @@
-import Muskat.Two.WedgeSector
-import Muskat.Two.FrameLaw
+module
+
+public import Muskat.Two.WedgeSector
+public import Muskat.Two.FrameLaw
+
+@[expose] public section
 
 /-! A compact smooth test detecting the non-affine flank of the wedge stream. -/
 

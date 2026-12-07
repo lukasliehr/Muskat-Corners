@@ -1,6 +1,10 @@
-import Muskat.One.ReflectedNormal
-import Muskat.One.ReflectedCompact
-import Muskat.One.BlowupData
+module
+
+public import Muskat.One.ReflectedNormal
+public import Muskat.One.ReflectedCompact
+public import Muskat.One.BlowupData
+
+@[expose] public section
 
 /-! The lower edge limit of the physical cofactor flux in the exterior chart. -/
 

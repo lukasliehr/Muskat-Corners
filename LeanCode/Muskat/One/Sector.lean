@@ -1,4 +1,8 @@
-import Muskat.One.Growth
+module
+
+public import Muskat.One.Growth
+
+@[expose] public section
 
 /-! # Immediate release at differentiable graph points
 
@@ -17,7 +21,7 @@ open scoped ContDiff Laplacian Topology
 namespace Muskat.Proof
 
 /-- Real harmonic functions on the plane pull back along holomorphic maps. -/
-private theorem harmonic_pullback {p : ℂ → ℝ} {F : ℂ → ℂ} {x : ℂ}
+theorem harmonic_pullback {p : ℂ → ℝ} {F : ℂ → ℂ} {x : ℂ}
     (hp : HarmonicAt p (F x)) (hF : AnalyticAt ℂ F x) : HarmonicAt (p ∘ F) x := by
   obtain ⟨r, hr, hB⟩ := Metric.mem_nhds_iff.mp hp.eventually
   obtain ⟨P, hP, hEq⟩ := HarmonicOnNhd.exists_analyticOnNhd_ball_re_eq (fun y hy => hB hy)
@@ -27,24 +31,24 @@ private theorem harmonic_pullback {p : ℂ → ℝ} {F : ℂ → ℂ} {x : ℂ}
   filter_upwards [hF.continuousAt (ball_mem_nhds (F x) hr)] with y hy
   exact (hEq hy).symm
 
-private def sectorCore : Set ℂ := {w | 0 < w.re ∧ 3*w.im^2 < w.re^2}
-private def sectorClosed : Set ℂ := {w | 0 ≤ w.re ∧ 3*w.im^2 ≤ w.re^2}
+def sectorCore : Set ℂ := {w | 0 < w.re ∧ 3*w.im^2 < w.re^2}
+def sectorClosed : Set ℂ := {w | 0 ≤ w.re ∧ 3*w.im^2 ≤ w.re^2}
 
-private theorem core_open : IsOpen sectorCore :=
+theorem core_open : IsOpen sectorCore :=
   (isOpen_lt continuous_const Complex.continuous_re).inter
     (isOpen_lt (continuous_const.mul (Complex.continuous_im.pow 2)) (Complex.continuous_re.pow 2))
 
-private theorem closed_sector : IsClosed sectorClosed :=
+theorem closed_sector : IsClosed sectorClosed :=
   (isClosed_le continuous_const Complex.continuous_re).inter
     (isClosed_le (continuous_const.mul (Complex.continuous_im.pow 2)) (Complex.continuous_re.pow 2))
 
-private theorem core_subset : sectorCore ⊆ sectorClosed := fun _ h => ⟨h.1.le, h.2.le⟩
+theorem core_subset : sectorCore ⊆ sectorClosed := fun _ h => ⟨h.1.le, h.2.le⟩
 
-private theorem cube_real (w : ℂ) : (w^3).re = w.re * (w.re^2 - 3*w.im^2) := by
+theorem cube_real (w : ℂ) : (w^3).re = w.re * (w.re^2 - 3*w.im^2) := by
   simp [pow_succ, Complex.mul_re, Complex.mul_im]
   ring
 
-private theorem pos_cube_core {w : ℂ} (hw : w ∈ sectorClosed) (hp : 0 < (w^3).re) : w ∈ sectorCore := by
+theorem pos_cube_core {w : ℂ} (hw : w ∈ sectorClosed) (hp : 0 < (w^3).re) : w ∈ sectorCore := by
   rw [cube_real] at hp
   rcases mul_pos_iff.mp hp with h | h
   · exact ⟨h.1, sub_pos.mp h.2⟩

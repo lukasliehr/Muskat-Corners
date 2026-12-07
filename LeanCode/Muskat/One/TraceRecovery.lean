@@ -1,5 +1,9 @@
-import Muskat.One.PinLipschitz
-import Muskat.One.Trace
+module
+
+public import Muskat.One.PinLipschitz
+public import Muskat.One.Trace
+
+@[expose] public section
 
 /-! # Recovering the trace height from its integral -/
 

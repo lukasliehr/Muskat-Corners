@@ -1,4 +1,8 @@
-import Muskat.One.SampleComparison
+module
+
+public import Muskat.One.SampleComparison
+
+@[expose] public section
 
 /-! Equivalence of the vertical pressure accumulation and the inverse-square ray integral. -/
 
@@ -26,7 +30,7 @@ theorem finite_at_zero_iff_any_radius {f : ℝ → ℝ} (hf : ContinuousOn f (Io
   exact ((lintegral_mono_set hsub).trans (lintegral_union_le _ _ _)).trans_lt
     (ENNReal.add_lt_top.mpr ⟨hi,ha'⟩)
 
-private theorem compare_scaled_density {k K a A L r d y D v p : ℝ}
+theorem compare_scaled_density {k K a A L r d y D v p : ℝ}
     (hk : 0 < k) (hK : 0 < K) (ha : 0 < a) (hA : 0 < A) (hL : 0 < L)
     (hr : 0 < r) (hd : 0 < d) (hy : 0 < y) (hD : 0 < D) (hv : 0 < v)
     (hr₁ : k*(y*D) ≤ r) (hr₂ : r ≤ K*(y*D)) (hd₁ : d ≤ r) (hd₂ : r ≤ L*d)

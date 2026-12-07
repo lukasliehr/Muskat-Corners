@@ -1,5 +1,9 @@
-import Muskat.Two.FlatStream
-import Muskat.Two.ScaleDrift
+module
+
+public import Muskat.Two.FlatStream
+public import Muskat.Two.ScaleDrift
+
+@[expose] public section
 
 /-! Exact centered rescaling of the corrected stream. -/
 
@@ -12,7 +16,7 @@ open scoped Topology
 
 namespace Muskat.Two
 
-private theorem logKernel_smul (r : ℝ) (ζ : ℂ) : logKernel (r • ζ) = logKernel ζ / r := by
+theorem logKernel_smul (r : ℝ) (ζ : ℂ) : logKernel (r • ζ) = logKernel ζ / r := by
   simp [logKernel,Complex.real_smul,mul_inv_rev,← Complex.ofReal_inv,div_eq_mul_inv]
 
 /-- Recenter at any point in the plane and apply the same dilation to both

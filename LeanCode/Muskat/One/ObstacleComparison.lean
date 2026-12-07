@@ -1,5 +1,9 @@
-import Muskat.One.DiskObstacle
-import Muskat.Analysis.Submean
+module
+
+public import Muskat.One.DiskObstacle
+public import Muskat.Analysis.Submean
+
+@[expose] public section
 
 /-! # Comparison and stability for disk obstacles -/
 
