@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Showcase",
+  "solution_module": "Showcase_WithProofs",
+  "theorem_names": [
+    "Muskat.pressure_criterion",
+    "Muskat.obtuse_corner_smooths",
+    "Muskat.exact_initial_data_release_time",
+    "Muskat.pressure_coordinate_exists",
+    "Muskat.pressure_amplification_up_to_release",
+    "Muskat.tangent_rigidity_and_last_contact_angle",
+    "Muskat.exclusion_of_persistent_two_fluid_corners"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
