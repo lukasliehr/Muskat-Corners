@@ -5,14 +5,14 @@ project:
   description: >-
     A Lean 4 formalization of the main results of the paper "Waiting and
     smoothing of Muskat corners" by K. Buck, J. Gómez-Serrano, L. Liehr,
-    B. Pineau and M. Taylor on corners of the fluid interface in the
+    B. Pineau and M. A. Taylor on corners of the fluid interface in the
     two-dimensional Muskat problem for bounded Lipschitz graphs.
   authors:
     - "Kevin Buck"
     - "Javier Gómez-Serrano"
     - "Lukas Liehr"
     - "Ben Pineau"
-    - "Mitchell Taylor"
+    - "Mitchell A. Taylor"
   license: "Apache-2.0"
   responsible_maintainers:
     - "Lukas Liehr"
@@ -28,7 +28,7 @@ sources:
       - "Javier Gómez-Serrano"
       - "Lukas Liehr"
       - "Ben Pineau"
-      - "Mitchell Taylor"
+      - "Mitchell A. Taylor"
     type: "paper"
     relationship: "formalizes"
     note: "In preparation."
