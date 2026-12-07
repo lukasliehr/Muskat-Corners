@@ -6,24 +6,7 @@ project:
     A Lean 4 formalization of the main results of the paper "Waiting and
     smoothing of Muskat corners" by K. Buck, J. Gómez-Serrano, L. Liehr,
     B. Pineau and M. Taylor on corners of the fluid interface in the
-    two-dimensional Muskat problem for bounded Lipschitz graphs. For one fluid
-    below vacuum, a point of the initial interface with finite one-sided slope
-    limits waits for a positive time if the pressure accumulation of the
-    initial pressure at this point is finite. Otherwise the point is released
-    immediately and the interface is analytic near it at every positive time.
-    The release time is the infimum of a quotient of two Dirichlet solutions
-    over all test regions. At a waiting corner, the pressure below the corner
-    is controlled by a load factor that is finite before the release time and
-    diverges at the release time. The side slopes of the corner persist before
-    the release time, at the release time the corner has the supplementary
-    opening and the same bisector, and afterwards the interface is analytic at
-    the former corner. For two fluids in the stable regime with subquadratic
-    growth of the dissipation, the set of times at which the interface has a
-    corner is meagre, and for equal viscosities the corners form a countable
-    subset of spacetime. The one-fluid results are proved for every flow with
-    the obstacle characterization of Definition 1.1 in Results/results.pdf, and
-    the two-fluid result is proved for every flow of Definition 2.1. The
-    existence of such flows is not part of the formalization.
+    two-dimensional Muskat problem for bounded Lipschitz graphs.
   authors:
     - "Kevin Buck"
     - "Javier Gómez-Serrano"
