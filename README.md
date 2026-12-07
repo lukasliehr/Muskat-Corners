@@ -1,6 +1,6 @@
 # Waiting and smoothing of Muskat corners
 
-This repository contains a Lean 4 formalization of the main results of the paper *Waiting and smoothing of Muskat corners* by Kevin Buck, Javier Gómez-Serrano, Lukas Liehr, Ben Pineau and Mitchell Taylor. The results concern corners of the fluid interface in the two-dimensional Muskat problem. For one fluid below vacuum, the initial pressure determines whether a corner waits or smooths immediately. For two fluids, no corner persists over a time interval.
+This repository contains a Lean 4 formalization of the main results of the paper *Waiting and smoothing of Muskat corners* by Kevin Buck, Javier Gómez-Serrano, Lukas Liehr, Ben Pineau and Mitchell A. Taylor. The results concern corners of the fluid interface in the two-dimensional Muskat problem. For one fluid below vacuum, the initial pressure determines whether a corner waits or smooths immediately. For two fluids, no corner persists over a time interval.
 
 ## Formalized statements
 
