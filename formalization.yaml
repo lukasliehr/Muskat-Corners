@@ -6,7 +6,24 @@ project:
     A Lean 4 formalization of the main results of the paper "Waiting and
     smoothing of Muskat corners" by K. Buck, J. Gómez-Serrano, L. Liehr,
     B. Pineau and M. A. Taylor on corners of the fluid interface in the
-    two-dimensional Muskat problem for bounded Lipschitz graphs.
+    two-dimensional Muskat problem for bounded Lipschitz graphs. For one fluid
+    below vacuum, a point of the initial interface with finite one-sided slope
+    limits waits for a positive time if the pressure accumulation of the
+    initial pressure at this point is finite. Otherwise the point is released
+    immediately and the interface is analytic near it at every positive time,
+    which is the case for every opening larger than π/2. The release time is
+    the infimum of a quotient of two Dirichlet solutions over all test
+    regions. At a waiting corner, the side slopes persist before the release
+    time, and the pressure below the corner is controlled by a load factor
+    that is finite before the release time and diverges at the release time.
+    At the release time the corner has the supplementary opening and the same
+    bisector, and afterwards the interface is analytic at the former corner.
+    For two fluids in the stable regime with subquadratic growth of the
+    dissipation, the set of times at which the interface has a corner is
+    meagre, and for equal viscosities the set of corner events in spacetime is
+    countable. All results are proved for flows that satisfy Definition 1.1
+    (one fluid) or Definition 2.1 (two fluids) of Results/results.pdf, and the
+    existence of such flows is not part of the formalization.
   authors:
     - "Kevin Buck"
     - "Javier Gómez-Serrano"
@@ -59,6 +76,28 @@ related_formalizations:
       is adapted from NoWanderingDomains/Analysis/Winding/Basic.lean by
       Will (Ziang) Li.
 
+status:
+  scope: >-
+    The formalization consists of the seven statements of Challenge.lean,
+    which are Theorems 1.1, 1.3, 1.5, 1.6 and 2.2, Corollary 1.2 and Lemma 1.4
+    of Results/results.pdf. The one-fluid statements assume a flow in the
+    sense of Definition 1.1, which is the Lean structure OneFluid: a bounded
+    and globally Lipschitz initial height, the normalized pressure at every
+    time, and for every positive time an obstacle potential with the flat
+    comparison bounds. The two-fluid statement assumes a flow in the sense of
+    Definition 2.1, which is the Lean structure TwoFluid: a stable two-fluid
+    Lipschitz graph flow with a common pressure, weak transport of the lower
+    fluid and subquadratic growth of the dissipation. The existence of flows
+    with these properties is outside the scope of the formalization. In
+    particular, it is not formalized that the solution of Alazard and Koch
+    satisfies Definition 1.1. Of the classification of corners by the opening
+    angle, only the case of an opening larger than π/2 is formalized. The
+    comparison and cone corollaries of the paper, its bounds for the waiting
+    time and its examples at the right angle are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
 automation:
   methods:
     - method: "agent"
@@ -87,6 +126,21 @@ automation:
     coding agents under the direction of the authors. The authors decided
     which statements are formalized and checked the statements of
     Challenge.lean, see review.notes.
+
+fidelity:
+  divergences: >-
+    The paper works with the one-fluid solution constructed by Alazard and
+    Koch, whereas the formalization takes the characterization of this
+    solution by an obstacle problem as the definition of a one-fluid flow. In
+    Theorem 1.1 the paper states the analyticity for the physical height
+    h(t,x), and the Lean statement uses the height f(t,x) = h(t,x) + t in the
+    falling frame, which differs from h(t,x) by a constant in x. In Theorem
+    1.3 a test region carries its two Dirichlet solutions in Lean, and the
+    infimum is taken over the test regions with P(Σ) > 0. In Theorem 1.6 the
+    Lean statement asserts in addition that the derivative exists at every
+    point near the corner on both sides. In Theorem 2.2 the Lean statement
+    asserts in addition that the corner-free times are dense. No other
+    divergences are known.
 
 review:
   status: "author-verified"
