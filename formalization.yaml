@@ -21,9 +21,7 @@ project:
     For two fluids in the stable regime with subquadratic growth of the
     dissipation, the set of times at which the interface has a corner is
     meagre, and for equal viscosities the set of corner events in spacetime is
-    countable. All results are proved for flows that satisfy Definition 1.1
-    (one fluid) or Definition 2.1 (two fluids) of Results/results.pdf, and the
-    existence of such flows is not part of the formalization.
+    countable.
   authors:
     - "Kevin Buck"
     - "Javier Gómez-Serrano"
