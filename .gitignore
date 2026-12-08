@@ -1,0 +1,19 @@
+# Lean dependencies and build products
+/.lake/
+
+# Local planning documents
+/local-notes/
+
+# TeX auxiliary files
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Python and editor artifacts
+__pycache__/
+*.py[cod]
+.DS_Store
